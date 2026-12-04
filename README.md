@@ -1,0 +1,54 @@
+# Insta Care Clinic · Mokattam — website + dashboard
+
+Bilingual (Arabic RTL / English) website and staff dashboard for **مركز Insta care الطبي · المقطم** (Dr. Ahmed Shokry), opening 1 January 2027.
+
+Built with React 19 + Vite + TypeScript + Tailwind v4, **GSAP** (ScrollTrigger, `useGSAP`), **Lenis** smooth scroll (driven by the GSAP ticker), **React Bits** components and patterns from **21st.dev**.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # static output in dist/
+```
+
+Dashboard: `/admin` (passcode from `VITE_ADMIN_PASSCODE`, default `instacare2027` for the demo).
+
+## What's inside
+
+**Website** (`src/pages/site`)
+- Home: preloader, WebGL Aurora hero with word-by-word blur headline and rotating specialty names, velocity marquee, scroll-scrubbed manifesto, three promises (set appointment · known cost · one place), scroll-expanding media reveal, interactive specialty accordion, count-up stats, pinned horizontal "your visit" journey, doctors, 3D container-scroll lab section, FAQ, CTA, curtain-reveal footer.
+- `/specialties` and `/specialties/:slug` for all 10 specialties (services, doctors, FAQs, other specialties).
+- `/doctors`, `/contact` (map), `/book` (3-step booking that lands straight in the dashboard).
+- Floating WhatsApp button (uses the number set in the dashboard; falls back to the booking form).
+
+**Dashboard** (`src/pages/admin`)
+- Overview: enquiries, booking rate, show-up rate, average response time (flags > 15 min), no-shows, daily bookings, sources, per-specialty chart, upcoming appointments.
+- Bookings: filters, inline status, one-click WhatsApp reminder with a pre-written message, add/edit, CSV export.
+- Enquiries: same columns as `03 - شيت تتبع الاستفسارات.xlsx` (source, first time, response minutes, outcome, attended, 24h follow-up, day-before reminder, review asked, referral asked), per-specialty summary, CSV export.
+- Schedule: week view (Saturday start).
+- Doctors and Specialties: bilingual editing, publish toggles, working days, "awaiting center confirmation" flags.
+- Site settings: name, address, phone, WhatsApp, hours, map, socials, opening date, announcement bar; clear/restore demo data.
+
+## Component sources
+| Where | Source |
+|---|---|
+| `components/reactbits/*` (Aurora, BlurText, ShinyText, CountUp, SpotlightCard, Magnet, ScrollReveal) | React Bits, TS + Tailwind variants, copied from the official repo |
+| `ScrollExpandMedia`, `ImageAccordion`, `ContainerScroll`, `TextRotate`, footer reveal, hover-expand dashboard sidebar, `.glass` buttons | Rebuilt from 21st.dev community patterns (Scroll media expansion hero, Interactive Image Accordion, Container Scroll Animation, Text Rotate, Motion Footer, Sidebar, Liquid Glass Button) on GSAP + Lenis. The 21st.dev registry needs a signed-in account to pull the originals. |
+
+Arabic text is only animated by word or by block, never per letter, so letters stay joined.
+
+## Brand & content rules applied
+- Colours follow the storefront sign: sky blue `#2BB5EC` on deep navy `#06182A` / white. The logo in `components/site/Logo.tsx` is an interim redraw; swap in the official vector from the brand guideline.
+- Fixed name: «مركز Insta care الطبي · المقطم».
+- No prices shown by default (fee goes in the confirmation message). Each specialty has a "Show price" switch for when the center approves.
+- No promised results, no drug names, no before/after.
+
+## Still needed from the center (placeholders now)
+- Exact names of specialties 4–10 (flagged "awaiting confirmation" in the dashboard), full doctor names, photos from the 17–18 Dec filming days.
+- Address (5th or 6th district), approved WhatsApp number, phone, working hours, domain.
+- Stock photos are from Unsplash until real photos arrive (Dashboard → Specialties / Doctors → image URL).
+
+## Going live
+Data is stored in the browser (`src/data/store.tsx`, localStorage) so the demo works end-to-end with no server. Before real patient data:
+1. Move the store to a backend (Supabase or Firebase) with the same shapes from `src/data/types.ts`.
+2. Replace the passcode gate in `AdminLayout.tsx` with real staff sign-in.
+3. Deploy `dist/` (Vercel `vercel.json` and Netlify `_redirects` are included for SPA routing).

@@ -1,0 +1,94 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import type { Booking, Doctor, Enquiry, Review, Settings, Specialty } from './types'
+import { demoBookings, demoEnquiries, seedDoctors, seedReviews, seedSettings, seedSpecialties } from './seed'
+
+/**
+ * Local data layer. Everything is kept in localStorage so the site and the
+ * dashboard work end-to-end with no server. To go live, replace the `persist`
+ * and `load` helpers with calls to Supabase/Firebase (same shapes).
+ */
+const KEY = 'instacare:v1'
+
+interface DB {
+  specialties: Specialty[]
+  doctors: Doctor[]
+  bookings: Booking[]
+  enquiries: Enquiry[]
+  reviews: Review[]
+  settings: Settings
+}
+
+const fresh = (): DB => ({
+  specialties: seedSpecialties,
+  doctors: seedDoctors,
+  bookings: demoBookings(),
+  enquiries: demoEnquiries(),
+  reviews: seedReviews,
+  settings: seedSettings,
+})
+
+function load(): DB {
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (raw) return { ...fresh(), ...JSON.parse(raw) }
+  } catch { /* ignore */ }
+  return fresh()
+}
+
+type Coll = 'specialties' | 'doctors' | 'bookings' | 'enquiries' | 'reviews'
+type Item<C extends Coll> = DB[C][number]
+
+interface Store extends DB {
+  upsert: <C extends Coll>(c: C, item: Item<C>) => void
+  remove: (c: Coll, id: string) => void
+  setSettings: (s: Settings) => void
+  resetDemo: (empty?: boolean) => void
+  uid: () => string
+}
+
+const Ctx = createContext<Store | null>(null)
+
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [db, setDb] = useState<DB>(load)
+
+  useEffect(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { /* ignore */ }
+  }, [db])
+
+  // keep tabs in sync (site tab + dashboard tab)
+  useEffect(() => {
+    const on = (e: StorageEvent) => { if (e.key === KEY && e.newValue) setDb(JSON.parse(e.newValue)) }
+    window.addEventListener('storage', on)
+    return () => window.removeEventListener('storage', on)
+  }, [])
+
+  const upsert = useCallback(<C extends Coll>(c: C, item: Item<C>) => {
+    setDb((d) => {
+      const list = d[c] as Item<C>[]
+      const i = list.findIndex((x) => x.id === item.id)
+      const next = i === -1 ? [item, ...list] : list.map((x) => (x.id === item.id ? item : x))
+      return { ...d, [c]: next }
+    })
+  }, [])
+
+  const remove = useCallback((c: Coll, id: string) => {
+    setDb((d) => ({ ...d, [c]: (d[c] as { id: string }[]).filter((x) => x.id !== id) }))
+  }, [])
+
+  const value = useMemo<Store>(() => ({
+    ...db,
+    upsert,
+    remove,
+    setSettings: (settings) => setDb((d) => ({ ...d, settings })),
+    resetDemo: (empty) => setDb(() => (empty ? { ...fresh(), bookings: [], enquiries: [] } : fresh())),
+    uid: () => Math.random().toString(36).slice(2, 10),
+  }), [db, upsert, remove])
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>
+}
+
+export function useStore() {
+  const s = useContext(Ctx)
+  if (!s) throw new Error('useStore outside provider')
+  return s
+}
