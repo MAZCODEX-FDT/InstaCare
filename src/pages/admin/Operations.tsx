@@ -8,7 +8,7 @@ import { A, Btn, Card, Check, Field, Modal, OUTCOME, PageHead, SOURCES, STATUS, 
 
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0)
 const wa = (phone: string, text = '') => `https://wa.me/2${phone.replace(/\D/g, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`
-const BRAND = ['#00a6c0', '#222831', '#007b8e', '#5f6b74', '#d6f0f4', '#283b48', '#7fd0dc', '#3b4f5e', '#d8d7ce', '#33b8cc']
+const BRAND = ['#00a6c0', '#222831', '#00788b', '#5f6b73', '#e0f3f6', '#283b48', '#7fd0dc', '#3b4f5e', '#d8d7ce', '#33b8cc']
 
 function Kpi({ Icon, label, value, hint, tone = 'default' }: { Icon: typeof Users; label: string; value: string | number; hint?: string; tone?: 'default' | 'warn' }) {
   return (
@@ -80,7 +80,7 @@ export function Overview() {
                 <XAxis dataKey="d" tick={{ fontSize: 11 }} stroke="#22283155" />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} stroke="#22283155" />
                 <Tooltip contentStyle={{ borderRadius: 14, border: '1px solid #22283114' }} />
-                <Area type="monotone" dataKey="v" name={l(A.bookings)} stroke="#007b8e" strokeWidth={2.5} fill="url(#g)" />
+                <Area type="monotone" dataKey="v" name={l(A.bookings)} stroke="#00788b" strokeWidth={2.5} fill="url(#g)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>

@@ -8,7 +8,7 @@ export default function Img({ src, alt = '', className = '', ...rest }: ImgHTMLA
       <div
         role="img"
         aria-label={alt}
-        className={`bg-[radial-gradient(120%_90%_at_20%_10%,#007b8e_0%,#283b48_35%,#222831_100%)] ${className}`}
+        className={`bg-[radial-gradient(120%_90%_at_20%_10%,#00788b_0%,#283b48_35%,#222831_100%)] ${className}`}
       />
     )
   }

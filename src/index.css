@@ -2,18 +2,18 @@
 @import 'lenis/dist/lenis.css';
 
 @theme {
-  /* Insta Care palette (Hagar, 4 Dec 2026): #222831 · #283B48 · #00A6C0 · #D8D7CE */
+  /* Insta Care brand v1.1 (brand-tokens.css) */
   --color-ink: #222831;        /* Charcoal: text, dark backgrounds */
   --color-ink-2: #283b48;      /* Slate navy */
   --color-pine: #283b48;       /* Slate navy: secondary dark panels */
-  --color-sage: #5f6b74;       /* secondary text */
-  --color-mist: #f4f3ef;
-  --color-ivory: #f7f6f2;      /* page background, warm off-white from #D8D7CE */
+  --color-sage: #5f6b73;       /* secondary text */
+  --color-mist: #f1f0eb;
+  --color-ivory: #f1f0eb;      /* Linen Light: page background */
   --color-sand: #ebeae3;       /* section backgrounds, tint of #D8D7CE */
   --color-stone: #d8d7ce;      /* Stone */
   --color-brand: #00a6c0;      /* Turquoise: accents, primary buttons */
-  --color-brand-deep: #007b8e; /* deeper turquoise for text/links on light (AA) */
-  --color-brand-soft: #d6f0f4; /* turquoise tint */
+  --color-brand-deep: #00788b; /* deeper turquoise for text/links on light (AA) */
+  --color-brand-soft: #e0f3f6; /* turquoise tint */
 
   --font-display: 'Barlow Semi Condensed', 'Tajawal', sans-serif;
   --font-sans: 'Barlow', 'Tajawal', system-ui, sans-serif;
