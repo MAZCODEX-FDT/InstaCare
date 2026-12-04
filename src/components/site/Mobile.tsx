@@ -148,13 +148,10 @@ export function BottomDock() {
   const { pathname } = useLocation()
   const num = settings.whatsapp.replace(/\D/g, '')
   const wa = num ? `https://wa.me/${num.startsWith('20') ? num : '2' + num}` : ''
-  const [hidden, setHidden] = useState(false)
-  useLenis((l) => setHidden(l.direction === 1 && l.scroll > 400 && l.progress < 0.97))
-  if (pathname.startsWith('/book')) return null
   const tx = (ar: string, en: string) => (lang === 'ar' ? ar : en)
   const item = (active: boolean) => `flex flex-1 flex-col items-center gap-1 py-2 text-[0.68rem] transition active:scale-90 ${active ? 'text-brand' : 'text-ivory/60'}`
   return (
-    <nav className={`fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:hidden ${hidden ? 'translate-y-[140%]' : ''}`}>
+    <nav className={`fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:hidden`}>
       <div className="relative flex items-end rounded-[26px] border border-ivory/10 bg-ink/85 px-2 pb-1.5 pt-1 shadow-[0_20px_50px_-20px_rgba(0,0,0,.7)] backdrop-blur-xl">
         <Link to="/" className={item(pathname === '/')}><HomeIcon className="h-5 w-5" />{tx('الرئيسية', 'Home')}</Link>
         <Link to="/specialties" className={item(pathname.startsWith('/specialties'))}><LayoutGrid className="h-5 w-5" />{tx('التخصصات', 'Clinics')}</Link>

@@ -14,16 +14,14 @@ export default function Navbar() {
   const { settings, specialties } = useStore()
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
-  const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const lenis = useLenis()
   // every site page opens on a dark hero, so the bar starts light-on-dark
   const overHero = true
 
-  useLenis(({ scroll, direction }) => {
+  useLenis(({ scroll }) => {
     setScrolled(scroll > 40)
-    setHidden(scroll > 400 && direction === 1 && !open)
   }, [open])
 
   useEffect(() => setOpen(false), [pathname])
@@ -55,7 +53,7 @@ export default function Navbar() {
         </div>
       )}
       <header
-        className={`fixed inset-x-0 z-40 transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${settings.showAnnouncement && !scrolled ? 'top-9' : 'top-0'} ${hidden ? '-translate-y-full' : 'translate-y-0'}`}
+        className={`fixed inset-x-0 z-40 transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${settings.showAnnouncement && !scrolled ? 'top-9' : 'top-0'}`}
       >
         <div className={`mx-auto mt-3 flex max-w-[1400px] items-center justify-between rounded-full px-4 py-2.5 transition-all duration-700 md:px-6 ${scrolled && !open ? 'glass-light mx-3 md:mx-6' : 'mx-3 md:mx-6'}`}>
           <Link to="/" aria-label="Insta care"><Logo light={light || open} /></Link>
