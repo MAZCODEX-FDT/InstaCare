@@ -166,3 +166,9 @@ html[lang='ar'] .admin-scope { font-family: var(--font-ar); }
 @media (prefers-reduced-motion: reduce) {
   .mesh-blob, .dock-pulse, .float-y, .chip-in { animation: none; }
 }
+
+/* Guard rails against sideways scrolling on phones:
+   grid children may shrink below their content (swipe rails inside grids),
+   and nothing may widen the page. `clip` keeps position: sticky working. */
+.grid > * { min-width: 0; }
+html, body { overflow-x: clip; }
