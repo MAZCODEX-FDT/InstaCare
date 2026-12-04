@@ -21,7 +21,7 @@ export default function ImageAccordion({ items }: { items: Specialty[] }) {
               to={`/specialties/${s.slug}`}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className="group relative overflow-hidden rounded-[28px] transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)]"
+              className="group relative overflow-hidden rounded-[16px] transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)]"
               style={{ flexGrow: on ? 7 : 1, flexBasis: 0 }}
             >
               <Img src={s.image} alt={l(s.name)} className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(.22,1,.36,1)] ${on ? 'scale-100' : 'scale-125'}`} />

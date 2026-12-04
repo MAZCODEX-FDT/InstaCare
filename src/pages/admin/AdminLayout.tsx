@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { NavLink, Outlet, Link } from 'react-router-dom'
 import { LayoutDashboard, CalendarDays, MessagesSquare, CalendarRange, Stethoscope, Layers, Settings, ExternalLink, LogOut, Menu, Languages } from 'lucide-react'
 import { useI18n } from '@/i18n'
-import { Mark } from '@/components/site/Logo'
+import Logo, { Mark } from '@/components/site/Logo'
 import { A } from './ui'
 
 /**
@@ -23,7 +23,7 @@ function Login({ onOk }: { onOk: () => void }) {
   return (
     <div className="grain relative grid min-h-screen place-items-center bg-ink px-6 text-ivory">
       <div className="pointer-events-none absolute left-1/2 top-0 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-brand/20 blur-[120px]" />
-      <form onSubmit={submit} className="glass relative w-full max-w-sm rounded-[32px] p-8">
+      <form onSubmit={submit} className="glass relative w-full max-w-sm rounded-[18px] p-8">
         <Mark className="h-12 w-12 text-ivory" />
         <h1 className="font-display mt-6 text-3xl">{lang === 'ar' ? 'لوحة التحكم' : 'Dashboard'}</h1>
         <p className="mt-1 text-sm text-ivory/55">Insta Care Clinic · Mokattam</p>
@@ -58,7 +58,7 @@ export default function AdminLayout() {
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center gap-3 px-4">
         <Mark className="h-9 w-9 shrink-0 text-ivory" />
-        <span className={`whitespace-nowrap font-[Manrope] text-lg font-bold transition-opacity duration-300 ${expanded ? 'opacity-100' : 'opacity-0 group-hover/rail:opacity-100'}`}>Insta <span className="text-brand">Care</span></span>
+        <span className={`whitespace-nowrap font-[Barlow] text-lg font-bold transition-opacity duration-300 ${expanded ? 'opacity-100' : 'opacity-0 group-hover/rail:opacity-100'}`}>Insta <span className="text-brand">Care</span></span>
       </div>
       <nav className="mt-6 flex-1 space-y-1 px-3">
         {nav.map(({ to, end, Icon, label }) => (
@@ -90,7 +90,7 @@ export default function AdminLayout() {
       </aside>
       {/* mobile */}
       <div className="sticky top-0 z-30 flex h-16 items-center justify-between bg-ink px-4 text-ivory md:hidden">
-        <span className="flex items-center gap-2"><Mark className="h-8 w-8 text-ivory" /><b className="font-[Manrope]">Insta <span className="text-brand">Care</span></b></span>
+        <Logo light className="h-9 w-auto" />
         <button onClick={() => setMobile(true)} className="grid h-10 w-10 place-items-center"><Menu /></button>
       </div>
       {mobile && (

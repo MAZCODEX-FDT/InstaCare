@@ -37,7 +37,7 @@ Dashboard: `/admin` (passcode from `VITE_ADMIN_PASSCODE`, default `instacare2027
 Arabic text is only animated by word or by block, never per letter, so letters stay joined.
 
 ## Brand & content rules applied
-- Colours follow the storefront sign: sky blue `#2BB5EC` on deep navy `#06182A` / white. The logo in `components/site/Logo.tsx` is an interim redraw; swap in the official vector from the brand guideline.
+- Brand Guidelines v1.0: Insta Sky `#00AEEF`, Midnight Navy `#0E1B2C`, Deep Sky `#0077B6` (links on white), Ice `#E3F5FD`, Mist `#F2F5F8`, Slate `#5B6B7C`. Tajawal (Arabic), Barlow (body), Barlow Semi Condensed (headings). Official SVG logos in `public/brand/`; favicon is the navy app icon. Primary button = Sky fill, navy text, pill. Sticky WhatsApp = navy, bottom-left.
 - Fixed name: «مركز Insta care الطبي · المقطم».
 - No prices shown by default (fee goes in the confirmation message). Each specialty has a "Show price" switch for when the center approves.
 - No promised results, no drug names, no before/after.

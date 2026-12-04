@@ -49,11 +49,11 @@ export function SpecialtiesIndex() {
         <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((s) => (
             <Link data-stagger key={s.id} to={`/specialties/${s.slug}`} className="group block">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[28px]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[16px]">
                 <Img src={s.image} alt={l(s.name)} className="h-full w-full object-cover transition duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent opacity-60 transition group-hover:opacity-90" />
                 <span className="absolute end-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-ivory/90 text-ink transition duration-500 group-hover:rotate-45 group-hover:bg-brand"><ArrowUpRight className="h-5 w-5 rtl:-scale-x-100" /></span>
-                <span className="absolute bottom-5 start-6 font-[Fraunces] text-5xl text-ivory/80">{String(s.order).padStart(2, '0')}</span>
+                <span className="absolute bottom-5 start-6 font-[Barlow_Semi_Condensed] font-semibold text-5xl text-ivory/80">{String(s.order).padStart(2, '0')}</span>
               </div>
               <h2 className="font-display mt-5 text-3xl">{l(s.name)}</h2>
               <p className="mt-2 text-ink/60">{l(s.tagline)}</p>
@@ -87,7 +87,7 @@ export function SpecialtyPage() {
           </div>
         </Reveal>
         <Reveal className="md:col-span-5" delay={0.15}>
-          <SpotlightCard theme="light" spotlightColor="rgba(43,181,236,0.18)" className="!rounded-[28px] !p-8">
+          <SpotlightCard theme="light" spotlightColor="rgba(0,174,239,0.18)" className="!rounded-[16px] !p-8">
             <div className="eyebrow text-brand-deep">{t('services')}</div>
             <ul className="mt-6 space-y-4">
               {s.services.map((x, i) => (
@@ -99,7 +99,7 @@ export function SpecialtyPage() {
             </ul>
             <div className="mt-8 rounded-2xl bg-sand px-5 py-4 text-sm text-ink/70">
               {s.showPrice && s.consultFee ? (
-                <span className="flex items-center justify-between"><span>{t('consult_fee')}</span><b className="font-[Fraunces] text-2xl text-ink">{s.consultFee} {t('egp')}</b></span>
+                <span className="flex items-center justify-between"><span>{t('consult_fee')}</span><b className="font-[Barlow_Semi_Condensed] font-semibold text-2xl text-ink">{s.consultFee} {t('egp')}</b></span>
               ) : t('fee_in_reply')}
             </div>
           </SpotlightCard>
@@ -221,18 +221,18 @@ export function BookPage() {
         <p className="mt-4 max-w-xl text-ivory/60">{t('b_sub')}</p>
 
         {done ? (
-          <div className="glass mt-12 rounded-[32px] p-10 text-center md:p-16">
+          <div className="glass mt-12 rounded-[18px] p-10 text-center md:p-16">
             <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-brand text-ink"><Check className="h-9 w-9" /></div>
             <h2 className="font-display mt-8 text-4xl">{t('b_done_t')}</h2>
             <p className="mx-auto mt-3 max-w-md text-ivory/70">{t('b_done_d')}</p>
             <Link to="/" className="mt-10 inline-flex rounded-full border border-ivory/20 px-7 py-3 hover:border-brand hover:text-brand">{t('nav_home')}</Link>
           </div>
         ) : (
-          <div className="glass mt-12 rounded-[32px] p-6 md:p-10">
+          <div className="glass mt-12 rounded-[18px] p-6 md:p-10">
             <ol className="flex gap-2">
               {[t('b_step1'), t('b_step2'), t('b_step3')].map((x, i) => (
                 <li key={i} className={`flex-1 border-t-2 pt-3 text-sm transition ${i <= step ? 'border-brand text-ivory' : 'border-ivory/15 text-ivory/40'}`}>
-                  <span className="font-[Fraunces] me-2">0{i + 1}</span>{x}
+                  <span className="font-[Barlow_Semi_Condensed] font-semibold me-2">0{i + 1}</span>{x}
                 </li>
               ))}
             </ol>
@@ -289,7 +289,7 @@ export function BookPage() {
                   <label className="block sm:col-span-2"><span className="text-sm text-ivory/60">{t('b_notes')}</span>
                     <textarea value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} rows={3} className="mt-2 w-full rounded-2xl border border-ivory/15 bg-ivory/5 px-5 py-4 outline-none focus:border-brand" /></label>
                   <label className="flex items-center gap-3 text-ivory/80">
-                    <input type="checkbox" checked={f.firstVisit} onChange={(e) => setF({ ...f, firstVisit: e.target.checked })} className="h-5 w-5 accent-[#2bb5ec]" /> {t('b_first')}
+                    <input type="checkbox" checked={f.firstVisit} onChange={(e) => setF({ ...f, firstVisit: e.target.checked })} className="h-5 w-5 accent-[#00aeef]" /> {t('b_first')}
                   </label>
                   {err && <p className="text-sm text-red-300 sm:col-span-2">{err}</p>}
                 </div>
@@ -335,7 +335,7 @@ export function ContactPage() {
             <a href={settings.mapUrl} target="_blank" rel="noreferrer" className="rounded-full border border-ink/20 px-7 py-4">{t('open_map')}</a>
           </div>
         </Stagger>
-        <Reveal className="overflow-hidden rounded-[32px] border border-ink/10 bg-sand">
+        <Reveal className="overflow-hidden rounded-[18px] border border-ink/10 bg-sand">
           <iframe title="map" src={`https://www.google.com/maps?q=${encodeURIComponent('المقطم الهضبة الوسطى')}&output=embed`} className="h-[460px] w-full grayscale-[60%]" loading="lazy" />
         </Reveal>
       </section>
@@ -348,7 +348,7 @@ export function NotFound() {
   return (
     <section className="grid min-h-[80svh] place-items-center bg-ink px-6 text-center text-ivory">
       <div>
-        <div className="font-[Fraunces] text-[9rem] leading-none text-brand">404</div>
+        <div className="font-[Barlow_Semi_Condensed] font-semibold text-[9rem] leading-none text-brand">404</div>
         <Link to="/" className="mt-6 inline-flex rounded-full border border-ivory/20 px-7 py-3">{t('nav_home')}</Link>
       </div>
     </section>

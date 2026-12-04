@@ -91,7 +91,7 @@ export function Specialties() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {list.map((s) => (
           <Card key={s.id} className="overflow-hidden !p-0">
-            <div className="relative h-36"><Img src={s.image} alt="" className="h-full w-full object-cover" /><span className="absolute start-4 top-4 rounded-full bg-ivory/90 px-2.5 py-1 font-[Fraunces] text-sm">{String(s.order).padStart(2, '0')}</span></div>
+            <div className="relative h-36"><Img src={s.image} alt="" className="h-full w-full object-cover" /><span className="absolute start-4 top-4 rounded-full bg-ivory/90 px-2.5 py-1 font-[Barlow_Semi_Condensed] font-semibold text-sm">{String(s.order).padStart(2, '0')}</span></div>
             <div className="p-5">
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-display text-xl">{l(s.name)}</h3>

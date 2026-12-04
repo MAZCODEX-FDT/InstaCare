@@ -34,7 +34,7 @@ export default function Preloader() {
     <div ref={ref} className="fixed inset-0 z-[100] grid place-items-center bg-ink text-ivory [clip-path:inset(0_0_0_0)]">
       <div className="flex flex-col items-center" dir="ltr">
         <div className="overflow-hidden"><span data-pl-word className="inline-block"><Mark className="h-20 w-20 text-ivory" /></span></div>
-        <div className="mt-6 flex overflow-hidden font-[Manrope] text-5xl font-bold tracking-tight md:text-7xl">
+        <div className="mt-6 flex overflow-hidden font-[Barlow] text-5xl font-bold tracking-tight md:text-7xl">
           <span data-pl-word className="inline-block">Insta</span>
           <span data-pl-word className="inline-block text-brand">&nbsp;Care</span>
         </div>

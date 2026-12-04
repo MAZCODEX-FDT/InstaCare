@@ -12,7 +12,7 @@ const Facebook = ({ className }: { className?: string }) => (
 )
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
-import Logo from './Logo'
+import { Fascia } from './Logo'
 import { prefersReducedMotion } from '@/lib/motion'
 
 /**
@@ -41,7 +41,7 @@ export default function Footer() {
         <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-6 pb-8 pt-20 md:px-10">
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-4">
-              <Logo light />
+              <Fascia className="h-10 w-auto sm:h-12" />
               <p className="mt-6 max-w-sm text-ivory/60 leading-relaxed">
                 {lang === 'ar' ? '«دكتورك في مكان واحد، ميعادك محدد، وسعرك معروف قبل ما تبدأ»' : '“Your doctors in one place, a set appointment, and a known cost before you begin.”'}
               </p>
@@ -71,7 +71,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <div ref={wordRef} dir="ltr" className="select-none whitespace-nowrap text-center font-[Manrope] font-extrabold text-[20vw] leading-[0.8] tracking-tight text-ivory/[0.07] lg:text-[16vw]">
+            <div ref={wordRef} dir="ltr" className="select-none whitespace-nowrap text-center font-[Barlow] font-extrabold text-[20vw] leading-[0.8] tracking-tight text-ivory/[0.07] lg:text-[16vw]">
               Insta<span className="text-brand/25">Care</span>
             </div>
             <div className="hairline mt-6" />

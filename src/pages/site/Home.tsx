@@ -49,19 +49,19 @@ function Hero() {
     <section ref={ref} className="grain relative flex min-h-[100svh] items-end overflow-hidden bg-ink text-ivory">
       <div className="absolute inset-0 opacity-90">
         {desktop && !prefersReducedMotion() ? (
-          <Aurora colorStops={['#0c3352', '#2bb5ec', '#06182a']} amplitude={0.9} blend={0.6} speed={0.5} />
+          <Aurora colorStops={['#16324f', '#00aeef', '#0e1b2c']} amplitude={0.9} blend={0.6} speed={0.5} />
         ) : (
-          <div className="h-full w-full bg-[radial-gradient(80%_60%_at_70%_0%,#2bb5ec55,transparent_60%),radial-gradient(70%_60%_at_10%_20%,#0c3352,transparent_70%)]" />
+          <div className="h-full w-full bg-[radial-gradient(80%_60%_at_70%_0%,#00aeef55,transparent_60%),radial-gradient(70%_60%_at_10%_20%,#16324f,transparent_70%)]" />
         )}
       </div>
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,#06182a_5%,transparent_60%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,#0e1b2c_5%,transparent_60%)]" />
 
       <div data-hero-inner className="relative mx-auto w-full max-w-[1400px] px-6 pb-16 pt-40 md:px-10 md:pb-24">
         <div data-hero-fade className="flex flex-wrap items-center gap-3">
           <span className="glass rounded-full px-4 py-1.5 text-xs text-ivory/80">{t('hero_eyebrow')}</span>
           {daysLeft > 0 && (
             <span className="glass rounded-full px-4 py-1.5 text-xs">
-              <ShinyText text={`${t('opening_in')} ${daysLeft} ${t('days')}`} color="#bfe9fb" shineColor="#ffffff" speed={3} />
+              <ShinyText text={`${t('opening_in')} ${daysLeft} ${t('days')}`} color="#e3f5fd" shineColor="#ffffff" speed={3} />
             </span>
           )}
         </div>
@@ -168,10 +168,10 @@ function Promises() {
         <Stagger className="mt-16 grid gap-5 md:grid-cols-3">
           {items.map(({ Icon, t: title, d }, i) => (
             <div data-stagger key={i}>
-              <SpotlightCard theme="dark" spotlightColor="rgba(43,181,236,0.22)" className="h-full !rounded-[28px] !p-9" style={{ '--spotlight-card-surface': '#0a2238', '--spotlight-card-border': 'rgba(191,233,251,0.12)' } as CSSProperties}>
+              <SpotlightCard theme="dark" spotlightColor="rgba(0,174,239,0.22)" className="h-full !rounded-[16px] !p-9" style={{ '--spotlight-card-surface': '#0a2238', '--spotlight-card-border': 'rgba(191,233,251,0.12)' } as CSSProperties}>
                 <div className="flex items-center justify-between">
                   <span className="grid h-14 w-14 place-items-center rounded-2xl border border-brand/30 text-brand"><Icon className="h-6 w-6" /></span>
-                  <span className="font-[Fraunces] text-5xl text-ivory/10">0{i + 1}</span>
+                  <span className="font-[Barlow_Semi_Condensed] font-semibold text-5xl text-ivory/10">0{i + 1}</span>
                 </div>
                 <h3 className="font-display mt-12 text-3xl text-ivory">{title}</h3>
                 <p className="mt-3 leading-relaxed text-ivory/60">{d}</p>
@@ -217,7 +217,7 @@ function Stats() {
       <Stagger className="mx-auto grid max-w-[1400px] grid-cols-2 md:grid-cols-4">
         {stats.map((x, i) => (
           <div data-stagger key={i} className="border-ink/10 px-6 py-14 text-center md:px-10 [&:not(:last-child)]:md:border-e [&:nth-child(odd)]:border-e md:[&:nth-child(odd)]:border-e">
-            <div className="font-[Fraunces] text-6xl text-ink md:text-7xl" dir="ltr">
+            <div className="font-[Barlow_Semi_Condensed] font-semibold text-6xl text-ink md:text-7xl" dir="ltr">
               <CountUp to={x.v} duration={2} />{x.s}
             </div>
             <div className="mt-3 text-sm text-ink/55">{x.label}</div>
@@ -255,8 +255,8 @@ function Journey() {
       </div>
       <div data-jtrack className="mt-12 flex flex-col gap-5 px-6 md:px-10 lg:w-max lg:flex-row lg:gap-6">
         {steps.map((s, i) => (
-          <div key={i} className="glass-light relative flex min-h-[300px] flex-col justify-between rounded-[28px] p-9 lg:h-[420px] lg:w-[400px]">
-            <span className="font-[Fraunces] text-8xl leading-none text-brand/40">{i + 1}</span>
+          <div key={i} className="glass-light relative flex min-h-[300px] flex-col justify-between rounded-[16px] p-9 lg:h-[420px] lg:w-[400px]">
+            <span className="font-[Barlow_Semi_Condensed] font-semibold text-8xl leading-none text-brand/40">{i + 1}</span>
             <div>
               <h3 className="font-display text-3xl">{s.t}</h3>
               <p className="mt-3 text-ink/60">{s.d}</p>
@@ -292,12 +292,12 @@ export function DoctorCard({ d, spec }: { d: import('@/data/types').Doctor; spec
   const { l, t } = useI18n()
   return (
     <div data-stagger className="group">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-ink">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-ink">
         {d.photo ? (
           <Img src={d.photo} alt={l(d.name)} className="h-full w-full object-cover transition duration-[1200ms] group-hover:scale-105" />
         ) : (
-          <div className="grain relative flex h-full w-full items-center justify-center bg-[radial-gradient(90%_70%_at_50%_20%,#0f3d5e,#06182a)]">
-            <Mark className="h-28 w-28 text-ivory/30" />
+          <div className="grain relative flex h-full w-full items-center justify-center bg-[radial-gradient(90%_70%_at_50%_20%,#16324f,#0e1b2c)]">
+            <Mark variant="white" className="h-28 w-28 opacity-20" />
             <span className="absolute bottom-5 start-5 rounded-full border border-ivory/15 px-3 py-1 text-[0.7rem] text-ivory/50">{t('doctor_photo_soon')}</span>
           </div>
         )}
@@ -372,7 +372,7 @@ export function CTA() {
   const { t } = useI18n()
   return (
     <section className="px-4 pb-24 md:px-10">
-      <Reveal className="grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[36px] bg-pine px-8 py-20 text-center text-ivory md:py-28">
+      <Reveal className="grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[20px] bg-pine px-8 py-20 text-center text-ivory md:py-28">
         <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[700px] -translate-x-1/2 rounded-full bg-brand/30 blur-[100px]" />
         <h2 className="font-display relative text-5xl md:text-7xl">{t('cta_title')}</h2>
         <p className="relative mx-auto mt-5 max-w-md text-ivory/70">{t('cta_body')}</p>
