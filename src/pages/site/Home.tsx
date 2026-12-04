@@ -1,3 +1,4 @@
+import { PackagesSection } from './Packages'
 import { useMemo, useRef, useState, useEffect, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
@@ -438,6 +439,7 @@ export default function Home() {
       </ScrollExpandMedia>
       <Specialties />
       <Treatments />
+      <PackagesSection />
       <Stats />
       <Standards />
       <Journey />

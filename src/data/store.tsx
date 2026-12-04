@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { Booking, Doctor, Enquiry, Review, Settings, Specialty } from './types'
-import { demoBookings, demoEnquiries, seedDoctors, seedReviews, seedSettings, seedSpecialties } from './seed'
+import type { Booking, Doctor, Enquiry, Package, Review, Settings, Specialty } from './types'
+import { demoBookings, demoEnquiries, seedDoctors, seedPackages, seedReviews, seedSettings, seedSpecialties } from './seed'
 
 /**
  * Local data layer. Everything is kept in localStorage so the site and the
@@ -9,7 +9,7 @@ import { demoBookings, demoEnquiries, seedDoctors, seedReviews, seedSettings, se
  */
 const KEY = 'instacare:v1'
 /** Bump when seed content changes in a way stored copies must pick up. */
-const VERSION = 3
+const VERSION = 4
 
 interface DB {
   specialties: Specialty[]
@@ -17,6 +17,7 @@ interface DB {
   bookings: Booking[]
   enquiries: Enquiry[]
   reviews: Review[]
+  packages: Package[]
   settings: Settings
   v?: number
 }
@@ -28,6 +29,7 @@ const fresh = (): DB => ({
   bookings: demoBookings(),
   enquiries: demoEnquiries(),
   reviews: seedReviews,
+  packages: seedPackages,
   settings: seedSettings,
 })
 
@@ -37,7 +39,7 @@ function load(): DB {
     if (raw) {
       const db: DB = { ...fresh(), ...JSON.parse(raw) }
       // v2: only specialties with a doctor are switched on, and specialty pages carry more content.
-      if ((db.v ?? 1) < VERSION) {
+      if ((db.v ?? 1) < 3) {
         const stored = new Map(db.specialties.map((x) => [x.id, x]))
         db.specialties = [
           ...seedSpecialties.map((seed) => ({ ...seed, image: stored.get(seed.id)?.image || seed.image, consultFee: stored.get(seed.id)?.consultFee ?? seed.consultFee, showPrice: stored.get(seed.id)?.showPrice ?? seed.showPrice, published: (db.v ?? 1) >= 2 ? stored.get(seed.id)?.published ?? seed.published : seed.published })),
@@ -45,15 +47,16 @@ function load(): DB {
         ]
         // v3: doctors gain profile content; keep any dashboard edits on top
         db.doctors = db.doctors.map((d) => { const seed = seedDoctors.find((x) => x.id === d.id); return seed ? { ...seed, ...d, about: d.about ?? seed.about, focus: d.focus ?? seed.focus } : d })
-        db.v = VERSION
       }
+      // v4 adds packages; stored copies without them get the seed list from fresh()
+      db.v = VERSION
       return db
     }
   } catch { /* ignore */ }
   return fresh()
 }
 
-type Coll = 'specialties' | 'doctors' | 'bookings' | 'enquiries' | 'reviews'
+type Coll = 'specialties' | 'doctors' | 'bookings' | 'enquiries' | 'reviews' | 'packages'
 type Item<C extends Coll> = DB[C][number]
 
 interface Store extends DB {

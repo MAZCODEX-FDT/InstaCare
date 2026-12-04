@@ -13,7 +13,9 @@ import { BottomDock, ScrollProgress } from './components/site/Mobile'
 import Home from './pages/site/Home'
 import { CenterPage } from './pages/site/More'
 import DoctorPage from './pages/site/DoctorPage'
-import { BookPage, ContactPage, DoctorsPage, NotFound, SpecialtiesIndex, SpecialtyPage } from './pages/site/Pages'
+import BookPage from './pages/site/Book'
+import { PackagesPage } from './pages/site/Packages'
+import { ContactPage, DoctorsPage, NotFound, SpecialtiesIndex, SpecialtyPage } from './pages/site/Pages'
 // Dashboard is code-split so patients never download it
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
 const Overview = lazy(() => import('./pages/admin/Operations').then((m) => ({ default: m.Overview })))
@@ -22,6 +24,7 @@ const Enquiries = lazy(() => import('./pages/admin/Operations').then((m) => ({ d
 const Schedule = lazy(() => import('./pages/admin/Operations').then((m) => ({ default: m.Schedule })))
 const Doctors = lazy(() => import('./pages/admin/Content').then((m) => ({ default: m.Doctors })))
 const Specialties = lazy(() => import('./pages/admin/Content').then((m) => ({ default: m.Specialties })))
+const AdminPackages = lazy(() => import('./pages/admin/Content').then((m) => ({ default: m.Packages })))
 const SiteSettings = lazy(() => import('./pages/admin/Content').then((m) => ({ default: m.SiteSettings })))
 
 function SiteLayout() {
@@ -54,6 +57,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="center" element={<CenterPage />} />
               <Route path="doctors" element={<DoctorsPage />} />
               <Route path="doctors/:id" element={<DoctorPage />} />
+              <Route path="packages" element={<PackagesPage />} />
               <Route path="book" element={<BookPage />} />
               <Route path="contact" element={<ContactPage />} />
               <Route path="*" element={<NotFound />} />
@@ -65,6 +69,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="schedule" element={<Schedule />} />
               <Route path="doctors" element={<Doctors />} />
               <Route path="specialties" element={<Specialties />} />
+              <Route path="packages" element={<AdminPackages />} />
               <Route path="settings" element={<SiteSettings />} />
             </Route>
           </Routes>

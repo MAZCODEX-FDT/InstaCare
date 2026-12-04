@@ -64,6 +64,25 @@ export interface Booking {
   source: string
   status: BookingStatus
   reminderSent: boolean
+  /** Same value on every booking made together (several clinics, one day). */
+  groupId?: string
+  packageId?: string
+}
+
+/** A bundle of services from one clinic or several. */
+export interface Package {
+  id: string
+  order: number
+  name: L10n
+  tagline: L10n
+  specialtyIds: string[]
+  items: L10n[]
+  /** Package price in EGP. Shown only when showPrice is on (center must approve). */
+  price: number | null
+  showPrice: boolean
+  featured: boolean
+  published: boolean
+  pendingConfirmation: boolean
 }
 
 /** Mirrors the columns of "03 - شيت تتبع الاستفسارات.xlsx" */

@@ -42,6 +42,7 @@ export default function Navbar() {
     { to: '/center', label: t('nav_center') },
     { to: '/specialties', label: t('nav_specialties') },
     { to: '/doctors', label: t('nav_doctors') },
+    { to: '/packages', label: t('nav_packages') },
     { to: '/contact', label: t('nav_contact') },
   ]
 

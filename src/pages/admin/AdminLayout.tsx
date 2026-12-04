@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { NavLink, Outlet, Link } from 'react-router-dom'
-import { LayoutDashboard, CalendarDays, MessagesSquare, CalendarRange, Stethoscope, Layers, Settings, ExternalLink, LogOut, Menu, Languages } from 'lucide-react'
+import { LayoutDashboard, CalendarDays, MessagesSquare, CalendarRange, Stethoscope, Layers, Package2, Settings, ExternalLink, LogOut, Menu, Languages } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import Logo, { Mark } from '@/components/site/Logo'
 import { A } from './ui'
@@ -50,6 +50,7 @@ export default function AdminLayout() {
     { to: '/admin/schedule', Icon: CalendarRange, label: l(A.schedule) },
     { to: '/admin/doctors', Icon: Stethoscope, label: l(A.doctors) },
     { to: '/admin/specialties', Icon: Layers, label: l(A.specialties) },
+    { to: '/admin/packages', Icon: Package2, label: l(A.packages) },
     { to: '/admin/settings', Icon: Settings, label: l(A.settings) },
   ]
 

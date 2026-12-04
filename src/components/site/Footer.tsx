@@ -59,6 +59,7 @@ export default function Footer() {
                 {specialties.filter((s) => s.published).sort((a, b) => a.order - b.order).map((s) => (
                   <li key={s.id}><Link to={`/specialties/${s.slug}`} className="transition hover:text-brand">{l(s.name)}</Link></li>
                 ))}
+                <li><Link to="/packages" className="text-brand transition hover:text-ivory">{t('nav_packages')}</Link></li>
               </ul>
             </div>
             <div className="space-y-5 md:col-span-4">

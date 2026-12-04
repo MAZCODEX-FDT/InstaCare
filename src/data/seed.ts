@@ -1,4 +1,4 @@
-import type { Booking, Doctor, Enquiry, Review, Settings, Specialty } from './types'
+import type { Booking, Doctor, Enquiry, Package, Review, Settings, Specialty } from './types'
 
 export const img = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
@@ -304,6 +304,45 @@ export const seedDoctors: Doctor[] = [
       { ar: 'وزن ما بعد الولادة', en: 'Weight after pregnancy' },
       { ar: 'متابعة دورية', en: 'Regular follow-up' },
     ],
+  },
+]
+
+export const seedPackages: Package[] = [
+  {
+    id: 'smile-check', order: 1, specialtyIds: ['dental'], featured: true, published: true, pendingConfirmation: true, price: null, showPrice: false,
+    name: { ar: 'فحص الابتسامة', en: 'Smile check' },
+    tagline: { ar: 'كشف وتنظيف وأشعة وخطة مكتوبة في زيارة واحدة', en: 'Check-up, cleaning, X-ray and a written plan in one visit' },
+    items: [{ ar: 'كشف أسنان كامل', en: 'Full dental examination' }, { ar: 'أشعة بانوراما', en: 'Panoramic X-ray' }, { ar: 'تنظيف وتلميع', en: 'Cleaning and polishing' }, { ar: 'خطة علاج مكتوبة بالتكلفة', en: 'Written, priced treatment plan' }],
+  },
+  {
+    id: 'skin-start', order: 2, specialtyIds: ['derma'], featured: false, published: true, pendingConfirmation: true, price: null, showPrice: false,
+    name: { ar: 'بداية البشرة', en: 'Skin start' },
+    tagline: { ar: 'استشارة كاملة وروتين مكتوب ومتابعة', en: 'Full consultation, a written routine and a follow-up' },
+    items: [{ ar: 'استشارة جلدية كاملة', en: 'Full dermatology consultation' }, { ar: 'فحص وتحليل البشرة', en: 'Skin examination and analysis' }, { ar: 'روتين يومي مكتوب', en: 'Written daily routine' }, { ar: 'زيارة متابعة', en: 'Follow-up visit' }],
+  },
+  {
+    id: 'weight-start', order: 3, specialtyIds: ['weight'], featured: false, published: true, pendingConfirmation: true, price: null, showPrice: false,
+    name: { ar: 'بداية التخسيس', en: 'Weight start' },
+    tagline: { ar: 'تقييم وتحاليل ونظام ومتابعتين', en: 'Assessment, tests, a plan and two follow-ups' },
+    items: [{ ar: 'تقييم طبي وقياسات', en: 'Medical assessment and measurements' }, { ar: 'تحاليل أساسية', en: 'Baseline tests' }, { ar: 'نظام غذائي مخصص', en: 'Personalised nutrition plan' }, { ar: 'زيارتين متابعة', en: 'Two follow-up visits' }],
+  },
+  {
+    id: 'glow-smile', order: 4, specialtyIds: ['dental', 'derma'], featured: true, published: true, pendingConfirmation: true, price: null, showPrice: false,
+    name: { ar: 'ابتسامة ونضارة', en: 'Smile & glow' },
+    tagline: { ar: 'الأسنان والبشرة في نفس اليوم، بمواعيد ورا بعض', en: 'Teeth and skin on the same day, back to back' },
+    items: [{ ar: 'كشف وتنظيف أسنان', en: 'Dental check-up and cleaning' }, { ar: 'استشارة جلدية', en: 'Dermatology consultation' }, { ar: 'خطة مكتوبة لكل عيادة', en: 'A written plan from each clinic' }, { ar: 'مواعيد متتالية في نفس اليوم', en: 'Back-to-back appointments on one day' }],
+  },
+  {
+    id: 'new-me', order: 5, specialtyIds: ['weight', 'derma'], featured: false, published: true, pendingConfirmation: true, price: null, showPrice: false,
+    name: { ar: 'بداية جديدة', en: 'Fresh start' },
+    tagline: { ar: 'تخسيس بمتابعة طبية مع عناية بالبشرة', en: 'Doctor-led weight care alongside skin care' },
+    items: [{ ar: 'تقييم طبي وتحاليل', en: 'Medical assessment and tests' }, { ar: 'نظام غذائي مخصص', en: 'Personalised nutrition plan' }, { ar: 'استشارة جلدية', en: 'Dermatology consultation' }, { ar: 'متابعة مشتركة', en: 'Joint follow-up' }],
+  },
+  {
+    id: 'full-checkin', order: 6, specialtyIds: ['dental', 'derma', 'weight'], featured: true, published: true, pendingConfirmation: true, price: null, showPrice: false,
+    name: { ar: 'الزيارة الشاملة', en: 'The full visit' },
+    tagline: { ar: 'التلات عيادات في يوم واحد، بترتيب يريحك', en: 'All three clinics in one day, arranged around you' },
+    items: [{ ar: 'كشف وتنظيف أسنان', en: 'Dental check-up and cleaning' }, { ar: 'استشارة جلدية', en: 'Dermatology consultation' }, { ar: 'تقييم الوزن والتحاليل', en: 'Weight assessment and tests' }, { ar: 'ملف واحد وخطة لكل عيادة', en: 'One file, a plan from each clinic' }],
   },
 ]
 

@@ -7,6 +7,7 @@ const dict = {
   nav_doctors: { ar: 'الأطباء', en: 'Doctors' },
   nav_center: { ar: 'المركز', en: 'The Center' },
   nav_contact: { ar: 'تواصل معنا', en: 'Contact' },
+  nav_packages: { ar: 'الباكدجات', en: 'Packages' },
   book: { ar: 'احجز ميعادك', en: 'Book a visit' },
   book_short: { ar: 'احجز', en: 'Book' },
   whatsapp: { ar: 'كلمنا واتساب', en: 'WhatsApp us' },

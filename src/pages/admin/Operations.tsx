@@ -157,9 +157,10 @@ function BookingForm({ initial, onSave, onClose }: { initial?: Booking; onSave: 
 }
 
 export function Bookings() {
-  const { bookings, specialties, doctors, upsert, remove } = useStore()
+  const { bookings, specialties, doctors, packages, upsert, remove } = useStore()
   const { l, lang } = useI18n()
   const [q, setQ] = useState('')
+  const group = (b: Booking) => (b.groupId ? bookings.filter((x) => x.groupId === b.groupId && x.status !== 'cancelled').sort((x, y) => x.slot.localeCompare(y.slot)) : [b])
   const [st, setSt] = useState<'' | BookingStatus>('')
   const [sp, setSp] = useState('')
   const [edit, setEdit] = useState<Booking | null | undefined>(undefined)
@@ -167,14 +168,23 @@ export function Bookings() {
     .filter((b) => (!st || b.status === st) && (!sp || b.specialtyId === sp) && (!q || b.name.includes(q) || b.phone.includes(q)))
     .sort((a, b) => (b.date + b.slot).localeCompare(a.date + a.slot))
   const sname = (id: string) => l(specialties.find((s) => s.id === id)?.name)
-  const reminder = (b: Booking) => lang === 'ar'
-    ? `أهلًا ${b.name}، بنفكّر حضرتك بميعادك في مركز Insta care الطبي · المقطم (${sname(b.specialtyId)}) يوم ${b.date} الساعة ${b.slot}. لو محتاج تغيّر الميعاد ابعتلنا هنا.`
-    : `Hello ${b.name}, a reminder of your ${sname(b.specialtyId)} appointment at Insta care Medical Center on ${b.date} at ${b.slot}.`
+  const reminder = (b: Booking) => {
+    const g = group(b)
+    if (g.length > 1) {
+      const list = g.map((x) => `${sname(x.specialtyId)} ${x.slot}`).join(lang === 'ar' ? '، ' : ', ')
+      return lang === 'ar'
+        ? `أهلًا ${b.name}، بنفكّر حضرتك بمواعيدك في مركز Insta care الطبي · المقطم يوم ${b.date}: ${list}. لو محتاج تغيّر أي ميعاد ابعتلنا هنا.`
+        : `Hello ${b.name}, a reminder of your appointments at Insta care Medical Center on ${b.date}: ${list}.`
+    }
+    return lang === 'ar'
+      ? `أهلًا ${b.name}، بنفكّر حضرتك بميعادك في مركز Insta care الطبي · المقطم (${sname(b.specialtyId)}) يوم ${b.date} الساعة ${b.slot}. لو محتاج تغيّر الميعاد ابعتلنا هنا.`
+      : `Hello ${b.name}, a reminder of your ${sname(b.specialtyId)} appointment at Insta care Medical Center on ${b.date} at ${b.slot}.`
+  }
 
   return (
     <>
       <PageHead title={l(A.bookings)} sub={`${rows.length} / ${bookings.length}`} actions={<>
-        <Btn variant="ghost" onClick={() => download('bookings.csv', toCSV(rows.map((b) => ({ date: b.date, time: b.slot, name: b.name, phone: b.phone, specialty: sname(b.specialtyId), status: b.status, source: b.source, reminder: b.reminderSent }))))}><Download className="h-4 w-4" />{l(A.export)}</Btn>
+        <Btn variant="ghost" onClick={() => download('bookings.csv', toCSV(rows.map((b) => ({ date: b.date, time: b.slot, name: b.name, phone: b.phone, specialty: sname(b.specialtyId), visit: b.groupId || '', package: b.packageId || '', status: b.status, source: b.source, reminder: b.reminderSent }))))}><Download className="h-4 w-4" />{l(A.export)}</Btn>
         <Btn variant="brand" onClick={() => setEdit(null)}><Plus className="h-4 w-4" />{l(A.add)}</Btn>
       </>} />
       <Card className="!p-0">
@@ -197,7 +207,14 @@ export function Bookings() {
                 <tr key={b.id} className="hover:bg-sand/40 [&>td]:px-4 [&>td]:py-3">
                   <td dir="ltr" className="whitespace-nowrap text-start rtl:text-right"><b>{b.date}</b> <span className="text-ink/50">{b.slot}</span></td>
                   <td><div className="font-medium">{b.name} {b.firstVisit && <span className="ms-1 rounded bg-brand/15 px-1.5 py-0.5 text-[10px] text-brand-deep">{lang === 'ar' ? 'جديد' : 'NEW'}</span>}</div><div className="text-xs text-ink/50" dir="ltr">{b.phone}</div></td>
-                  <td>{sname(b.specialtyId)}<div className="text-xs text-ink/45">{l(doctors.find((d) => d.id === b.doctorId)?.name)}</div></td>
+                  <td>{sname(b.specialtyId)}<div className="text-xs text-ink/45">{l(doctors.find((d) => d.id === b.doctorId)?.name)}</div>
+                    {(b.groupId || b.packageId) && (
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {b.groupId && <span title={group(b).map((x) => `${x.slot} ${sname(x.specialtyId)}`).join(' · ')} className="rounded bg-brand/15 px-1.5 py-0.5 text-[10px] text-brand-deep">{lang === 'ar' ? `زيارة ${group(b).length} عيادات` : `${group(b).length}-clinic visit`}</span>}
+                        {b.packageId && <span className="rounded bg-ink/5 px-1.5 py-0.5 text-[10px] text-ink/60">{l(packages.find((p) => p.id === b.packageId)?.name) || b.packageId}</span>}
+                      </div>
+                    )}
+                  </td>
                   <td className="text-ink/60">{b.source}</td>
                   <td>
                     <select value={b.status} onChange={(e) => upsert('bookings', { ...b, status: e.target.value as BookingStatus })} className={`rounded-full border-0 px-3 py-1.5 text-xs font-semibold ${STATUS[b.status].c}`}>

@@ -1,8 +1,8 @@
-import { useMemo, useRef, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { useRef, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { ArrowUpRight, Check, MapPin, Clock, Phone, ArrowLeft, ArrowRight, Plus } from 'lucide-react'
+import { ArrowUpRight, Check, MapPin, Clock, Phone, Plus } from 'lucide-react'
 import BlurText from '@/components/reactbits/BlurText'
 import SpotlightCard from '@/components/reactbits/SpotlightCard'
 import Img from '@/components/site/Img'
@@ -11,7 +11,7 @@ import { Reveal, Stagger, prefersReducedMotion } from '@/lib/motion'
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
 import { DoctorCard, CTA } from './Home'
-import type { Booking } from '@/data/types'
+import { PackagesSection } from './Packages'
 
 function PageHero({ eyebrow, title, sub, image }: { eyebrow: string; title: string; sub?: string; image?: string }) {
   const { lang } = useI18n()
@@ -219,6 +219,8 @@ export function SpecialtyPage() {
         </div>
       </section>
 
+      <PackagesSection specialtyId={s.id} />
+
       {!!s.aftercare?.length && (
         <section className="mx-auto grid max-w-[1400px] gap-10 px-6 pt-20 md:grid-cols-12 md:px-10 md:pt-28">
           <Reveal className="md:col-span-4">
@@ -291,149 +293,6 @@ export function DoctorsPage() {
   )
 }
 
-const SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00']
-
-export function BookPage() {
-  const { t, l, lang } = useI18n()
-  const { specialties, doctors, upsert, uid, bookings } = useStore()
-  const [params] = useSearchParams()
-  const [step, setStep] = useState(() => (params.get('s') && (params.get('d') || params.get('date')) ? 1 : 0))
-  const [done, setDone] = useState(false)
-  const [err, setErr] = useState('')
-  const [f, setF] = useState({ specialtyId: params.get('s') || '', doctorId: params.get('d') || '', date: params.get('date') || '', slot: '', name: '', phone: '', firstVisit: true, notes: '' })
-  const list = specialties.filter((s) => s.published).sort((a, b) => a.order - b.order)
-  const docs = doctors.filter((d) => d.published && d.specialtyId === f.specialtyId)
-
-  const days = useMemo(() => {
-    const out: Date[] = []
-    const start = new Date(Math.max(Date.now(), new Date('2027-01-01').getTime()))
-    const doc = doctors.find((x) => x.id === f.doctorId)
-    for (let i = 0; out.length < 14 && i < 60; i++) {
-      const d = new Date(start.getTime() + i * 864e5)
-      // the chosen doctor's clinic days, otherwise every day but Friday (until hours are confirmed)
-      if (doc ? doc.days.includes(d.getDay()) : d.getDay() !== 5) out.push(d)
-    }
-    return out
-  }, [doctors, f.doctorId])
-  const docHours = doctors.find((x) => x.id === f.doctorId)?.hours
-  const slots = docHours?.from && docHours?.to ? SLOTS.filter((x) => x >= docHours.from && x < docHours.to) : SLOTS
-  const taken = new Set(bookings.filter((b) => b.date === f.date && b.specialtyId === f.specialtyId && b.status !== 'cancelled').map((b) => b.slot))
-  const fmt = (d: Date) => d.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
-
-  const submit = () => {
-    if (!f.name.trim()) return setErr(t('b_err_name'))
-    if (!/^01[0125]\d{8}$/.test(f.phone.replace(/\s/g, ''))) return setErr(t('b_err_phone'))
-    const b: Booking = {
-      id: uid(), createdAt: new Date().toISOString(), name: f.name.trim(), phone: f.phone.replace(/\s/g, ''),
-      specialtyId: f.specialtyId, doctorId: f.doctorId || undefined, date: f.date, slot: f.slot,
-      firstVisit: f.firstVisit, notes: f.notes, source: 'الموقع', status: 'new', reminderSent: false,
-    }
-    upsert('bookings', b)
-    setDone(true)
-  }
-
-  const canNext = [!!f.specialtyId, !!f.date && !!f.slot, true][step]
-  const Prev = lang === 'ar' ? ArrowRight : ArrowLeft
-  const Next = lang === 'ar' ? ArrowLeft : ArrowRight
-
-  return (
-    <section className="grain relative overflow-hidden min-h-[100svh] bg-ink pb-24 pt-36 text-ivory">
-      <div className="pointer-events-none absolute -top-32 end-0 h-[500px] w-[600px] rounded-full bg-brand/20 blur-[120px]" />
-      <div className="relative mx-auto max-w-[1000px] px-6">
-        <div className="eyebrow text-brand">{t('book')}</div>
-        <h1 className="font-display mt-4 text-5xl md:text-7xl">{t('b_title')}</h1>
-        <p className="mt-4 max-w-xl text-ivory/60">{t('b_sub')}</p>
-
-        {done ? (
-          <div className="glass mt-12 rounded-[18px] p-10 text-center md:p-16">
-            <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-brand text-ink"><Check className="h-9 w-9" /></div>
-            <h2 className="font-display mt-8 text-4xl">{t('b_done_t')}</h2>
-            <p className="mx-auto mt-3 max-w-md text-ivory/70">{t('b_done_d')}</p>
-            <Link to="/" className="mt-10 inline-flex rounded-full border border-ivory/20 px-7 py-3 hover:border-brand hover:text-brand">{t('nav_home')}</Link>
-          </div>
-        ) : (
-          <div className="glass mt-12 rounded-[18px] p-6 md:p-10">
-            <ol className="flex gap-2">
-              {[t('b_step1'), t('b_step2'), t('b_step3')].map((x, i) => (
-                <li key={i} className={`flex-1 border-t-2 pt-3 text-sm transition ${i <= step ? 'border-brand text-ivory' : 'border-ivory/15 text-ivory/40'}`}>
-                  <span className="font-[Barlow_Semi_Condensed] font-semibold me-2">0{i + 1}</span>{x}
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-10 min-h-[320px]">
-              {step === 0 && (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {list.map((s) => (
-                    <button key={s.id} onClick={() => setF({ ...f, specialtyId: s.id, doctorId: '' })}
-                      className={`flex items-center justify-between rounded-2xl border px-5 py-4 text-start transition ${f.specialtyId === s.id ? 'border-brand bg-brand/10' : 'border-ivory/10 hover:border-ivory/30'}`}>
-                      <span><span className="block text-lg">{l(s.name)}</span><span className="text-xs text-ivory/50">{l(s.tagline)}</span></span>
-                      {f.specialtyId === s.id && <Check className="h-5 w-5 shrink-0 text-brand" />}
-                    </button>
-                  ))}
-                </div>
-              )}
-              {step === 1 && (
-                <div>
-                  {docs.length > 0 && (
-                    <div className="mb-8 flex flex-wrap gap-2">
-                      {[{ id: '', name: { ar: t('b_any_doctor'), en: t('b_any_doctor') } }, ...docs].map((d) => (
-                        <button key={d.id} onClick={() => setF({ ...f, doctorId: d.id, date: '', slot: '' })} className={`rounded-full border px-4 py-2 text-sm ${f.doctorId === d.id ? 'border-brand bg-brand text-ink' : 'border-ivory/15'}`}>{l(d.name)}</button>
-                      ))}
-                    </div>
-                  )}
-                  <div className="text-sm text-ivory/50">{t('b_date')}</div>
-                  <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-2" data-lenis-prevent>
-                    {days.map((d) => {
-                      const v = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-                      return (
-                        <button key={v} onClick={() => setF({ ...f, date: v, slot: '' })} className={`shrink-0 rounded-2xl border px-4 py-3 text-sm transition ${f.date === v ? 'border-brand bg-brand text-ink' : 'border-ivory/15 hover:border-ivory/40'}`}>{fmt(d)}</button>
-                      )
-                    })}
-                  </div>
-                  {f.date && (
-                    <>
-                      <div className="mt-8 text-sm text-ivory/50">{t('b_slot')}</div>
-                      <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6" dir="ltr">
-                        {slots.map((s) => (
-                          <button key={s} disabled={taken.has(s)} onClick={() => setF({ ...f, slot: s })}
-                            className={`rounded-xl border py-3 text-sm transition disabled:cursor-not-allowed disabled:opacity-25 disabled:line-through ${f.slot === s ? 'border-brand bg-brand text-ink' : 'border-ivory/15 hover:border-ivory/40'}`}>{s}</button>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-              )}
-              {step === 2 && (
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <label className="block"><span className="text-sm text-ivory/60">{t('b_name')}</span>
-                    <input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className="mt-2 w-full rounded-2xl border border-ivory/15 bg-ivory/5 px-5 py-4 outline-none focus:border-brand" /></label>
-                  <label className="block"><span className="text-sm text-ivory/60">{t('b_phone')}</span>
-                    <input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} inputMode="tel" dir="ltr" placeholder="01xxxxxxxxx" className="mt-2 w-full rounded-2xl border border-ivory/15 bg-ivory/5 px-5 py-4 text-start outline-none focus:border-brand rtl:text-right" /></label>
-                  <label className="block sm:col-span-2"><span className="text-sm text-ivory/60">{t('b_notes')}</span>
-                    <textarea value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} rows={3} className="mt-2 w-full rounded-2xl border border-ivory/15 bg-ivory/5 px-5 py-4 outline-none focus:border-brand" /></label>
-                  <label className="flex items-center gap-3 text-ivory/80">
-                    <input type="checkbox" checked={f.firstVisit} onChange={(e) => setF({ ...f, firstVisit: e.target.checked })} className="h-5 w-5 accent-[#00a6c0]" /> {t('b_first')}
-                  </label>
-                  {err && <p className="text-sm text-red-300 sm:col-span-2">{err}</p>}
-                </div>
-              )}
-            </div>
-
-            <div className="mt-8 flex items-center justify-between border-t border-ivory/10 pt-6">
-              <button onClick={() => setStep((s) => Math.max(0, s - 1))} className={`inline-flex items-center gap-2 text-ivory/60 hover:text-ivory ${step === 0 ? 'invisible' : ''}`}><Prev className="h-4 w-4" />{t('back')}</button>
-              {step < 2 ? (
-                <button disabled={!canNext} onClick={() => setStep((s) => s + 1)} className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-ink transition disabled:opacity-30">{t('next')} <Next className="h-4 w-4" /></button>
-              ) : (
-                <button onClick={submit} className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-ink">{t('confirm')}</button>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
-  )
-}
 
 export function ContactPage() {
   const { t, l } = useI18n()

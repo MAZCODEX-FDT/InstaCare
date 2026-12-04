@@ -10,6 +10,7 @@ export const A = {
   schedule: { ar: 'الجدول', en: 'Schedule' },
   doctors: { ar: 'الأطباء', en: 'Doctors' },
   specialties: { ar: 'التخصصات', en: 'Specialties' },
+  packages: { ar: 'الباكدجات', en: 'Packages' },
   settings: { ar: 'إعدادات الموقع', en: 'Site settings' },
   view_site: { ar: 'عرض الموقع', en: 'View site' },
   logout: { ar: 'خروج', en: 'Log out' },
