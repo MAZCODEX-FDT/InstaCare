@@ -84,7 +84,7 @@ export default function AdminLayout() {
   )
 
   return (
-    <div className="admin-scope min-h-screen bg-[#eef3f7] text-ink">
+    <div className="admin-scope min-h-screen bg-[#efeee9] text-ink">
       <aside className="group/rail fixed inset-y-0 start-0 z-40 hidden w-[76px] overflow-hidden bg-ink text-ivory transition-[width] duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:w-[248px] hover:shadow-2xl md:block">
         <Rail />
       </aside>

@@ -67,7 +67,7 @@ export const OUTCOME: Record<EnquiryOutcome, L10n> = {
 export const SOURCES = ['إعلان أسنان', 'إعلان جلدية', 'إعلان تخسيس', 'Google', 'تحويل داخلي', 'ترشيح', 'بوست / Reel', 'الموقع', 'تاني']
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-3xl border border-ink/[0.07] bg-white p-6 shadow-[0_1px_0_rgba(14,27,44,.03),0_20px_40px_-30px_rgba(14,27,44,.25)] ${className}`}>{children}</div>
+  return <div className={`rounded-3xl border border-ink/[0.07] bg-white p-6 shadow-[0_1px_0_rgba(34,40,49,.03),0_20px_40px_-30px_rgba(34,40,49,.25)] ${className}`}>{children}</div>
 }
 
 export function PageHead({ title, sub, actions }: { title: string; sub?: string; actions?: ReactNode }) {

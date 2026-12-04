@@ -15,7 +15,7 @@ export default function ContainerScroll({ header, children }: { header: ReactNod
   return (
     <div ref={ref} className="relative mx-auto max-w-[1200px] px-4 [perspective:1200px]">
       <div data-head className="mx-auto max-w-3xl text-center">{header}</div>
-      <div data-card className="mx-auto mt-12 origin-top rounded-[18px] border-[6px] border-ink/90 bg-ink p-2 shadow-[0_60px_120px_-40px_rgba(14,27,44,.6)] md:p-3">
+      <div data-card className="mx-auto mt-12 origin-top rounded-[18px] border-[6px] border-ink/90 bg-ink p-2 shadow-[0_60px_120px_-40px_rgba(34,40,49,.6)] md:p-3">
         <div className="overflow-hidden rounded-[12px]">{children}</div>
       </div>
     </div>

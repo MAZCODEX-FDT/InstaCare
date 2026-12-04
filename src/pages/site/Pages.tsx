@@ -87,7 +87,7 @@ export function SpecialtyPage() {
           </div>
         </Reveal>
         <Reveal className="md:col-span-5" delay={0.15}>
-          <SpotlightCard theme="light" spotlightColor="rgba(0,174,239,0.18)" className="!rounded-[16px] !p-8">
+          <SpotlightCard theme="light" spotlightColor="rgba(0,166,192,0.18)" className="!rounded-[16px] !p-8">
             <div className="eyebrow text-brand-deep">{t('services')}</div>
             <ul className="mt-6 space-y-4">
               {s.services.map((x, i) => (
@@ -289,7 +289,7 @@ export function BookPage() {
                   <label className="block sm:col-span-2"><span className="text-sm text-ivory/60">{t('b_notes')}</span>
                     <textarea value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} rows={3} className="mt-2 w-full rounded-2xl border border-ivory/15 bg-ivory/5 px-5 py-4 outline-none focus:border-brand" /></label>
                   <label className="flex items-center gap-3 text-ivory/80">
-                    <input type="checkbox" checked={f.firstVisit} onChange={(e) => setF({ ...f, firstVisit: e.target.checked })} className="h-5 w-5 accent-[#00aeef]" /> {t('b_first')}
+                    <input type="checkbox" checked={f.firstVisit} onChange={(e) => setF({ ...f, firstVisit: e.target.checked })} className="h-5 w-5 accent-[#00a6c0]" /> {t('b_first')}
                   </label>
                   {err && <p className="text-sm text-red-300 sm:col-span-2">{err}</p>}
                 </div>

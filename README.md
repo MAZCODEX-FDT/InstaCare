@@ -37,7 +37,7 @@ Dashboard: `/admin` (passcode from `VITE_ADMIN_PASSCODE`, default `instacare2027
 Arabic text is only animated by word or by block, never per letter, so letters stay joined.
 
 ## Brand & content rules applied
-- Brand Guidelines v1.0: Insta Sky `#00AEEF`, Midnight Navy `#0E1B2C`, Deep Sky `#0077B6` (links on white), Ice `#E3F5FD`, Mist `#F2F5F8`, Slate `#5B6B7C`. Tajawal (Arabic), Barlow (body), Barlow Semi Condensed (headings). Official SVG logos in `public/brand/`; favicon is the navy app icon. Primary button = Sky fill, navy text, pill. Sticky WhatsApp = navy, bottom-left.
+- Palette chosen by the client (4 Dec 2026): Charcoal `#222831`, Slate Navy `#283B48`, Turquoise `#00A6C0` (with `#007B8E` for text on light), Stone `#D8D7CE`. Logo SVGs in `public/brand/` were recoloured to match; replace with the updated guideline files when they are issued. Tajawal (Arabic), Barlow (body), Barlow Semi Condensed (headings). Official SVG logos in `public/brand/`; favicon is the navy app icon. Primary button = Sky fill, navy text, pill. Sticky WhatsApp = navy, bottom-left.
 - Fixed name: «مركز Insta care الطبي · المقطم».
 - No prices shown by default (fee goes in the confirmation message). Each specialty has a "Show price" switch for when the center approves.
 - No promised results, no drug names, no before/after.

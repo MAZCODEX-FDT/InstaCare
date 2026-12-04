@@ -49,19 +49,19 @@ function Hero() {
     <section ref={ref} className="grain relative flex min-h-[100svh] items-end overflow-hidden bg-ink text-ivory">
       <div className="absolute inset-0 opacity-90">
         {desktop && !prefersReducedMotion() ? (
-          <Aurora colorStops={['#16324f', '#00aeef', '#0e1b2c']} amplitude={0.9} blend={0.6} speed={0.5} />
+          <Aurora colorStops={['#283b48', '#00a6c0', '#222831']} amplitude={0.9} blend={0.6} speed={0.5} />
         ) : (
-          <div className="h-full w-full bg-[radial-gradient(80%_60%_at_70%_0%,#00aeef55,transparent_60%),radial-gradient(70%_60%_at_10%_20%,#16324f,transparent_70%)]" />
+          <div className="h-full w-full bg-[radial-gradient(80%_60%_at_70%_0%,#00a6c055,transparent_60%),radial-gradient(70%_60%_at_10%_20%,#283b48,transparent_70%)]" />
         )}
       </div>
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,#0e1b2c_5%,transparent_60%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,#222831_5%,transparent_60%)]" />
 
       <div data-hero-inner className="relative mx-auto w-full max-w-[1400px] px-6 pb-16 pt-40 md:px-10 md:pb-24">
         <div data-hero-fade className="flex flex-wrap items-center gap-3">
           <span className="glass rounded-full px-4 py-1.5 text-xs text-ivory/80">{t('hero_eyebrow')}</span>
           {daysLeft > 0 && (
             <span className="glass rounded-full px-4 py-1.5 text-xs">
-              <ShinyText text={`${t('opening_in')} ${daysLeft} ${t('days')}`} color="#e3f5fd" shineColor="#ffffff" speed={3} />
+              <ShinyText text={`${t('opening_in')} ${daysLeft} ${t('days')}`} color="#d8d7ce" shineColor="#ffffff" speed={3} />
             </span>
           )}
         </div>
@@ -72,7 +72,7 @@ function Hero() {
 
         <div className="mt-8 grid items-end gap-10 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p data-hero-fade className="font-display text-2xl text-brand-soft md:text-3xl">
+            <p data-hero-fade className="font-display text-2xl text-stone md:text-3xl">
               {t('hero_rotate_pre')}{' '}
               <TextRotate words={words} className="text-brand" />
             </p>
@@ -168,7 +168,7 @@ function Promises() {
         <Stagger className="mt-16 grid gap-5 md:grid-cols-3">
           {items.map(({ Icon, t: title, d }, i) => (
             <div data-stagger key={i}>
-              <SpotlightCard theme="dark" spotlightColor="rgba(0,174,239,0.22)" className="h-full !rounded-[16px] !p-9" style={{ '--spotlight-card-surface': '#0a2238', '--spotlight-card-border': 'rgba(191,233,251,0.12)' } as CSSProperties}>
+              <SpotlightCard theme="dark" spotlightColor="rgba(0,166,192,0.22)" className="h-full !rounded-[16px] !p-9" style={{ '--spotlight-card-surface': '#283b48', '--spotlight-card-border': 'rgba(216,215,206,0.12)' } as CSSProperties}>
                 <div className="flex items-center justify-between">
                   <span className="grid h-14 w-14 place-items-center rounded-2xl border border-brand/30 text-brand"><Icon className="h-6 w-6" /></span>
                   <span className="font-[Barlow_Semi_Condensed] font-semibold text-5xl text-ivory/10">0{i + 1}</span>
@@ -296,7 +296,7 @@ export function DoctorCard({ d, spec }: { d: import('@/data/types').Doctor; spec
         {d.photo ? (
           <Img src={d.photo} alt={l(d.name)} className="h-full w-full object-cover transition duration-[1200ms] group-hover:scale-105" />
         ) : (
-          <div className="grain relative flex h-full w-full items-center justify-center bg-[radial-gradient(90%_70%_at_50%_20%,#16324f,#0e1b2c)]">
+          <div className="grain relative flex h-full w-full items-center justify-center bg-[radial-gradient(90%_70%_at_50%_20%,#283b48,#222831)]">
             <Mark variant="white" className="h-28 w-28 opacity-20" />
             <span className="absolute bottom-5 start-5 rounded-full border border-ivory/15 px-3 py-1 text-[0.7rem] text-ivory/50">{t('doctor_photo_soon')}</span>
           </div>

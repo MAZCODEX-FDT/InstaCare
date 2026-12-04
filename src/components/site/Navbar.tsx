@@ -49,7 +49,7 @@ export default function Navbar() {
   return (
     <>
       {settings.showAnnouncement && (
-        <div className="relative z-50 bg-ink py-2 text-center text-[0.78rem] text-brand-soft">
+        <div className="relative z-50 bg-ink py-2 text-center text-[0.78rem] text-stone">
           {l(settings.announcement)}
         </div>
       )}

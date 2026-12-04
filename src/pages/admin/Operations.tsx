@@ -8,7 +8,7 @@ import { A, Btn, Card, Check, Field, Modal, OUTCOME, PageHead, SOURCES, STATUS, 
 
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0)
 const wa = (phone: string, text = '') => `https://wa.me/2${phone.replace(/\D/g, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`
-const BRAND = ['#00aeef', '#0e1b2c', '#0077b6', '#5b6b7c', '#e3f5fd', '#16324f', '#7fd3f5', '#3a4b5e', '#cfe9f7', '#33bef2']
+const BRAND = ['#00a6c0', '#222831', '#007b8e', '#5f6b74', '#d6f0f4', '#283b48', '#7fd0dc', '#3b4f5e', '#d8d7ce', '#33b8cc']
 
 function Kpi({ Icon, label, value, hint, tone = 'default' }: { Icon: typeof Users; label: string; value: string | number; hint?: string; tone?: 'default' | 'warn' }) {
   return (
@@ -75,12 +75,12 @@ export function Overview() {
           <div className="mt-4 h-64" dir="ltr">
             <ResponsiveContainer>
               <AreaChart data={daily} margin={{ left: -20, right: 8 }}>
-                <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#00aeef" stopOpacity={0.4} /><stop offset="1" stopColor="#00aeef" stopOpacity={0} /></linearGradient></defs>
-                <CartesianGrid stroke="#0e1b2c10" vertical={false} />
-                <XAxis dataKey="d" tick={{ fontSize: 11 }} stroke="#0e1b2c55" />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} stroke="#0e1b2c55" />
-                <Tooltip contentStyle={{ borderRadius: 14, border: '1px solid #0e1b2c14' }} />
-                <Area type="monotone" dataKey="v" name={l(A.bookings)} stroke="#0077b6" strokeWidth={2.5} fill="url(#g)" />
+                <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#00a6c0" stopOpacity={0.4} /><stop offset="1" stopColor="#00a6c0" stopOpacity={0} /></linearGradient></defs>
+                <CartesianGrid stroke="#22283110" vertical={false} />
+                <XAxis dataKey="d" tick={{ fontSize: 11 }} stroke="#22283155" />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} stroke="#22283155" />
+                <Tooltip contentStyle={{ borderRadius: 14, border: '1px solid #22283114' }} />
+                <Area type="monotone" dataKey="v" name={l(A.bookings)} stroke="#007b8e" strokeWidth={2.5} fill="url(#g)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -91,7 +91,7 @@ export function Overview() {
             <ResponsiveContainer>
               <BarChart data={bySource} layout="vertical" margin={{ left: 10 }}>
                 <XAxis type="number" hide />
-                <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 11 }} stroke="#0e1b2c55" />
+                <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 11 }} stroke="#22283155" />
                 <Tooltip contentStyle={{ borderRadius: 14 }} />
                 <Bar dataKey="value" radius={[0, 8, 8, 0]}>{bySource.map((_, i) => <Cell key={i} fill={BRAND[i % BRAND.length]} />)}</Bar>
               </BarChart>
@@ -106,12 +106,12 @@ export function Overview() {
           <div className="mt-4 h-72" dir="ltr">
             <ResponsiveContainer>
               <BarChart data={bySpec} margin={{ left: -20 }}>
-                <CartesianGrid stroke="#0e1b2c10" vertical={false} />
-                <XAxis dataKey="name" tick={{ fontSize: 11 }} stroke="#0e1b2c55" interval={0} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} stroke="#0e1b2c55" />
+                <CartesianGrid stroke="#22283110" vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 11 }} stroke="#22283155" interval={0} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} stroke="#22283155" />
                 <Tooltip contentStyle={{ borderRadius: 14 }} />
-                <Bar dataKey="enquiries" name={l(A.enquiries)} fill="#e3f5fd" radius={[8, 8, 0, 0]} />
-                <Bar dataKey="bookings" name={l(A.bookings)} fill="#0e1b2c" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="enquiries" name={l(A.enquiries)} fill="#d8d7ce" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="bookings" name={l(A.bookings)} fill="#222831" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
