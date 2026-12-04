@@ -68,7 +68,7 @@ export function SpecialtiesIndex() {
 
 export function SpecialtyPage() {
   const { slug } = useParams()
-  const { t, l } = useI18n()
+  const { t, l, lang } = useI18n()
   const { specialties, doctors } = useStore()
   const s = specialties.find((x) => x.slug === slug && x.published)
   const [open, setOpen] = useState(0)
@@ -105,6 +105,54 @@ export function SpecialtyPage() {
           </SpotlightCard>
         </Reveal>
       </section>
+
+      {(s.forWhom?.length || s.visit?.length) ? (
+        <section className="grain bg-ink py-24 text-ivory md:py-32">
+          <div className="mx-auto grid max-w-[1400px] gap-12 px-6 md:px-10 lg:grid-cols-12">
+            {!!s.forWhom?.length && (
+              <Reveal className="lg:col-span-4">
+                <div className="eyebrow text-brand">{lang === 'ar' ? 'مناسب ليك لو' : 'This is for you if'}</div>
+                <ul className="mt-6 space-y-4">
+                  {s.forWhom.map((x, i) => (
+                    <li key={i} className="flex items-start gap-3 border-b border-ivory/10 pb-4 text-lg text-ivory/80 last:border-0"><span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />{l(x)}</li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+            {!!s.visit?.length && (
+              <div className="lg:col-span-8">
+                <div className="eyebrow text-brand">{lang === 'ar' ? 'الزيارة خطوة بخطوة' : 'Your visit, step by step'}</div>
+                <Stagger className="mt-6 grid gap-4 sm:grid-cols-2">
+                  {s.visit.map((v, i) => (
+                    <div data-stagger key={i} className="rounded-[18px] border border-ivory/10 bg-ink-2/70 p-7">
+                      <span className="font-[Barlow_Semi_Condensed] text-4xl font-semibold text-brand/60">{i + 1}</span>
+                      <h3 className="font-display mt-6 text-2xl">{l(v.t)}</h3>
+                      <p className="mt-2 leading-relaxed text-ivory/60">{l(v.d)}</p>
+                    </div>
+                  ))}
+                </Stagger>
+              </div>
+            )}
+          </div>
+        </section>
+      ) : null}
+
+      {!!s.prep?.length && (
+        <section className="mx-auto grid max-w-[1400px] gap-10 px-6 py-24 md:grid-cols-12 md:px-10">
+          <Reveal className="md:col-span-4">
+            <div className="eyebrow text-brand-deep">{lang === 'ar' ? 'قبل زيارتك' : 'Before your visit'}</div>
+            <h2 className="font-display mt-4 text-4xl md:text-5xl">{lang === 'ar' ? 'عشان تستفيد من الكشف' : 'To get the most from it'}</h2>
+          </Reveal>
+          <Stagger className="grid gap-4 sm:grid-cols-2 md:col-span-8">
+            {s.prep.map((x, i) => (
+              <div data-stagger key={i} className="flex items-start gap-4 rounded-[16px] bg-sand p-6">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ivory font-[Barlow_Semi_Condensed] font-semibold text-brand-deep">{i + 1}</span>
+                <span className="text-ink/75">{l(x)}</span>
+              </div>
+            ))}
+          </Stagger>
+        </section>
+      )}
 
       <section className="bg-sand/50 py-24">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
@@ -163,7 +211,7 @@ export function DoctorsPage() {
       <PageHero eyebrow={t('doctors_eyebrow')} title={t('doctors_title')} />
       <section className="mx-auto max-w-[1400px] px-6 py-24 md:px-10">
         <Stagger className="grid gap-6 md:grid-cols-3">
-          {doctors.filter((d) => d.published).map((d) => <DoctorCard key={d.id} d={d} spec={l(specialties.find((s) => s.id === d.specialtyId)?.name)} />)}
+          {doctors.filter((d) => d.published && specialties.some((s) => s.id === d.specialtyId && s.published)).map((d) => <DoctorCard key={d.id} d={d} spec={l(specialties.find((s) => s.id === d.specialtyId)?.name)} />)}
         </Stagger>
       </section>
       <CTA />

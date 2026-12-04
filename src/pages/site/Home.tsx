@@ -20,6 +20,7 @@ import { Reveal, Stagger, prefersReducedMotion } from '@/lib/motion'
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
 import { IMAGES } from '@/data/seed'
+import { Treatments, Standards, FirstVisit, HealthNotes, FindUs } from './More'
 
 function useIsDesktop() {
   const [d, setD] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 768)
@@ -113,7 +114,7 @@ function Marquee() {
   return (
     <div ref={ref} className="overflow-hidden border-y border-ink/10 bg-sand py-6" dir="ltr">
       <div data-track className="flex w-max gap-12 whitespace-nowrap font-display text-3xl text-ink/80 md:text-5xl">
-        {[...list, ...list].map((s, i) => (
+        {Array.from({ length: Math.max(2, Math.ceil(12 / Math.max(list.length, 1))) * 2 }, () => list).flat().map((s, i) => (
           <span key={i} className="flex items-center gap-12">
             {l(s.name)} <Plus className="h-6 w-6 text-brand" />
           </span>
@@ -271,7 +272,7 @@ function Journey() {
 function Doctors() {
   const { t, l } = useI18n()
   const { doctors, specialties } = useStore()
-  const list = doctors.filter((d) => d.published)
+  const list = doctors.filter((d) => d.published && specialties.some((s) => s.id === d.specialtyId && s.published))
   return (
     <section className="mx-auto max-w-[1400px] px-6 py-28 md:px-10 md:py-36">
       <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -340,12 +341,20 @@ function FAQ() {
         ['ينفع أشوف تخصصين في نفس الزيارة؟', 'أيوه، لو الدكتور شاف إنك محتاج تخصص تاني، بنرتب لك الكشف في نفس اليوم على قد ما نقدر.'],
         ['الحجز بيتأكد إزاي؟', 'بعد ما تحجز من الموقع أو واتساب، بتوصلك رسالة تأكيد، وتذكير قبل ميعادك بيوم.'],
         ['المركز فين بالظبط؟', 'في الهضبة الوسطى بالمقطم. العنوان التفصيلي ولينك الخريطة في صفحة تواصل معنا.'],
+        ['فيه دكتورات ستات؟', 'أيوه، عيادة الجلدية والتجميل مع د. أميرة، وعيادة السمنة والتخسيس مع د. ياسمين.'],
+        ['ينفع أحجز لحد من العيلة؟', 'أيوه، اكتب اسمه ورقمه في الحجز، أو ابعتلنا على واتساب وإحنا نرتب.'],
+        ['لو حبيت ألغي أو أغيّر ميعادي؟', 'ابعتلنا قبلها بيوم لو تقدر، وهنلاقيلك ميعاد تاني يناسبك.'],
+        ['هل الكشف بيكون مع الدكتور نفسه؟', 'أيوه، كل كشف بيكون مع الدكتور المتخصص بنفسه، ومعاه وقت كافي لأسئلتك.'],
       ]
     : [
         ['When will I know the cost?', 'The consultation fee is in your booking confirmation, and after the visit you receive a written plan pricing every step before anything begins.'],
         ['Can I see two specialties in one visit?', 'Yes. If your doctor feels you need another specialty, we arrange it the same day wherever possible.'],
         ['How is my booking confirmed?', 'After booking online or on WhatsApp you receive a confirmation, and a reminder the day before.'],
         ['Where exactly is the center?', 'In El Hadaba El Wosta, Mokattam. The full address and map link are on our contact page.'],
+        ['Do you have women doctors?', 'Yes. Dermatology & aesthetics is led by Dr. Amira, and weight management by Dr. Yasmin.'],
+        ['Can I book for a family member?', 'Yes. Enter their name and number when booking, or message us on WhatsApp and we will arrange it.'],
+        ['What if I need to cancel or move my appointment?', 'Let us know a day ahead if you can, and we will find another time that suits you.'],
+        ['Will I see the specialist in person?', 'Yes. Every consultation is with the specialist themselves, with enough time for your questions.'],
       ]
   const [open, setOpen] = useState(0)
   return (
@@ -404,11 +413,16 @@ export default function Home() {
         <p className="mt-5 max-w-xl text-ivory/75">{t('center_body')}</p>
       </ScrollExpandMedia>
       <Specialties />
+      <Treatments />
       <Stats />
+      <Standards />
       <Journey />
       <Doctors />
+      <FirstVisit />
       <LabSection />
+      <HealthNotes />
       <FAQ />
+      <FindUs />
       <CTA />
       <div className="sr-only"><Img src={IMAGES.consult} alt="" /></div>
     </>

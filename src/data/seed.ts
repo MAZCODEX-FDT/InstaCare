@@ -34,6 +34,27 @@ export const seedSpecialties: Specialty[] = [
       { q: { ar: 'هعرف التكلفة إمتى؟', en: 'When will I know the cost?' }, a: { ar: 'بعد الكشف مباشرة، في خطة علاج مكتوبة بسعر كل خطوة قبل ما نبدأ.', en: 'Right after the consultation, in a written plan that prices every step before anything begins.' } },
       { q: { ar: 'ابني بيخاف من دكتور الأسنان، تتعاملوا إزاي؟', en: 'My child is afraid of the dentist. How do you handle it?' }, a: { ar: 'أول زيارة بتكون تعارف هادي، والدكتور بيشرح لابنك كل خطوة قبلها.', en: 'The first visit is a calm introduction, and the doctor explains each step to your child before it happens.' } },
       { q: { ar: 'محتاج كام زيارة للزراعة؟', en: 'How many visits does an implant take?' }, a: { ar: 'بيختلف حسب الحالة، والدكتور بيوضح عدد الزيارات في الخطة بعد الكشف والأشعة.', en: 'It depends on your case; the doctor sets out the number of visits in your plan after the exam and X-ray.' } },
+      { q: { ar: 'بتشتغلوا بأدوات معقمة؟', en: 'Are your instruments sterilised?' }, a: { ar: 'أيوه، الأدوات بتتعقم بعد كل مريض، والأدوات اللي بتستخدم مرة واحدة بتتفتح قدامك.', en: 'Yes. Instruments are sterilised after every patient, and single-use items are opened in front of you.' } },
+      { q: { ar: 'ينفع أقسّط العلاج على زيارات؟', en: 'Can I spread treatment over several visits?' }, a: { ar: 'الخطة بتتقسم على زيارات، وتقدر ترتب مع الدكتور الأولويات حسب وقتك.', en: 'Your plan is split into visits, and you can agree priorities with the dentist to suit your schedule.' } }
+    ],
+    forWhom: [
+      { ar: 'لو عندك ألم أو حساسية في الأسنان', en: 'You have tooth pain or sensitivity' },
+      { ar: 'لو محتاج كشف وتنظيف دوري', en: 'You are due a check-up and cleaning' },
+      { ar: 'لو عايز تعرف خطة وتكلفة علاج كامل قبل ما تبدأ', en: 'You want to see a full plan and its cost before you start' },
+      { ar: 'لو بتفكر في زراعة أو تقويم أو تبييض', en: 'You are considering implants, braces or whitening' },
+      { ar: 'لو ابنك محتاج أول زيارة لدكتور أسنان', en: 'Your child needs their first dental visit' },
+    ],
+    visit: [
+      { t: { ar: 'كشف وأشعة', en: 'Exam and X-ray' }, d: { ar: 'الدكتور بيكشف ويطلب الأشعة اللي محتاجها بس.', en: 'The dentist examines you and orders only the X-rays you need.' } },
+      { t: { ar: 'شرح الحالة', en: 'Your case, explained' }, d: { ar: 'بيوريك الأشعة ويشرحلك اللي شايفه بكلام بسيط.', en: 'You see your X-ray and hear what the dentist found, in plain words.' } },
+      { t: { ar: 'خطة مكتوبة بالتكلفة', en: 'A written, priced plan' }, d: { ar: 'كل خطوة مكتوبة بسعرها وعدد زياراتها، وتاخدها معاك.', en: 'Every step is written down with its cost and number of visits, and it is yours to take home.' } },
+      { t: { ar: 'تبدأ لما تقرر', en: 'You start when you decide' }, d: { ar: 'مفيش ضغط. بتحجز الخطوة الجاية لما تكون جاهز.', en: 'No pressure. You book the next step when you are ready.' } },
+    ],
+    prep: [
+      { ar: 'هات أي أشعة أو تقارير قديمة للأسنان', en: 'Bring any previous dental X-rays or reports' },
+      { ar: 'قول للدكتور على أي أدوية بتاخدها أو أمراض مزمنة', en: 'Tell the dentist about any medicines or long-term conditions' },
+      { ar: 'لو عندك قلق من العلاج قول من الأول، وهناخد وقتنا', en: 'If you feel anxious about treatment, say so at the start and we will take our time' },
+      { ar: 'تعالى قبل ميعادك بعشر دقايق', en: 'Arrive ten minutes before your appointment' },
     ],
     image: img('1609840114035-3c981b782dfe'),
     doctorIds: ['ahmed-shokry'], consultFee: 300, showPrice: false,
@@ -57,6 +78,27 @@ export const seedSpecialties: Specialty[] = [
     faqs: [
       { q: { ar: 'هل الفيلر هيبان مش طبيعي؟', en: 'Will filler look unnatural?' }, a: { ar: 'الدكتورة بتشرح الكمية والمكان المناسب قبل أي حقن، والقرار في الآخر قرارك.', en: 'Your doctor explains the amount and placement before any injection, and the final decision is always yours.' } },
       { q: { ar: 'الاستشارة بتاخد قد إيه؟', en: 'How long is a consultation?' }, a: { ar: 'الوقت الكافي إنك تسألي كل اللي في بالك، من غير استعجال.', en: 'Long enough to ask everything on your mind, without being rushed.' } },
+      { q: { ar: 'هل الإجراءات بتتعمل في نفس يوم الاستشارة؟', en: 'Can a procedure happen on the day of the consultation?' }, a: { ar: 'أحيانًا، بس لو انتي مرتاحة وفهمتي كل حاجة. ممكن دايمًا تاخدي وقتك وتحجزي بعدين.', en: 'Sometimes, but only if you feel comfortable and fully informed. You can always take your time and book later.' } },
+      { q: { ar: 'الدكتورة ست؟', en: 'Is the doctor a woman?' }, a: { ar: 'أيوه، عيادة الجلدية والتجميل مع د. أميرة.', en: 'Yes. Dermatology and aesthetics are led by Dr. Amira.' } }
+    ],
+    forWhom: [
+      { ar: 'لو عندك حب شباب أو آثاره', en: 'You have acne or acne marks' },
+      { ar: 'لو عندك تصبغات أو كلف', en: 'You have pigmentation or melasma' },
+      { ar: 'لو بتعاني من تساقط الشعر', en: 'You are dealing with hair loss' },
+      { ar: 'لو عايزة نضارة طبيعية من غير مبالغة', en: 'You want natural-looking freshness, nothing overdone' },
+      { ar: 'لو عندك حساسية أو مشكلة جلدية محتاجة تشخيص', en: 'You have an allergy or skin condition that needs a diagnosis' },
+    ],
+    visit: [
+      { t: { ar: 'نسمعك الأول', en: 'We listen first' }, d: { ar: 'الدكتورة بتسأل عن روتينك وتاريخك مع البشرة قبل أي حاجة.', en: 'Your doctor asks about your routine and skin history before anything else.' } },
+      { t: { ar: 'فحص البشرة', en: 'Skin examination' }, d: { ar: 'فحص دقيق بإضاءة مناسبة عشان التشخيص يبقى صح.', en: 'A careful examination under proper light, so the diagnosis is right.' } },
+      { t: { ar: 'الخيارات بصراحة', en: 'Honest options' }, d: { ar: 'بتشرحلك المناسب ليكي والغير مناسب، ومن غير أي ضغط لإجراء.', en: 'You hear what suits you and what does not, with no pressure toward any procedure.' } },
+      { t: { ar: 'خطة ومتابعة', en: 'Plan and follow-up' }, d: { ar: 'روتين مكتوب وميعاد متابعة عشان نشوف التحسن مع بعض.', en: 'A written routine and a follow-up visit so we review progress together.' } },
+    ],
+    prep: [
+      { ar: 'تعالي من غير مكياج لو تقدري', en: 'Come without make-up if you can' },
+      { ar: 'هاتي أسماء المنتجات اللي بتستخدميها أو صورها', en: 'Bring the names or photos of the products you use' },
+      { ar: 'قولي للدكتورة لو حامل أو بترضعي', en: 'Tell your doctor if you are pregnant or breastfeeding' },
+      { ar: 'هاتي أي تحاليل أو تقارير قديمة', en: 'Bring any previous tests or reports' },
     ],
     image: img('1570172619644-dfd03ed5d881'),
     doctorIds: ['amira'], consultFee: 500, showPrice: false,
@@ -79,12 +121,33 @@ export const seedSpecialties: Specialty[] = [
     faqs: [
       { q: { ar: 'هل فيه أضرار للحقن؟', en: 'Are injections safe?' }, a: { ar: 'الدكتورة بتقيّم حالتك الأول وبتشرحلك بصراحة إذا كانت مناسبة ليك ولا لأ، وإيه البدائل.', en: 'Your doctor assesses you first and tells you honestly whether they suit you, and what the alternatives are.' } },
       { q: { ar: 'هل لازم أمشي على رجيم قاسي؟', en: 'Do I need a strict diet?' }, a: { ar: 'لأ. النظام بيتعمل على أكلك وروتينك عشان تقدر تكمل عليه.', en: 'No. Your plan is built around your food and routine so you can keep it up.' } },
+      { q: { ar: 'هخس كام كيلو في الشهر؟', en: 'How much will I lose per month?' }, a: { ar: 'بيختلف من شخص للتاني. الدكتورة بتحط معاك هدف واقعي بعد التقييم، ومش بنوعد بأرقام قبل ما نشوفك.', en: 'It differs from person to person. Your doctor sets a realistic goal after your assessment; we do not promise numbers before we see you.' } },
+      { q: { ar: 'المتابعة بتكون كل قد إيه؟', en: 'How often are follow-ups?' }, a: { ar: 'عادة كل أسبوعين في الأول، وبعدين حسب تقدمك.', en: 'Usually every two weeks at first, then according to your progress.' } }
+    ],
+    forWhom: [
+      { ar: 'لو جربت أنظمة كتير ومكملتش', en: 'You have tried many diets and could not keep them up' },
+      { ar: 'لو عايز تخس بمتابعة طبية', en: 'You want to lose weight with medical follow-up' },
+      { ar: 'لو وزنك زاد بعد الحمل', en: 'Your weight changed after pregnancy' },
+      { ar: 'لو عندك سكر أو ضغط والدكتور نصحك تخس', en: 'You have diabetes or blood pressure and were advised to lose weight' },
+      { ar: 'لو عايز نظام يناسب شغلك وأكل البيت', en: 'You want a plan that fits your work and home cooking' },
+    ],
+    visit: [
+      { t: { ar: 'تقييم طبي', en: 'Medical assessment' }, d: { ar: 'قياسات وتاريخ مرضي، والتحاليل لو محتاجها.', en: 'Measurements, medical history, and tests if you need them.' } },
+      { t: { ar: 'هدف واقعي', en: 'A realistic goal' }, d: { ar: 'بنتفق على هدف تقدر توصله وتحافظ عليه.', en: 'We agree a goal you can reach and keep.' } },
+      { t: { ar: 'نظام على مقاسك', en: 'A plan that fits you' }, d: { ar: 'نظام مبني على أكلك وروتينك، مش ورقة عامة.', en: 'A plan built on your food and routine, not a generic sheet.' } },
+      { t: { ar: 'متابعة منتظمة', en: 'Regular follow-up' }, d: { ar: 'زيارات متابعة نعدّل فيها الخطة على حسب تقدمك.', en: 'Follow-up visits where the plan is adjusted to your progress.' } },
+    ],
+    prep: [
+      { ar: 'هات أي تحاليل عملتها في آخر ٦ شهور', en: 'Bring any tests from the last six months' },
+      { ar: 'اكتب أكلك في يوم عادي', en: 'Write down what you eat on a typical day' },
+      { ar: 'هات أسماء أي أدوية بتاخدها', en: 'Bring the names of any medicines you take' },
+      { ar: 'البس لبس مريح عشان القياسات', en: 'Wear comfortable clothes for measurements' },
     ],
     image: img('1490645935967-10de6ba17061'),
     doctorIds: ['yasmin'], consultFee: 500, showPrice: false,
   },
   {
-    id: 'pediatrics', slug: 'pediatrics', order: 4, featured: false, published: true, pendingConfirmation: true,
+    id: 'pediatrics', slug: 'pediatrics', order: 4, featured: false, published: false, pendingConfirmation: true,
     name: { ar: 'طب الأطفال', en: 'Paediatrics' },
     tagline: { ar: 'رعاية هادية لأغلى ما عندك', en: 'Calm care for the ones who matter most' },
     intro: { ar: 'متابعة نمو، تطعيمات، وكشف أطفال في مكان هادي ومريح للطفل وللأهل.', en: 'Growth checks, vaccinations and consultations in a space that is calm for children and parents alike.' },
@@ -92,7 +155,7 @@ export const seedSpecialties: Specialty[] = [
     faqs: [], image: img('1584515933487-779824d29309'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'internal', slug: 'internal-medicine', order: 5, featured: false, published: true, pendingConfirmation: true,
+    id: 'internal', slug: 'internal-medicine', order: 5, featured: false, published: false, pendingConfirmation: true,
     name: { ar: 'الباطنة', en: 'Internal Medicine' },
     tagline: { ar: 'صورة كاملة لصحتك في زيارة واحدة', en: 'A complete picture of your health in one visit' },
     intro: { ar: 'تشخيص ومتابعة الضغط والسكر والجهاز الهضمي، مع معمل وأشعة جوه نفس المركز.', en: 'Diagnosis and follow-up for blood pressure, diabetes and digestive health, with lab and imaging under the same roof.' },
@@ -100,7 +163,7 @@ export const seedSpecialties: Specialty[] = [
     faqs: [], image: img('1538108149393-fbbd81895907'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'gyn', slug: 'gynecology', order: 6, featured: false, published: true, pendingConfirmation: true,
+    id: 'gyn', slug: 'gynecology', order: 6, featured: false, published: false, pendingConfirmation: true,
     name: { ar: 'النسا والتوليد', en: 'Obstetrics & Gynaecology' },
     tagline: { ar: 'خصوصية ورعاية في كل مرحلة', en: 'Privacy and care at every stage' },
     intro: { ar: 'متابعة حمل، صحة المرأة، وكشف دوري في جو من الخصوصية والاحترام.', en: 'Pregnancy follow-up, women’s health and routine screening with privacy and respect.' },
@@ -108,7 +171,7 @@ export const seedSpecialties: Specialty[] = [
     faqs: [], image: img('1612531386530-97286d97c2d2'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'ortho', slug: 'orthopedics', order: 7, featured: false, published: true, pendingConfirmation: true,
+    id: 'ortho', slug: 'orthopedics', order: 7, featured: false, published: false, pendingConfirmation: true,
     name: { ar: 'العظام', en: 'Orthopaedics' },
     tagline: { ar: 'حركة أسهل، وخطة واضحة', en: 'Easier movement, with a clear plan' },
     intro: { ar: 'آلام المفاصل والظهر وإصابات الملاعب، بتشخيص دقيق وأشعة جوه المركز.', en: 'Joint and back pain and sports injuries, with precise diagnosis and in-house imaging.' },
@@ -116,7 +179,7 @@ export const seedSpecialties: Specialty[] = [
     faqs: [], image: img('1530497610245-94d3c16cda28'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'ent', slug: 'ent', order: 8, featured: false, published: true, pendingConfirmation: true,
+    id: 'ent', slug: 'ent', order: 8, featured: false, published: false, pendingConfirmation: true,
     name: { ar: 'الأنف والأذن والحنجرة', en: 'Ear, Nose & Throat' },
     tagline: { ar: 'تنفس أسهل ونوم أهدى', en: 'Easier breathing, calmer sleep' },
     intro: { ar: 'الجيوب الأنفية، اللوز، والسمع، للكبار والأطفال.', en: 'Sinus, tonsil and hearing care for adults and children.' },
@@ -124,7 +187,7 @@ export const seedSpecialties: Specialty[] = [
     faqs: [], image: img('1606811971618-4486d14f3f99'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'physio', slug: 'physiotherapy', order: 9, featured: false, published: true, pendingConfirmation: true,
+    id: 'physio', slug: 'physiotherapy', order: 9, featured: false, published: false, pendingConfirmation: true,
     name: { ar: 'العلاج الطبيعي', en: 'Physiotherapy' },
     tagline: { ar: 'جلسات بخطة، ومتابعة لكل تقدم', en: 'Planned sessions, with every step of progress tracked' },
     intro: { ar: 'تأهيل بعد الإصابات والعمليات، وعلاج آلام الرقبة والظهر بجلسات منتظمة.', en: 'Rehabilitation after injury or surgery, and structured care for neck and back pain.' },
@@ -132,7 +195,7 @@ export const seedSpecialties: Specialty[] = [
     faqs: [], image: img('1544161515-4ab6ce6db874'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'cardio', slug: 'cardiology', order: 10, featured: false, published: true, pendingConfirmation: true,
+    id: 'cardio', slug: 'cardiology', order: 10, featured: false, published: false, pendingConfirmation: true,
     name: { ar: 'القلب والأوعية', en: 'Cardiology' },
     tagline: { ar: 'اطمئنان على القلب بخطوات واضحة', en: 'Peace of mind for your heart, step by step' },
     intro: { ar: 'رسم قلب، إيكو، ومتابعة الضغط مع استشاري قلب.', en: 'ECG, echo and blood-pressure follow-up with a consultant cardiologist.' },

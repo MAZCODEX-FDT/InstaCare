@@ -10,6 +10,10 @@ export interface Specialty {
   intro: L10n
   services: L10n[]
   faqs: { q: L10n; a: L10n }[]
+  /** Optional long-form content for the specialty page. */
+  forWhom?: L10n[]
+  visit?: { t: L10n; d: L10n }[]
+  prep?: L10n[]
   image: string
   doctorIds: string[]
   /** Consultation fee in EGP. Shown on the site only when showPrice is true (center must approve). */

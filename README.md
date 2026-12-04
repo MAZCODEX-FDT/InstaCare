@@ -17,7 +17,7 @@ Dashboard: `/admin` (passcode from `VITE_ADMIN_PASSCODE`, default `instacare2027
 **Website** (`src/pages/site`)
 - Home: preloader, WebGL Aurora hero with word-by-word blur headline and rotating specialty names, velocity marquee, scroll-scrubbed manifesto, three promises (set appointment · known cost · one place), scroll-expanding media reveal, interactive specialty accordion, count-up stats, pinned horizontal "your visit" journey, doctors, 3D container-scroll lab section, FAQ, CTA, curtain-reveal footer.
 - `/specialties` and `/specialties/:slug` for all 10 specialties (services, doctors, FAQs, other specialties).
-- `/doctors`, `/contact` (map), `/book` (3-step booking that lands straight in the dashboard).
+- `/center` (story, values, the space, standards, location), `/doctors`, `/contact` (map), `/book` (3-step booking that lands straight in the dashboard).
 - Floating WhatsApp button (uses the number set in the dashboard; falls back to the booking form).
 
 **Dashboard** (`src/pages/admin`)
@@ -25,7 +25,7 @@ Dashboard: `/admin` (passcode from `VITE_ADMIN_PASSCODE`, default `instacare2027
 - Bookings: filters, inline status, one-click WhatsApp reminder with a pre-written message, add/edit, CSV export.
 - Enquiries: same columns as `03 - شيت تتبع الاستفسارات.xlsx` (source, first time, response minutes, outcome, attended, 24h follow-up, day-before reminder, review asked, referral asked), per-specialty summary, CSV export.
 - Schedule: week view (Saturday start).
-- Doctors and Specialties: bilingual editing, publish toggles, working days, "awaiting center confirmation" flags.
+- Doctors and Specialties: bilingual editing, on/off switch per specialty (off = hidden from the whole site and the booking form; only Dentistry, Dermatology & Aesthetics and Weight Management are on at launch), working days, "awaiting center confirmation" flags.
 - Site settings: name, address, phone, WhatsApp, hours, map, socials, opening date, announcement bar; clear/restore demo data.
 
 ## Component sources

@@ -8,6 +8,8 @@ import { demoBookings, demoEnquiries, seedDoctors, seedReviews, seedSettings, se
  * and `load` helpers with calls to Supabase/Firebase (same shapes).
  */
 const KEY = 'instacare:v1'
+/** Bump when seed content changes in a way stored copies must pick up. */
+const VERSION = 2
 
 interface DB {
   specialties: Specialty[]
@@ -16,9 +18,11 @@ interface DB {
   enquiries: Enquiry[]
   reviews: Review[]
   settings: Settings
+  v?: number
 }
 
 const fresh = (): DB => ({
+  v: VERSION,
   specialties: seedSpecialties,
   doctors: seedDoctors,
   bookings: demoBookings(),
@@ -30,7 +34,19 @@ const fresh = (): DB => ({
 function load(): DB {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return { ...fresh(), ...JSON.parse(raw) }
+    if (raw) {
+      const db: DB = { ...fresh(), ...JSON.parse(raw) }
+      // v2: only specialties with a doctor are switched on, and specialty pages carry more content.
+      if ((db.v ?? 1) < VERSION) {
+        const stored = new Map(db.specialties.map((x) => [x.id, x]))
+        db.specialties = [
+          ...seedSpecialties.map((seed) => ({ ...seed, image: stored.get(seed.id)?.image || seed.image, consultFee: stored.get(seed.id)?.consultFee ?? seed.consultFee, showPrice: stored.get(seed.id)?.showPrice ?? seed.showPrice })),
+          ...db.specialties.filter((x) => !seedSpecialties.some((seed) => seed.id === x.id)),
+        ]
+        db.v = VERSION
+      }
+      return db
+    }
   } catch { /* ignore */ }
   return fresh()
 }

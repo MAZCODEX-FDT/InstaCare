@@ -41,6 +41,7 @@ export default function Navbar() {
   const light = overHero && !scrolled && !open
   const links = [
     { to: '/', label: t('nav_home') },
+    { to: '/center', label: t('nav_center') },
     { to: '/specialties', label: t('nav_specialties') },
     { to: '/doctors', label: t('nav_doctors') },
     { to: '/contact', label: t('nav_contact') },

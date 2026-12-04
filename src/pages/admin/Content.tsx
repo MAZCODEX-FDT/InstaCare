@@ -87,15 +87,18 @@ export function Specialties() {
   const blank = (): Specialty => ({ id: uid(), slug: '', order: specialties.length + 1, name: { ar: '', en: '' }, tagline: { ar: '', en: '' }, intro: { ar: '', en: '' }, services: [], faqs: [], image: '', doctorIds: [], consultFee: null, showPrice: false, featured: false, published: false, pendingConfirmation: true })
   return (
     <>
-      <PageHead title={l(A.specialties)} sub={lang === 'ar' ? 'الأسعار مش بتظهر على الموقع غير لو المركز وافق وفعّلت «إظهار السعر».' : 'Prices only appear on the site if the center approves and “Show price” is on.'} actions={<Btn variant="brand" onClick={() => setEdit(blank())}><Plus className="h-4 w-4" />{l(A.add)}</Btn>} />
+      <PageHead title={l(A.specialties)} sub={(lang === 'ar' ? `${list.filter((x) => x.published).length} من ${list.length} تخصصات ظاهرة على الموقع. شغّل أو اقفل أي تخصص من المفتاح، والتخصص المقفول بيختفي من الموقع والحجز. ` : `${list.filter((x) => x.published).length} of ${list.length} specialties are live. Use the switch to turn a specialty on or off; a switched-off specialty disappears from the site and the booking form. `) + (lang === 'ar' ? 'الأسعار مش بتظهر غير لو فعّلت «إظهار السعر».' : 'Prices only appear if “Show price” is on.')} actions={<Btn variant="brand" onClick={() => setEdit(blank())}><Plus className="h-4 w-4" />{l(A.add)}</Btn>} />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {list.map((s) => (
-          <Card key={s.id} className="overflow-hidden !p-0">
-            <div className="relative h-36"><Img src={s.image} alt="" className="h-full w-full object-cover" /><span className="absolute start-4 top-4 rounded-full bg-ivory/90 px-2.5 py-1 font-[Barlow_Semi_Condensed] font-semibold text-sm">{String(s.order).padStart(2, '0')}</span></div>
+          <Card key={s.id} className={`overflow-hidden !p-0 transition ${s.published ? '' : 'opacity-60'}`}>
+            <div className={`relative h-36 ${s.published ? '' : 'grayscale'}`}><Img src={s.image} alt="" className="h-full w-full object-cover" /><span className="absolute start-4 top-4 rounded-full bg-ivory/90 px-2.5 py-1 font-[Barlow_Semi_Condensed] font-semibold text-sm">{String(s.order).padStart(2, '0')}</span></div>
             <div className="p-5">
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-display text-xl">{l(s.name)}</h3>
-                <Toggle on={s.published} onChange={(published) => upsert('specialties', { ...s, published })} />
+                <div className="flex shrink-0 items-center gap-2">
+                  <span className={`text-xs font-medium ${s.published ? 'text-emerald-700' : 'text-ink/45'}`}>{s.published ? (lang === 'ar' ? 'مفعّل' : 'On') : (lang === 'ar' ? 'مقفول' : 'Off')}</span>
+                  <Toggle on={s.published} onChange={(published) => upsert('specialties', { ...s, published })} />
+                </div>
               </div>
               <p className="mt-1 line-clamp-2 text-sm text-ink/55">{l(s.tagline)}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
