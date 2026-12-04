@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import SpotlightCard from '@/components/reactbits/SpotlightCard'
 import BlurText from '@/components/reactbits/BlurText'
+import { Rail } from '@/components/site/Mobile'
 import Img from '@/components/site/Img'
 import { Reveal, Stagger, prefersReducedMotion } from '@/lib/motion'
 import { useI18n } from '@/i18n'
@@ -41,7 +42,7 @@ export function Treatments() {
 
   if (!s) return null
   return (
-    <section className="bg-ink py-28 text-ivory md:py-36">
+    <section className="bg-ink py-20 text-ivory md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -51,17 +52,17 @@ export function Treatments() {
           <p className="max-w-sm text-ivory/55">{tx('اختار التخصص وشوف الخدمات، ومين محتاجها، وإزاي الزيارة بتمشي.', 'Pick a specialty to see its services, who it is for, and how a visit goes.')}</p>
         </Reveal>
 
-        <div className="mt-12 flex flex-wrap gap-2" role="tablist">
+        <div data-lenis-prevent-touch className="rail -mx-6 mt-10 flex gap-2 overflow-x-auto px-6 md:mx-0 md:mt-12 md:flex-wrap md:px-0" role="tablist">
           {list.map((x, i) => (
             <button key={x.id} role="tab" aria-selected={i === active} onClick={() => setActive(i)}
-              className={`rounded-full px-6 py-3 text-sm transition ${i === active ? 'bg-brand font-semibold text-ink' : 'border border-ivory/15 text-ivory/70 hover:border-brand/60 hover:text-ivory'}`}>
+              className={`shrink-0 rounded-full px-6 py-3 text-sm transition ${i === active ? 'bg-brand font-semibold text-ink' : 'border border-ivory/15 text-ivory/70 hover:border-brand/60 hover:text-ivory'}`}>
               {l(x.name)}
             </button>
           ))}
         </div>
 
         <div ref={ref} className="mt-10 grid gap-6 lg:grid-cols-12">
-          <div className="relative min-h-[320px] overflow-hidden rounded-[20px] lg:col-span-5">
+          <div className="relative min-h-[260px] overflow-hidden rounded-[24px] md:min-h-[320px] lg:col-span-5">
             <div data-tr-img className="absolute inset-0"><Img src={s.image} alt={l(s.name)} className="h-full w-full object-cover" /></div>
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-8">
@@ -69,8 +70,9 @@ export function Treatments() {
               <p data-tr-in className="mt-2 max-w-sm text-ivory/70">{l(s.tagline)}</p>
             </div>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
-            <div className="rounded-[20px] border border-ivory/10 bg-ink-2/60 p-8">
+          <div className="min-w-0 lg:col-span-7">
+            <Rail item="w-[86%]" grid="md:grid-cols-2 md:gap-6" dark>
+            <div className="h-full rounded-[20px] border border-ivory/10 bg-ink-2/60 p-7 md:p-8">
               <div data-tr-in className="eyebrow text-brand">{tx('الخدمات', 'Services')}</div>
               <ul className="mt-5 space-y-3">
                 {s.services.map((x, i) => (
@@ -80,7 +82,7 @@ export function Treatments() {
                 ))}
               </ul>
             </div>
-            <div className="flex flex-col rounded-[20px] border border-ivory/10 bg-ink-2/60 p-8">
+            <div className="flex h-full flex-col rounded-[20px] border border-ivory/10 bg-ink-2/60 p-7 md:p-8">
               <div data-tr-in className="eyebrow text-brand">{tx('مناسب ليك لو', 'This is for you if')}</div>
               <ul className="mt-5 flex-1 space-y-3">
                 {(s.forWhom ?? []).map((x, i) => (
@@ -93,6 +95,7 @@ export function Treatments() {
                 {tx('كل التفاصيل', 'Full details')} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
               </Link>
             </div>
+            </Rail>
           </div>
         </div>
       </div>
@@ -113,7 +116,7 @@ export function Standards({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   ]
   const dark = tone === 'dark'
   return (
-    <section className={`${dark ? 'grain bg-pine text-ivory' : 'bg-ivory'} py-28 md:py-36`}>
+    <section className={`${dark ? 'grain bg-pine text-ivory' : 'bg-ivory'} py-20 md:py-36`}>
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
@@ -122,15 +125,15 @@ export function Standards({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
           </div>
           <p className={`md:col-span-5 ${dark ? 'text-ivory/60' : 'text-ink/55'}`}>{tx('دي القواعد اللي كل دكتور وكل موظف في المركز ماشي عليها، من أول مكالمة لحد آخر متابعة.', 'These are the rules every doctor and every team member follows, from the first call to the last follow-up.')}</p>
         </Reveal>
-        <Stagger className={`mt-16 grid border-s border-t ${dark ? 'border-ivory/10' : 'border-ink/10'} sm:grid-cols-2 lg:grid-cols-3`}>
+        <Rail className="mt-12 md:mt-16" item="w-[80%] sm:w-[46%]" grid="md:grid-cols-2 lg:grid-cols-3" dark={dark}>
           {items.map(({ Icon, t, d }, i) => (
-            <div data-stagger key={i} className={`group border-b border-e ${dark ? 'border-ivory/10' : 'border-ink/10'} p-9 transition duration-500 ${dark ? 'hover:bg-ink-2' : 'hover:bg-sand'}`}>
+            <div data-stagger key={i} className={`group h-full rounded-[20px] border ${dark ? 'border-ivory/10 bg-ink-2/40' : 'border-ink/10 bg-ivory'} p-8 transition duration-500 md:p-9 ${dark ? 'hover:bg-ink-2' : 'hover:bg-sand'}`}>
               <Icon className={`h-7 w-7 ${dark ? 'text-brand' : 'text-brand-deep'} transition duration-500 group-hover:-translate-y-1`} />
               <h3 className="font-display mt-8 text-2xl">{t}</h3>
               <p className={`mt-3 leading-relaxed ${dark ? 'text-ivory/60' : 'text-ink/60'}`}>{d}</p>
             </div>
           ))}
-        </Stagger>
+        </Rail>
       </div>
     </section>
   )
@@ -151,9 +154,9 @@ export function FirstVisit() {
     { t: tx('تمشي وانت فاهم', 'Leave knowing where you stand'), d: tx('بتمشي ومعاك التشخيص والخطة والخطوة الجاية.', 'You leave with your diagnosis, your plan and your next step.') },
   ]
   return (
-    <section className="mx-auto max-w-[1400px] px-6 py-28 md:px-10 md:py-36">
+    <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-36">
       <div className="grid gap-12 lg:grid-cols-12">
-        <Reveal className="lg:col-span-5">
+        <Reveal className="min-w-0 lg:col-span-5">
           <div className="eyebrow text-brand-deep">{tx('أول زيارة', 'Your first visit')}</div>
           <h2 className="font-display mt-4 text-4xl md:text-6xl">{tx('تعالى وانت مطمّن', 'Come in at ease')}</h2>
           <p className="mt-6 max-w-md text-ink/60">{tx('أول زيارة بتحدد كل اللي بعدها، فعشان تستفيد منها لآخرها، دي شوية حاجات تفيدك.', 'Your first visit shapes everything after it. A few things help you get the most from it.')}</p>
@@ -166,12 +169,12 @@ export function FirstVisit() {
             </ul>
           </div>
         </Reveal>
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <Reveal className="relative aspect-[16/10] overflow-hidden rounded-[20px]">
             <Img src={IMAGES.consult} alt="" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/50 to-transparent" />
           </Reveal>
-          <Stagger className="mt-6 grid gap-4 sm:grid-cols-3">
+          <Rail className="mt-6" item="w-[78%]" grid="md:grid-cols-3 md:gap-4">
             {expect.map((e, i) => (
               <div data-stagger key={i} className="rounded-[16px] border border-ink/10 p-6">
                 <span className="font-[Barlow_Semi_Condensed] text-sm font-semibold text-brand-deep">0{i + 1}</span>
@@ -179,7 +182,7 @@ export function FirstVisit() {
                 <p className="mt-2 text-sm leading-relaxed text-ink/60">{e.d}</p>
               </div>
             ))}
-          </Stagger>
+          </Rail>
         </div>
       </div>
     </section>
@@ -201,14 +204,14 @@ export function HealthNotes() {
     { Icon: CalendarCheck, t: tx('افتكر كشفك الدوري', 'Keep your routine check-ups') },
   ]
   return (
-    <section className="bg-sand/60 py-28 md:py-36">
+    <section className="bg-sand/60 py-20 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal>
           <div className="eyebrow text-brand-deep">{tx('نصايح صحية', 'Health notes')}</div>
           <h2 className="font-display mt-4 max-w-3xl text-4xl md:text-6xl">{tx('عادات بسيطة بتفرق', 'Simple habits that make a difference')}</h2>
           <p className="mt-5 max-w-xl text-ink/55">{tx('معلومات عامة للتوعية، ومش بديل عن كشف دكتورك.', 'General guidance for awareness, not a substitute for seeing your doctor.')}</p>
         </Reveal>
-        <Stagger className="mt-14 grid gap-5 md:grid-cols-3">
+        <Rail className="mt-12 md:mt-14" item="w-[84%] sm:w-[60%]">
           {notes.map(({ Icon, tag, t, d }, i) => (
             <div data-stagger key={i}>
               <SpotlightCard theme="light" spotlightColor="rgba(0,166,192,0.16)" className="h-full !rounded-[18px] !p-9" style={{ '--spotlight-card-surface': '#f1f0eb' } as CSSProperties}>
@@ -221,7 +224,7 @@ export function HealthNotes() {
               </SpotlightCard>
             </div>
           ))}
-        </Stagger>
+        </Rail>
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {extra.map(({ Icon, t }, i) => (
             <div key={i} className="flex items-center gap-3 rounded-full border border-ink/10 bg-ivory px-5 py-3.5 text-sm text-ink/75">
@@ -246,7 +249,7 @@ export function FindUs() {
     { Icon: MapPin, t: tx('زورنا', 'Visit'), d: l(settings.address), href: settings.mapUrl },
   ]
   return (
-    <section className="mx-auto max-w-[1400px] px-6 py-28 md:px-10 md:py-36">
+    <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-36">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
         <Reveal className="lg:col-span-6">
           <div className="eyebrow text-brand-deep">{tx('مكاننا', 'Find us')}</div>
@@ -316,7 +319,7 @@ export function CenterPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1400px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">
+      <section className="mx-auto grid max-w-[1400px] gap-12 px-6 py-20 md:grid-cols-12 md:px-10 md:py-36">
         <Reveal className="md:col-span-5">
           <div className="eyebrow text-brand-deep">{tx('حكايتنا', 'Our story')}</div>
           <h2 className="font-display mt-4 text-4xl md:text-5xl">{tx('ليه إنستا كير؟', 'Why Insta Care?')}</h2>
@@ -328,13 +331,13 @@ export function CenterPage() {
         </Reveal>
       </section>
 
-      <section className="bg-sand/60 py-28 md:py-36">
+      <section className="bg-sand/60 py-20 md:py-36">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <Reveal>
             <div className="eyebrow text-brand-deep">{tx('قيمنا', 'Our values')}</div>
             <h2 className="font-display mt-4 text-4xl md:text-6xl">{tx('أربع كلمات بنشتغل بيها', 'Four words we work by')}</h2>
           </Reveal>
-          <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <Rail className="mt-12 md:mt-14" item="w-[78%] sm:w-[46%]" grid="md:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <div data-stagger key={i} className="rounded-[18px] bg-ivory p-8">
                 <span className="font-[Barlow_Semi_Condensed] text-5xl font-semibold text-brand/40">0{i + 1}</span>
@@ -342,16 +345,16 @@ export function CenterPage() {
                 <p className="mt-3 leading-relaxed text-ink/60">{v.d}</p>
               </div>
             ))}
-          </Stagger>
+          </Rail>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-6 py-28 md:px-10 md:py-36">
+      <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-36">
         <Reveal>
           <div className="eyebrow text-brand-deep">{tx('المكان', 'The space')}</div>
           <h2 className="font-display mt-4 max-w-3xl text-4xl md:text-6xl">{tx('مصمم عشان ترتاح', 'Designed to put you at ease')}</h2>
         </Reveal>
-        <Stagger className="mt-14 grid gap-5 md:grid-cols-3">
+        <Rail className="mt-12 md:mt-14" item="w-[80%] sm:w-[46%]">
           {spaces.map((s, i) => (
             <div data-stagger key={i} className="group">
               <div className="aspect-[4/5] overflow-hidden rounded-[18px]"><Img src={s.img} alt={s.t} className="h-full w-full object-cover transition duration-[1200ms] group-hover:scale-105" /></div>
@@ -359,12 +362,12 @@ export function CenterPage() {
               <p className="mt-2 text-ink/60">{s.d}</p>
             </div>
           ))}
-        </Stagger>
+        </Rail>
       </section>
 
       <Standards tone="dark" />
 
-      <section className="mx-auto max-w-[1400px] px-6 py-28 md:px-10 md:py-32">
+      <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-32">
         <div className="grid gap-6 md:grid-cols-3">
           <Reveal className="rounded-[20px] bg-ink p-10 text-ivory md:col-span-1">
             <div className="font-[Barlow_Semi_Condensed] text-7xl font-semibold text-brand">{live.length}</div>

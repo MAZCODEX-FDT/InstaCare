@@ -261,7 +261,7 @@ export function BookPage() {
   const Next = lang === 'ar' ? ArrowLeft : ArrowRight
 
   return (
-    <section className="grain relative min-h-[100svh] bg-ink pb-24 pt-36 text-ivory">
+    <section className="grain relative overflow-hidden min-h-[100svh] bg-ink pb-24 pt-36 text-ivory">
       <div className="pointer-events-none absolute -top-32 end-0 h-[500px] w-[600px] rounded-full bg-brand/20 blur-[120px]" />
       <div className="relative mx-auto max-w-[1000px] px-6">
         <div className="eyebrow text-brand">{t('book')}</div>

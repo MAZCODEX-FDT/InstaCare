@@ -35,10 +35,10 @@ export default function Footer() {
 
   const year = new Date().getFullYear()
   return (
-    <div ref={wrapRef} className="relative h-[880px] sm:h-[720px] lg:h-[620px] [clip-path:polygon(0%_0,100%_0,100%_100%,0_100%)]">
-      <footer className="grain fixed bottom-0 h-[880px] w-full overflow-hidden bg-ink text-ivory sm:h-[720px] lg:h-[620px]">
+    <div ref={wrapRef} className="relative md:h-[720px] lg:h-[620px] [clip-path:polygon(0%_0,100%_0,100%_100%,0_100%)]">
+      <footer className="grain relative w-full overflow-hidden bg-ink text-ivory md:fixed md:bottom-0 md:h-[720px] lg:h-[620px]">
         <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-pine/60 blur-[120px]" />
-        <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-between px-6 pb-8 pt-20 md:px-10">
+        <div className="relative mx-auto flex min-h-full gap-12 md:gap-0 max-w-[1400px] flex-col justify-between px-6 pb-28 pt-16 md:pb-8 md:pt-20 md:px-10">
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-4">
               <Fascia className="h-10 w-auto sm:h-12" />

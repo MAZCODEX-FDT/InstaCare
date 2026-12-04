@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Specialty } from '@/data/types'
 import { useI18n } from '@/i18n'
 import Img from './Img'
+import { Rail } from './Mobile'
 
 /** Interactive image accordion (pattern from 21st.dev "Interactive Image Accordion"). */
 export default function ImageAccordion({ items }: { items: Specialty[] }) {
@@ -44,20 +45,22 @@ export default function ImageAccordion({ items }: { items: Specialty[] }) {
         })}
       </div>
 
-      {/* Mobile / tablet: stacked cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:hidden">
+      {/* Phones / tablets: tall swipe cards */}
+      <Rail className="px-2 lg:hidden" item="w-[80%] sm:w-[46%]" grid="md:grid-cols-2">
         {items.map((s) => (
-          <Link key={s.id} to={`/specialties/${s.slug}`} className="group relative h-72 overflow-hidden rounded-3xl">
+          <Link key={s.id} to={`/specialties/${s.slug}`} className="group relative block h-[62svh] max-h-[560px] min-h-[420px] overflow-hidden rounded-[28px]">
             <Img src={s.image} alt={l(s.name)} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
               <div className="eyebrow text-brand">{String(s.order).padStart(2, '0')}</div>
               <h3 className="font-display mt-1 text-3xl">{l(s.name)}</h3>
               <p className="mt-1 text-sm text-ivory/70">{l(s.tagline)}</p>
+              <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-ivory/10 px-4 py-2 text-sm backdrop-blur">{t('view')} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></span>
             </div>
+            <span className="absolute end-5 top-5 font-[Barlow_Semi_Condensed] text-6xl font-semibold text-ivory/15">{String(s.order).padStart(2, '0')}</span>
           </Link>
         ))}
-      </div>
+      </Rail>
     </>
   )
 }

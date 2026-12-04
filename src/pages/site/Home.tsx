@@ -20,6 +20,7 @@ import { Reveal, Stagger, prefersReducedMotion } from '@/lib/motion'
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
 import { IMAGES } from '@/data/seed'
+import { MeshBg, Countdown, Rail, StackCards } from '@/components/site/Mobile'
 import { Treatments, Standards, FirstVisit, HealthNotes, FindUs } from './More'
 
 function useIsDesktop() {
@@ -52,16 +53,19 @@ function Hero() {
         {desktop && !prefersReducedMotion() ? (
           <Aurora colorStops={['#283b48', '#00a6c0', '#222831']} amplitude={0.9} blend={0.6} speed={0.5} />
         ) : (
-          <div className="h-full w-full bg-[radial-gradient(80%_60%_at_70%_0%,#00a6c055,transparent_60%),radial-gradient(70%_60%_at_10%_20%,#283b48,transparent_70%)]" />
+          <MeshBg />
         )}
       </div>
       <div className="absolute inset-0 bg-[linear-gradient(to_top,#222831_5%,transparent_60%)]" />
+      <div aria-hidden className="float-y pointer-events-none absolute end-[-18%] top-[14%] h-[62vw] w-[62vw] opacity-[0.13] md:hidden">
+        <Mark variant="white" className="h-full w-full" />
+      </div>
 
-      <div data-hero-inner className="relative mx-auto w-full max-w-[1400px] px-6 pb-16 pt-40 md:px-10 md:pb-24">
+      <div data-hero-inner className="relative mx-auto w-full max-w-[1400px] px-6 pb-32 pt-36 md:px-10 md:pb-24 md:pt-40">
         <div data-hero-fade className="flex flex-wrap items-center gap-3">
           <span className="glass rounded-full px-4 py-1.5 text-xs text-ivory/80">{t('hero_eyebrow')}</span>
           {daysLeft > 0 && (
-            <span className="glass rounded-full px-4 py-1.5 text-xs">
+            <span className="glass hidden rounded-full px-4 py-1.5 text-xs md:inline">
               <ShinyText text={`${t('opening_in')} ${daysLeft} ${t('days')}`} color="#d8d7ce" shineColor="#ffffff" speed={3} />
             </span>
           )}
@@ -92,7 +96,26 @@ function Hero() {
           </div>
         </div>
 
-        <div data-hero-fade className="mt-16 flex items-center gap-3 text-xs text-ivory/40">
+        {/* Phones: tap your need, then a live countdown */}
+        <div className="mt-10 md:hidden">
+          <p className="text-sm text-ivory/55">{lang === 'ar' ? 'محتاج إيه النهارده؟' : 'What do you need today?'}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {specialties.filter((s) => s.published).sort((a, b) => a.order - b.order).map((s, i) => (
+              <Link key={s.id} to={`/book?s=${s.id}`} style={{ animationDelay: `${1.1 + i * 0.12}s` }}
+                className="chip-in glass inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm text-ivory">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" />{l(s.name)}
+              </Link>
+            ))}
+          </div>
+          {daysLeft > 0 && (
+            <div className="mt-8">
+              <p className="mb-3 text-xs tracking-wide text-ivory/45">{lang === 'ar' ? 'باقي على الافتتاح' : 'Opening in'}</p>
+              <Countdown to={settings.openingDate} />
+            </div>
+          )}
+        </div>
+
+        <div data-hero-fade className="mt-16 hidden items-center gap-3 text-xs text-ivory/40 md:flex">
           <ArrowDown className="h-4 w-4 animate-bounce" /> {t('scroll')}
         </div>
       </div>
@@ -140,7 +163,7 @@ function ScrollTriggerVelocity(tween: gsap.core.Tween, trigger: Element | null) 
 function Manifesto() {
   const { lang } = useI18n()
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-28 md:px-10 md:py-40">
+    <section className="mx-auto max-w-[1200px] px-6 py-20 md:px-10 md:py-40">
       <ScrollReveal key={lang} splitBy="words" baseOpacity={0.12} enableBlur blurStrength={6} baseRotation={0} textClassName="font-display text-[2rem] leading-[1.25] md:text-[3.4rem] text-ink">
         {lang === 'ar'
           ? 'المريض في المقطم بيدوّر على دكتور يثق فيه، وميعاد يتحترم، وسعر يعرفه قبل ما يبدأ. بنينا إنستا كير عشان الثلاثة يبقوا في مكان واحد.'
@@ -158,7 +181,7 @@ function Promises() {
     { Icon: Building2, t: t('p3_t'), d: t('p3_d') },
   ]
   return (
-    <section className="grain relative bg-ink py-28 text-ivory md:py-36">
+    <section className="grain relative bg-ink py-20 text-ivory md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -166,10 +189,10 @@ function Promises() {
             <h2 className="font-display mt-4 max-w-2xl text-4xl md:text-6xl">{t('promise_title')}</h2>
           </div>
         </Reveal>
-        <Stagger className="mt-16 grid gap-5 md:grid-cols-3">
+        <StackCards className="mt-12 space-y-5 pb-4 md:mt-16 md:grid md:grid-cols-3 md:gap-5 md:space-y-0 md:pb-0">
           {items.map(({ Icon, t: title, d }, i) => (
-            <div data-stagger key={i}>
-              <SpotlightCard theme="dark" spotlightColor="rgba(0,166,192,0.22)" className="h-full !rounded-[16px] !p-9" style={{ '--spotlight-card-surface': '#283b48', '--spotlight-card-border': 'rgba(216,215,206,0.12)' } as CSSProperties}>
+            <div key={i} className="h-full">
+              <SpotlightCard theme="dark" spotlightColor="rgba(0,166,192,0.22)" className="h-full min-h-[300px] !rounded-[20px] !p-8 shadow-[0_-20px_50px_-20px_rgba(0,0,0,.6)] md:min-h-0 md:!p-9 md:shadow-none" style={{ '--spotlight-card-surface': '#283b48', '--spotlight-card-border': 'rgba(216,215,206,0.12)' } as CSSProperties}>
                 <div className="flex items-center justify-between">
                   <span className="grid h-14 w-14 place-items-center rounded-2xl border border-brand/30 text-brand"><Icon className="h-6 w-6" /></span>
                   <span className="font-[Barlow_Semi_Condensed] font-semibold text-5xl text-ivory/10">0{i + 1}</span>
@@ -179,7 +202,7 @@ function Promises() {
               </SpotlightCard>
             </div>
           ))}
-        </Stagger>
+        </StackCards>
       </div>
     </section>
   )
@@ -190,7 +213,7 @@ function Specialties() {
   const { specialties } = useStore()
   const list = specialties.filter((s) => s.published).sort((a, b) => a.order - b.order)
   return (
-    <section id="specialties" className="mx-auto max-w-[1400px] px-4 py-28 md:px-10 md:py-36">
+    <section id="specialties" className="mx-auto max-w-[1400px] px-4 py-20 md:px-10 md:py-36">
       <Reveal className="mb-14 flex flex-col justify-between gap-6 px-2 md:flex-row md:items-end">
         <div>
           <div className="eyebrow text-brand-deep">{t('spec_eyebrow')}</div>
@@ -248,15 +271,15 @@ function Journey() {
     })
   }, { scope: ref })
   return (
-    <section ref={ref} className="relative overflow-hidden bg-ivory py-24 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0">
+    <section ref={ref} className="relative overflow-hidden bg-ivory py-20 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0">
       <div className="mx-auto w-full max-w-[1400px] px-6 md:px-10">
         <div className="eyebrow text-brand-deep">{t('journey_eyebrow')}</div>
         <h2 className="font-display mt-4 text-4xl md:text-6xl">{t('journey_title')}</h2>
         <div className="mt-8 hidden h-px w-full bg-ink/10 lg:block"><div data-jprogress className="h-px origin-left bg-brand rtl:origin-right" /></div>
       </div>
-      <div data-jtrack className="mt-12 flex flex-col gap-5 px-6 md:px-10 lg:w-max lg:flex-row lg:gap-6">
+      <div data-jtrack data-lenis-prevent-touch className="rail mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 md:px-10 lg:mt-12 lg:w-max lg:gap-6 lg:overflow-visible lg:pb-0">
         {steps.map((s, i) => (
-          <div key={i} className="glass-light relative flex min-h-[300px] flex-col justify-between rounded-[16px] p-9 lg:h-[420px] lg:w-[400px]">
+          <div key={i} className="glass-light relative flex min-h-[340px] w-[78%] shrink-0 snap-center flex-col justify-between rounded-[20px] p-8 sm:w-[46%] lg:h-[420px] lg:w-[400px] lg:p-9">
             <span className="font-[Barlow_Semi_Condensed] font-semibold text-8xl leading-none text-brand/40">{i + 1}</span>
             <div>
               <h3 className="font-display text-3xl">{s.t}</h3>
@@ -274,7 +297,7 @@ function Doctors() {
   const { doctors, specialties } = useStore()
   const list = doctors.filter((d) => d.published && specialties.some((s) => s.id === d.specialtyId && s.published))
   return (
-    <section className="mx-auto max-w-[1400px] px-6 py-28 md:px-10 md:py-36">
+    <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-36">
       <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <div className="eyebrow text-brand-deep">{t('doctors_eyebrow')}</div>
@@ -282,9 +305,9 @@ function Doctors() {
         </div>
         <Link to="/doctors" className="inline-flex items-center gap-2 border-b border-ink/30 pb-1 text-ink/70 hover:text-ink">{t('nav_doctors')} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></Link>
       </Reveal>
-      <Stagger className="mt-14 grid gap-5 md:grid-cols-3">
+      <Rail className="mt-12 md:mt-14" item="w-[78%] sm:w-[48%]">
         {list.map((d) => <DoctorCard key={d.id} d={d} spec={l(specialties.find((s) => s.id === d.specialtyId)?.name)} />)}
-      </Stagger>
+      </Rail>
     </section>
   )
 }
@@ -317,7 +340,7 @@ export function DoctorCard({ d, spec }: { d: import('@/data/types').Doctor; spec
 function LabSection() {
   const { lang } = useI18n()
   return (
-    <section className="bg-sand/50 py-28 md:py-36">
+    <section className="bg-sand/50 py-20 md:py-36">
       <ContainerScroll
         header={
           <>
@@ -358,7 +381,7 @@ function FAQ() {
       ]
   const [open, setOpen] = useState(0)
   return (
-    <section className="mx-auto grid max-w-[1400px] gap-12 px-6 py-28 md:grid-cols-12 md:px-10 md:py-36">
+    <section className="mx-auto grid max-w-[1400px] gap-12 px-6 py-20 md:grid-cols-12 md:px-10 md:py-36">
       <Reveal className="md:col-span-4"><h2 className="font-display text-4xl md:text-6xl">{t('faq_title')}</h2></Reveal>
       <div className="md:col-span-8">
         {qs.map(([q, a], i) => (

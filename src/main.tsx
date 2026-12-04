@@ -9,6 +9,7 @@ import Navbar from './components/site/Navbar'
 import Footer from './components/site/Footer'
 import WhatsAppFab from './components/site/WhatsAppFab'
 import Preloader from './components/site/Preloader'
+import { BottomDock, ScrollProgress } from './components/site/Mobile'
 import Home from './pages/site/Home'
 import { CenterPage } from './pages/site/More'
 import { BookPage, ContactPage, DoctorsPage, NotFound, SpecialtiesIndex, SpecialtyPage } from './pages/site/Pages'
@@ -26,12 +27,14 @@ function SiteLayout() {
   return (
     <SmoothScroll>
       <Preloader />
+      <ScrollProgress />
       <Navbar />
       <main className="relative z-10 bg-ivory">
         <Outlet />
       </main>
       <Footer />
       <WhatsAppFab />
+      <BottomDock />
     </SmoothScroll>
   )
 }
