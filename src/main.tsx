@@ -12,6 +12,7 @@ import Preloader from './components/site/Preloader'
 import { BottomDock, ScrollProgress } from './components/site/Mobile'
 import Home from './pages/site/Home'
 import { CenterPage } from './pages/site/More'
+import DoctorPage from './pages/site/DoctorPage'
 import { BookPage, ContactPage, DoctorsPage, NotFound, SpecialtiesIndex, SpecialtyPage } from './pages/site/Pages'
 // Dashboard is code-split so patients never download it
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
@@ -52,6 +53,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path="specialties/:slug" element={<SpecialtyPage />} />
               <Route path="center" element={<CenterPage />} />
               <Route path="doctors" element={<DoctorsPage />} />
+              <Route path="doctors/:id" element={<DoctorPage />} />
               <Route path="book" element={<BookPage />} />
               <Route path="contact" element={<ContactPage />} />
               <Route path="*" element={<NotFound />} />

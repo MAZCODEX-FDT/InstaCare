@@ -14,6 +14,10 @@ export interface Specialty {
   forWhom?: L10n[]
   visit?: { t: L10n; d: L10n }[]
   prep?: L10n[]
+  /** Each treatment explained in a sentence or two. */
+  treatments?: { t: L10n; d: L10n }[]
+  why?: { t: L10n; d: L10n }[]
+  aftercare?: L10n[]
   image: string
   doctorIds: string[]
   /** Consultation fee in EGP. Shown on the site only when showPrice is true (center must approve). */
@@ -36,6 +40,12 @@ export interface Doctor {
   published: boolean
   pendingConfirmation: boolean
   days: number[] // 0 = Sunday
+  /** Optional profile-page content, editable in the dashboard. */
+  about?: L10n
+  focus?: L10n[]
+  credentials?: L10n[]
+  languages?: L10n
+  hours?: { from: string; to: string } // "HH:mm", same every working day
 }
 
 export type BookingStatus = 'new' | 'confirmed' | 'attended' | 'no_show' | 'cancelled'

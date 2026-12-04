@@ -9,7 +9,7 @@ import { demoBookings, demoEnquiries, seedDoctors, seedReviews, seedSettings, se
  */
 const KEY = 'instacare:v1'
 /** Bump when seed content changes in a way stored copies must pick up. */
-const VERSION = 2
+const VERSION = 3
 
 interface DB {
   specialties: Specialty[]
@@ -40,9 +40,11 @@ function load(): DB {
       if ((db.v ?? 1) < VERSION) {
         const stored = new Map(db.specialties.map((x) => [x.id, x]))
         db.specialties = [
-          ...seedSpecialties.map((seed) => ({ ...seed, image: stored.get(seed.id)?.image || seed.image, consultFee: stored.get(seed.id)?.consultFee ?? seed.consultFee, showPrice: stored.get(seed.id)?.showPrice ?? seed.showPrice })),
+          ...seedSpecialties.map((seed) => ({ ...seed, image: stored.get(seed.id)?.image || seed.image, consultFee: stored.get(seed.id)?.consultFee ?? seed.consultFee, showPrice: stored.get(seed.id)?.showPrice ?? seed.showPrice, published: (db.v ?? 1) >= 2 ? stored.get(seed.id)?.published ?? seed.published : seed.published })),
           ...db.specialties.filter((x) => !seedSpecialties.some((seed) => seed.id === x.id)),
         ]
+        // v3: doctors gain profile content; keep any dashboard edits on top
+        db.doctors = db.doctors.map((d) => { const seed = seedDoctors.find((x) => x.id === d.id); return seed ? { ...seed, ...d, about: d.about ?? seed.about, focus: d.focus ?? seed.focus } : d })
         db.v = VERSION
       }
       return db

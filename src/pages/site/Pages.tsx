@@ -6,6 +6,7 @@ import { ArrowUpRight, Check, MapPin, Clock, Phone, ArrowLeft, ArrowRight, Plus 
 import BlurText from '@/components/reactbits/BlurText'
 import SpotlightCard from '@/components/reactbits/SpotlightCard'
 import Img from '@/components/site/Img'
+import { Rail } from '@/components/site/Mobile'
 import { Reveal, Stagger, prefersReducedMotion } from '@/lib/motion'
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
@@ -106,6 +107,28 @@ export function SpecialtyPage() {
         </Reveal>
       </section>
 
+      {!!s.treatments?.length && (
+        <section className="mx-auto max-w-[1400px] px-6 pb-20 md:px-10 md:pb-32">
+          <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <div className="eyebrow text-brand-deep">{lang === 'ar' ? 'العلاجات بالتفصيل' : 'Treatments explained'}</div>
+              <h2 className="font-display mt-4 max-w-3xl text-4xl md:text-6xl">{lang === 'ar' ? 'كل خدمة، بكلام بسيط' : 'Every service, in plain words'}</h2>
+            </div>
+            <p className="max-w-sm text-ink/55">{lang === 'ar' ? 'الدكتور بيحدد المناسب ليك بعد الكشف، ومفيش حاجة بتبدأ قبل ما توافق.' : 'Your doctor recommends what suits you after the consultation, and nothing starts until you agree.'}</p>
+          </Reveal>
+          <Rail className="mt-12" item="w-[80%] sm:w-[46%]" grid="md:grid-cols-2 lg:grid-cols-3">
+            {s.treatments.map((x, i) => (
+              <div key={i} className="group relative h-full overflow-hidden rounded-[22px] border border-ink/10 bg-ivory p-7 transition duration-500 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_30px_60px_-30px_rgba(0,120,139,.45)] md:p-8">
+                <span className="pointer-events-none absolute -end-2 -top-4 font-[Barlow_Semi_Condensed] text-[7rem] font-semibold leading-none text-ink/[0.04] transition group-hover:text-brand/10">{String(i + 1).padStart(2, '0')}</span>
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 text-brand-deep"><Check className="h-5 w-5" /></span>
+                <h3 className="font-display mt-8 text-2xl">{l(x.t)}</h3>
+                <p className="mt-3 leading-relaxed text-ink/60">{l(x.d)}</p>
+              </div>
+            ))}
+          </Rail>
+        </section>
+      )}
+
       {(s.forWhom?.length || s.visit?.length) ? (
         <section className="grain bg-ink py-24 text-ivory md:py-32">
           <div className="mx-auto grid max-w-[1400px] gap-12 px-6 md:px-10 lg:grid-cols-12">
@@ -122,15 +145,15 @@ export function SpecialtyPage() {
             {!!s.visit?.length && (
               <div className="lg:col-span-8">
                 <div className="eyebrow text-brand">{lang === 'ar' ? 'الزيارة خطوة بخطوة' : 'Your visit, step by step'}</div>
-                <Stagger className="mt-6 grid gap-4 sm:grid-cols-2">
+                <Rail className="mt-6" item="w-[80%]" grid="md:grid-cols-2 md:gap-4" dark>
                   {s.visit.map((v, i) => (
-                    <div data-stagger key={i} className="rounded-[18px] border border-ivory/10 bg-ink-2/70 p-7">
+                    <div key={i} className="h-full rounded-[18px] border border-ivory/10 bg-ink-2/70 p-7">
                       <span className="font-[Barlow_Semi_Condensed] text-4xl font-semibold text-brand/60">{i + 1}</span>
                       <h3 className="font-display mt-6 text-2xl">{l(v.t)}</h3>
                       <p className="mt-2 leading-relaxed text-ivory/60">{l(v.d)}</p>
                     </div>
                   ))}
-                </Stagger>
+                </Rail>
               </div>
             )}
           </div>
@@ -154,18 +177,67 @@ export function SpecialtyPage() {
         </section>
       )}
 
-      <section className="bg-sand/50 py-24">
+      {!!s.why?.length && (
+        <section className="px-4 py-6 md:px-10">
+          <div className="grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[28px] bg-brand px-6 py-16 text-ink md:px-14 md:py-24">
+            <div className="pointer-events-none absolute -bottom-32 -start-20 h-80 w-80 rounded-full bg-ivory/30 blur-[90px]" />
+            <h2 className="font-display relative max-w-2xl text-4xl md:text-6xl">{lang === 'ar' ? `ليه ${l(s.name)} في إنستا كير؟` : `Why ${l(s.name)} at Insta Care?`}</h2>
+            <div className="relative mt-12 grid gap-8 md:grid-cols-3">
+              {s.why.map((w, i) => (
+                <Reveal key={i} delay={i * 0.08}>
+                  <span className="font-[Barlow_Semi_Condensed] text-6xl font-semibold text-ink/25">0{i + 1}</span>
+                  <h3 className="font-display mt-4 text-2xl">{l(w.t)}</h3>
+                  <p className="mt-2 text-ink/70">{l(w.d)}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="bg-sand/50 py-20 md:py-24">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <h2 className="font-display text-4xl md:text-5xl">{t('doctors_in')}</h2>
           {docs.length ? (
-            <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
-              {docs.map((d) => <DoctorCard key={d.id} d={d} spec={l(s.name)} />)}
-            </Stagger>
+            <Rail className="mt-12" item="w-[78%] sm:w-[46%]">
+              {docs.map((d) => (
+                <div key={d.id}>
+                  <DoctorCard d={d} spec={l(s.name)} />
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {[6, 0, 1, 2, 3, 4, 5].map((x) => (
+                      <span key={x} className={`rounded-full px-2.5 py-1 text-xs ${d.days.includes(x) ? 'bg-ink text-ivory' : 'bg-ink/5 text-ink/35'}`}>
+                        {(lang === 'ar' ? ['أحد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة', 'سبت'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])[x]}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </Rail>
           ) : (
             <p className="mt-6 text-ink/55">{t('doctor_soon')}</p>
           )}
         </div>
       </section>
+
+      {!!s.aftercare?.length && (
+        <section className="mx-auto grid max-w-[1400px] gap-10 px-6 pt-20 md:grid-cols-12 md:px-10 md:pt-28">
+          <Reveal className="md:col-span-4">
+            <div className="eyebrow text-brand-deep">{lang === 'ar' ? 'بعد الزيارة' : 'After your visit'}</div>
+            <h2 className="font-display mt-4 text-4xl md:text-5xl">{lang === 'ar' ? 'عشان النتيجة تكمل' : 'Looking after yourself'}</h2>
+            <p className="mt-4 text-ink/55">{lang === 'ar' ? 'نصايح عامة، ودكتورك هيديك تعليمات خاصة بحالتك.' : 'General advice; your doctor will give you instructions for your own case.'}</p>
+          </Reveal>
+          <ol className="space-y-3 md:col-span-8">
+            {s.aftercare.map((x, i) => (
+              <Reveal key={i} delay={i * 0.05}>
+                <li className="flex items-center gap-5 rounded-[18px] border border-ink/10 p-5 md:p-6">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink font-[Barlow_Semi_Condensed] font-semibold text-brand">{i + 1}</span>
+                  <span className="text-ink/75 md:text-lg">{l(x)}</span>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {s.faqs.length > 0 && (
         <section className="mx-auto grid max-w-[1400px] gap-12 px-6 py-24 md:grid-cols-12 md:px-10">
@@ -225,22 +297,26 @@ export function BookPage() {
   const { t, l, lang } = useI18n()
   const { specialties, doctors, upsert, uid, bookings } = useStore()
   const [params] = useSearchParams()
-  const [step, setStep] = useState(0)
+  const [step, setStep] = useState(() => (params.get('s') && (params.get('d') || params.get('date')) ? 1 : 0))
   const [done, setDone] = useState(false)
   const [err, setErr] = useState('')
-  const [f, setF] = useState({ specialtyId: params.get('s') || '', doctorId: '', date: '', slot: '', name: '', phone: '', firstVisit: true, notes: '' })
+  const [f, setF] = useState({ specialtyId: params.get('s') || '', doctorId: params.get('d') || '', date: params.get('date') || '', slot: '', name: '', phone: '', firstVisit: true, notes: '' })
   const list = specialties.filter((s) => s.published).sort((a, b) => a.order - b.order)
   const docs = doctors.filter((d) => d.published && d.specialtyId === f.specialtyId)
 
   const days = useMemo(() => {
     const out: Date[] = []
     const start = new Date(Math.max(Date.now(), new Date('2027-01-01').getTime()))
-    for (let i = 0; out.length < 14 && i < 30; i++) {
+    const doc = doctors.find((x) => x.id === f.doctorId)
+    for (let i = 0; out.length < 14 && i < 60; i++) {
       const d = new Date(start.getTime() + i * 864e5)
-      if (d.getDay() !== 5) out.push(d) // Fridays off (placeholder until hours are confirmed)
+      // the chosen doctor's clinic days, otherwise every day but Friday (until hours are confirmed)
+      if (doc ? doc.days.includes(d.getDay()) : d.getDay() !== 5) out.push(d)
     }
     return out
-  }, [])
+  }, [doctors, f.doctorId])
+  const docHours = doctors.find((x) => x.id === f.doctorId)?.hours
+  const slots = docHours?.from && docHours?.to ? SLOTS.filter((x) => x >= docHours.from && x < docHours.to) : SLOTS
   const taken = new Set(bookings.filter((b) => b.date === f.date && b.specialtyId === f.specialtyId && b.status !== 'cancelled').map((b) => b.slot))
   const fmt = (d: Date) => d.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
 
@@ -302,14 +378,14 @@ export function BookPage() {
                   {docs.length > 0 && (
                     <div className="mb-8 flex flex-wrap gap-2">
                       {[{ id: '', name: { ar: t('b_any_doctor'), en: t('b_any_doctor') } }, ...docs].map((d) => (
-                        <button key={d.id} onClick={() => setF({ ...f, doctorId: d.id })} className={`rounded-full border px-4 py-2 text-sm ${f.doctorId === d.id ? 'border-brand bg-brand text-ink' : 'border-ivory/15'}`}>{l(d.name)}</button>
+                        <button key={d.id} onClick={() => setF({ ...f, doctorId: d.id, date: '', slot: '' })} className={`rounded-full border px-4 py-2 text-sm ${f.doctorId === d.id ? 'border-brand bg-brand text-ink' : 'border-ivory/15'}`}>{l(d.name)}</button>
                       ))}
                     </div>
                   )}
                   <div className="text-sm text-ivory/50">{t('b_date')}</div>
                   <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-2" data-lenis-prevent>
                     {days.map((d) => {
-                      const v = d.toISOString().slice(0, 10)
+                      const v = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
                       return (
                         <button key={v} onClick={() => setF({ ...f, date: v, slot: '' })} className={`shrink-0 rounded-2xl border px-4 py-3 text-sm transition ${f.date === v ? 'border-brand bg-brand text-ink' : 'border-ivory/15 hover:border-ivory/40'}`}>{fmt(d)}</button>
                       )
@@ -319,7 +395,7 @@ export function BookPage() {
                     <>
                       <div className="mt-8 text-sm text-ivory/50">{t('b_slot')}</div>
                       <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6" dir="ltr">
-                        {SLOTS.map((s) => (
+                        {slots.map((s) => (
                           <button key={s} disabled={taken.has(s)} onClick={() => setF({ ...f, slot: s })}
                             className={`rounded-xl border py-3 text-sm transition disabled:cursor-not-allowed disabled:opacity-25 disabled:line-through ${f.slot === s ? 'border-brand bg-brand text-ink' : 'border-ivory/15 hover:border-ivory/40'}`}>{s}</button>
                         ))}

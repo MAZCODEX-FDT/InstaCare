@@ -315,7 +315,7 @@ function Doctors() {
 export function DoctorCard({ d, spec }: { d: import('@/data/types').Doctor; spec: string }) {
   const { l, t } = useI18n()
   return (
-    <div data-stagger className="group">
+    <Link to={`/doctors/${d.id}`} data-stagger className="group block">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-ink">
         {d.photo ? (
           <Img src={d.photo} alt={l(d.name)} className="h-full w-full object-cover transition duration-[1200ms] group-hover:scale-105" />
@@ -331,9 +331,10 @@ export function DoctorCard({ d, spec }: { d: import('@/data/types').Doctor; spec
           <h3 className="font-display text-2xl">{l(d.name)}</h3>
           <p className="mt-1 text-sm text-brand-deep">{spec || l(d.title)}</p>
         </div>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/15 transition duration-500 group-hover:rotate-45 group-hover:bg-ink group-hover:text-brand"><ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></span>
       </div>
       <p className="mt-3 text-ink/60">{l(d.bio)}</p>
-    </div>
+    </Link>
   )
 }
 

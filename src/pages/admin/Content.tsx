@@ -55,6 +55,20 @@ export function Doctors() {
               <Field label={l(A.specialty)}><select className="input" value={edit.specialtyId} onChange={(e) => setEdit({ ...edit, specialtyId: e.target.value })}>{specialties.map((s) => <option key={s.id} value={s.id}>{l(s.name)}</option>)}</select></Field>
               <Field label={lang === 'ar' ? 'لينك الصورة' : 'Photo URL'}><input className="input" dir="ltr" value={edit.photo} onChange={(e) => setEdit({ ...edit, photo: e.target.value })} placeholder="https://…" /></Field>
             </div>
+            <Bi label={lang === 'ar' ? 'عن الدكتور (صفحة الدكتور)' : 'About (doctor page)'} v={edit.about ?? { ar: '', en: '' }} onChange={(about) => setEdit({ ...edit, about })} area />
+            <Field label={lang === 'ar' ? 'بيعالج (سطر لكل بند: عربي | English)' : 'Treats (one per line: Arabic | English)'}>
+              <textarea className="input" rows={4} value={(edit.focus ?? []).map((x) => `${x.ar} | ${x.en}`).join('\n')}
+                onChange={(e) => setEdit({ ...edit, focus: e.target.value.split('\n').filter(Boolean).map((line) => { const [ar, en = ''] = line.split('|').map((x) => x.trim()); return { ar, en } }) })} />
+            </Field>
+            <Field label={lang === 'ar' ? 'المؤهلات (سطر لكل بند: عربي | English)' : 'Credentials (one per line: Arabic | English)'}>
+              <textarea className="input" rows={4} value={(edit.credentials ?? []).map((x) => `${x.ar} | ${x.en}`).join('\n')}
+                onChange={(e) => setEdit({ ...edit, credentials: e.target.value.split('\n').filter(Boolean).map((line) => { const [ar, en = ''] = line.split('|').map((x) => x.trim()); return { ar, en } }) })} />
+            </Field>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <Field label={lang === 'ar' ? 'من الساعة' : 'From'}><input type="time" className="input" dir="ltr" value={edit.hours?.from ?? ''} onChange={(e) => setEdit({ ...edit, hours: { from: e.target.value, to: edit.hours?.to ?? '' } })} /></Field>
+              <Field label={lang === 'ar' ? 'لحد الساعة' : 'To'}><input type="time" className="input" dir="ltr" value={edit.hours?.to ?? ''} onChange={(e) => setEdit({ ...edit, hours: { from: edit.hours?.from ?? '', to: e.target.value } })} /></Field>
+              <Field label={lang === 'ar' ? 'اللغات' : 'Languages'}><input className="input" value={edit.languages ? l(edit.languages) : ''} placeholder={lang === 'ar' ? 'عربي، إنجليزي' : 'Arabic, English'} onChange={(e) => setEdit({ ...edit, languages: { ...(edit.languages ?? { ar: '', en: '' }), [lang]: e.target.value } })} /></Field>
+            </div>
             <Field label={lang === 'ar' ? 'أيام العمل' : 'Working days'}>
               <div className="flex flex-wrap gap-1.5">
                 {DAYS[lang].map((n, i) => (

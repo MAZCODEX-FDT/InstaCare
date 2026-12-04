@@ -17,7 +17,7 @@ Dashboard: `/admin` (passcode from `VITE_ADMIN_PASSCODE`, default `instacare2027
 **Website** (`src/pages/site`)
 - Home: preloader, WebGL Aurora hero with word-by-word blur headline and rotating specialty names, velocity marquee, scroll-scrubbed manifesto, three promises (set appointment · known cost · one place), scroll-expanding media reveal, interactive specialty accordion, count-up stats, pinned horizontal "your visit" journey, doctors, 3D container-scroll lab section, FAQ, CTA, curtain-reveal footer.
 - `/specialties` and `/specialties/:slug` for all 10 specialties (services, doctors, FAQs, other specialties).
-- `/center` (story, values, the space, standards, location), `/doctors`, `/contact` (map), `/book` (3-step booking that lands straight in the dashboard).
+- `/center` (story, values, the space, standards, location), `/doctors` and `/doctors/:id` (profile, what they treat, weekly schedule, next open days that pre-fill booking), `/contact` (map), `/book` (3-step booking that lands straight in the dashboard).
 - Floating WhatsApp button (uses the number set in the dashboard; falls back to the booking form).
 
 **Dashboard** (`src/pages/admin`)
