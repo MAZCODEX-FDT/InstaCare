@@ -51,4 +51,4 @@ Arabic text is only animated by word or by block, never per letter, so letters s
 Data is stored in the browser (`src/data/store.tsx`, localStorage) so the demo works end-to-end with no server. Before real patient data:
 1. Move the store to a backend (Supabase or Firebase) with the same shapes from `src/data/types.ts`.
 2. Replace the passcode gate in `AdminLayout.tsx` with real staff sign-in.
-3. Deploy `dist/` (Vercel `vercel.json` and Netlify `_redirects` are included for SPA routing).
+3. GitHub Pages: every push to `main` builds the site and publishes it to the `gh-pages` branch (Settings → Pages → Deploy from a branch → `gh-pages` / root). Vercel `vercel.json` and Netlify `_redirects` are also included.
