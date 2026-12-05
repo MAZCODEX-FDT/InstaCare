@@ -43,7 +43,7 @@ export default function Footer() {
             <div className="md:col-span-4">
               <Fascia className="h-10 w-auto sm:h-12" />
               <p className="mt-6 max-w-sm text-ivory/60 leading-relaxed">
-                {lang === 'ar' ? '«دكتورك في مكان واحد، ميعادك محدد، وسعرك معروف قبل ما تبدأ»' : '“Your doctors in one place, a set appointment, and a known cost before you begin.”'}
+                {lang === 'ar' ? '«كل دكاترتك تحت سقف واحد، ميعادك محدد، وسعرك معروف قبل ما تبدأ»' : '“Your doctors under one roof, a set appointment, and a known cost before you begin.”'}
               </p>
               <div className="mt-8 flex gap-3">
                 {[{ href: settings.instagram, Icon: Instagram }, { href: settings.facebook, Icon: Facebook }].map(({ href, Icon }, i) => (
@@ -72,14 +72,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <div ref={wordRef} dir="ltr" className="select-none whitespace-nowrap text-center font-[Barlow] font-extrabold text-[20vw] leading-[0.8] tracking-tight text-ivory/[0.07] lg:text-[16vw]">
+            <div ref={wordRef} dir="ltr" className="select-none whitespace-nowrap text-center font-[Barlow] font-extrabold text-[20vw] leading-[0.8] tracking-tight text-ivory/[0.07] md:text-[min(18vw,190px)] lg:text-[min(16vw,190px)]">
               Insta<span className="text-brand/25">Care</span>
             </div>
             <div className="hairline mt-6" />
-            <div className="mt-5 flex flex-col justify-between gap-3 text-xs text-ivory/40 md:flex-row">
+            <div className="mt-5 flex flex-col gap-2 text-xs leading-relaxed text-ivory/50 md:flex-row md:items-center md:justify-between md:gap-6 md:pl-48">
               <span>© {year} {l(settings.brandName)} · {t('footer_rights')}</span>
               <span>{t('footer_disclaimer')}</span>
-              <Link to="/admin" className="hover:text-brand">Staff</Link>
+              <Link to="/admin" className="text-ivory/40 hover:text-brand">{lang === 'ar' ? 'دخول الفريق' : 'Staff login'}</Link>
             </div>
           </div>
         </div>
