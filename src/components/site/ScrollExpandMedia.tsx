@@ -39,9 +39,9 @@ export default function ScrollExpandMedia({ src, titleStart, titleEnd, eyebrow, 
     <section ref={ref} className="relative h-[100svh] overflow-hidden bg-ink">
       <div data-media className="absolute inset-0 [clip-path:inset(0)]">
         <Img src={src} alt="" className="h-full w-full object-cover" />
-        <div data-overlay className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10 md:opacity-0" />
+        <div data-overlay className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10 md:opacity-0 motion-reduce:md:opacity-100" />
       </div>
-      <div className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex" dir="ltr">
+      <div className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex motion-reduce:md:hidden" dir="ltr">
         <div className="flex w-full justify-between px-10 font-display text-[7vw] leading-none text-ivory">
           <span data-t-start>{titleStart}</span>
           <span data-t-end className="italic text-brand">{titleEnd}</span>

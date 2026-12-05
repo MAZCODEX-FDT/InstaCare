@@ -62,7 +62,7 @@ function Hero() {
       <div aria-hidden className="pointer-events-none absolute bottom-0 end-0 hidden h-[88%] w-[50%] max-w-[860px] items-end justify-end lg:flex">
         <div className="absolute bottom-0 end-[8%] h-[70%] w-[80%] rounded-full bg-brand/25 blur-[110px]" />
         <img src={IMAGES.team} alt="" onError={(e) => { e.currentTarget.parentElement!.style.display = 'none' }}
-          className="relative h-full w-full object-contain object-bottom [mask-image:linear-gradient(to_top,transparent,#000_14%)]" />
+          className="team-mask relative h-full w-full object-contain object-bottom" />
       </div>
       <div aria-hidden className="float-y pointer-events-none absolute end-[-18%] top-[14%] h-[62vw] w-[62vw] opacity-[0.13] md:hidden">
         <Mark variant="white" className="h-full w-full" />
