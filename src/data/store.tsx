@@ -9,7 +9,7 @@ import { demoBookings, demoEnquiries, seedDoctors, seedPackages, seedReviews, se
  */
 const KEY = 'instacare:v1'
 /** Bump when seed content changes in a way stored copies must pick up. */
-const VERSION = 4
+const VERSION = 5
 
 interface DB {
   specialties: Specialty[]
@@ -49,6 +49,15 @@ function load(): DB {
         db.doctors = db.doctors.map((d) => { const seed = seedDoctors.find((x) => x.id === d.id); return seed ? { ...seed, ...d, about: d.about ?? seed.about, focus: d.focus ?? seed.focus } : d })
       }
       // v4 adds packages; stored copies without them get the seed list from fresh()
+      // v5: on-brand local images replace the old stock photos, and revised copy
+      if ((db.v ?? 1) < 5) {
+        db.specialties = db.specialties.map((x) => {
+          const seed = seedSpecialties.find((s) => s.id === x.id)
+          if (!seed) return x
+          const stock = !x.image || x.image.startsWith('https://images.unsplash.com')
+          return { ...x, image: stock ? seed.image : x.image, why: seed.why }
+        })
+      }
       db.v = VERSION
       return db
     }

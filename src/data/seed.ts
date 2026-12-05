@@ -1,17 +1,20 @@
 import type { Booking, Doctor, Enquiry, Package, Review, Settings, Specialty } from './types'
 
+/** Local, on-brand images shipped in public/images. */
+const local = (name: string) => `${import.meta.env.BASE_URL}images/${name}.webp`
+
 export const img = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
 
-/** Stock imagery until the 17–18 Dec filming days deliver real photos of the center. */
+/** Generated on-brand imagery until the 17–18 Dec filming days deliver real photos of the center. */
 export const IMAGES = {
-  heroCorridor: img('1631248055158-edec7a3c072b', 2400),
-  reception: img('1519494026892-80bbd2d6fd0d', 2400),
-  lounge: img('1600607687939-ce8a6c25118c', 2000),
-  lab: img('1631549916768-4119b2e5f926', 1600),
-  consult: img('1666214280557-f1b5022eb634', 1600),
+  heroCorridor: local('corridor'),
+  reception: local('reception'),
+  lounge: local('lounge'),
+  lab: local('lab'),
+  consult: local('consult'),
   /** Transparent cut-out of the medical team for the home banner. */
-  team: `${import.meta.env.BASE_URL}images/team-cutout.webp`,
+  team: local('team-cutout'),
 }
 
 export const seedSpecialties: Specialty[] = [
@@ -79,7 +82,7 @@ export const seedSpecialties: Specialty[] = [
       { ar: 'لو حسيت بألم مستمر أو تورم، كلمنا على طول', en: 'If pain persists or there is swelling, contact us straight away' },
       { ar: 'التزم بمواعيد المتابعة اللي في خطتك', en: 'Keep the follow-up visits in your plan' },
     ],
-    image: img('1609840114035-3c981b782dfe'),
+    image: local('dental'),
     doctorIds: ['ahmed-shokry'], consultFee: 300, showPrice: false,
   },
   {
@@ -142,7 +145,7 @@ export const seedSpecialties: Specialty[] = [
       { ar: 'أي احمرار أو تورم غير متوقع، كلمينا', en: 'Contact us about any unexpected redness or swelling' },
       { ar: 'كمّلي الروتين اللي في خطتك حتى لو حسيتي بتحسن', en: 'Keep up the routine in your plan, even once things improve' },
     ],
-    image: img('1570172619644-dfd03ed5d881'),
+    image: local('derma'),
     doctorIds: ['amira'], consultFee: 500, showPrice: false,
   },
   {
@@ -203,7 +206,7 @@ export const seedSpecialties: Specialty[] = [
       { ar: 'متوقفش أي دوا من غير ما تسأل دكتورك', en: 'Never stop a medicine without asking your doctor' },
       { ar: 'التزم بمواعيد المتابعة حتى لو الوزن ثابت', en: 'Keep follow-ups even when the scale stays still' },
     ],
-    image: img('1490645935967-10de6ba17061'),
+    image: local('weight'),
     doctorIds: ['yasmin'], consultFee: 500, showPrice: false,
   },
   {
