@@ -54,19 +54,20 @@ export default function Navbar() {
         </div>
       )}
       <header
-        className={`fixed inset-x-0 z-40 transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${settings.showAnnouncement && !scrolled ? 'top-9' : 'top-0'}`}
+        className={`fixed inset-x-0 z-40 px-3 transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] md:px-6 ${settings.showAnnouncement && !scrolled ? 'top-9' : 'top-0'}`}
       >
-        <div className={`mx-auto mt-3 flex max-w-[1400px] items-center justify-between rounded-full px-4 py-2.5 transition-all duration-700 md:px-6 ${scrolled && !open ? 'glass-light mx-3 md:mx-6' : 'mx-3 md:mx-6'}`}>
-          <Link to="/" aria-label="Insta care"><Logo light={light || open} /></Link>
+        {/* Centred pill: the outer padding keeps the gutters; mx-auto + w-full keeps it centred in RTL and LTR */}
+        <div className={`mx-auto mt-3 flex w-full max-w-[1400px] items-center justify-between gap-4 rounded-full border px-4 py-2 transition-[background-color,border-color,box-shadow] duration-700 md:px-5 lg:grid lg:grid-cols-[1fr_auto_1fr] ${scrolled && !open ? 'glass-nav' : 'border-transparent'}`}>
+          <Link to="/" aria-label="Insta care" className="shrink-0 justify-self-start"><Logo light={light || open} /></Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center gap-0.5 lg:flex xl:gap-1">
             {links.map((x) => (
               <NavLink
                 key={x.to}
                 to={x.to}
                 end={x.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-full px-4 py-2 text-[0.92rem] transition-colors ${light ? 'text-ivory/80 hover:text-ivory' : 'text-ink/70 hover:text-ink'} ${isActive ? (light ? '!text-ivory' : '!text-ink') + ' font-semibold' : ''}`
+                  `whitespace-nowrap rounded-full px-3 py-2 text-[0.92rem] transition-colors xl:px-4 ${light ? 'text-ivory/85 hover:text-ivory' : 'text-ink/80 hover:bg-ink/5 hover:text-ink'} ${isActive ? (light ? '!text-ivory' : '!text-ink') + ' font-semibold' : ''}`
                 }
               >
                 {x.label}
@@ -74,10 +75,10 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-self-end">
             <button
               onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              className={`rounded-full px-3 py-2 text-sm font-semibold transition-colors ${light || open ? 'text-ivory/80 hover:text-ivory' : 'text-ink/70 hover:text-ink'}`}
+              className={`grid h-10 min-w-10 place-items-center rounded-full px-2 text-sm font-semibold transition-colors ${light || open ? 'text-ivory/85 hover:text-ivory' : 'text-ink/80 hover:bg-ink/5 hover:text-ink'}`}
               aria-label="Switch language"
             >
               {lang === 'ar' ? 'EN' : 'ع'}
@@ -85,7 +86,7 @@ export default function Navbar() {
             <div className="hidden sm:block"><Magnet padding={40} magnetStrength={4}>
               <Link
                 to="/book"
-                className="group inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft"
+                className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-brand-soft"
               >
                 {t('book')}
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" />
