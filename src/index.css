@@ -14,6 +14,7 @@
   --color-brand: #00a6c0;      /* Turquoise: accents, primary buttons */
   --color-brand-deep: #00788b; /* deeper turquoise for text/links on light (AA) */
   --color-brand-soft: #e0f3f6; /* turquoise tint */
+  --color-brand-light: #3cc4d8; /* turquoise text on slate navy (AA) */
 
   --font-display: 'Barlow Semi Condensed', 'Tajawal', sans-serif;
   --font-sans: 'Barlow', 'Tajawal', system-ui, sans-serif;

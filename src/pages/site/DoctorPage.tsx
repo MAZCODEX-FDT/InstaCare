@@ -99,7 +99,7 @@ export default function DoctorPage() {
       </section>
 
       {/* Facts */}
-      <section className="border-b border-ink/10 bg-sand/60">
+      <section className="border-t border-ivory/10 bg-pine text-ivory">
         <div className="mx-auto grid max-w-[1400px] grid-cols-2 md:grid-cols-4">
           {[
             { Icon: Stethoscope, k: tx('التخصص', 'Specialty'), v: l(spec.name) },
@@ -107,9 +107,9 @@ export default function DoctorPage() {
             { Icon: Clock, k: tx('المواعيد', 'Hours'), v: hours || tx('بتتأكد عند الحجز', 'Confirmed on booking') },
             { Icon: Languages, k: tx('اللغات', 'Languages'), v: d.languages ? l(d.languages) : tx('عربي', 'Arabic') },
           ].map(({ Icon, k, v }, i) => (
-            <div key={i} className="border-ink/10 px-6 py-8 md:px-10 [&:nth-child(odd)]:border-e md:[&:not(:last-child)]:border-e">
-              <Icon className="h-5 w-5 text-brand-deep" />
-              <div className="mt-4 text-xs text-ink/50">{k}</div>
+            <div key={i} className="border-ivory/10 px-6 py-8 md:px-10 [&:nth-child(odd)]:border-e md:[&:not(:last-child)]:border-e">
+              <Icon className="h-5 w-5 text-brand-light" />
+              <div className="mt-4 text-xs text-ivory/60">{k}</div>
               <div className="font-display mt-1 text-xl" dir="auto">{v}</div>
             </div>
           ))}
@@ -119,7 +119,7 @@ export default function DoctorPage() {
       {/* About + focus */}
       <section className="mx-auto grid max-w-[1400px] gap-12 px-6 py-20 md:grid-cols-12 md:px-10 md:py-32">
         <Reveal className="md:col-span-7">
-          <div className="eyebrow text-brand-deep">{tx('عن الدكتور', 'About')}</div>
+          <div className="eyebrow text-brand-deep">{tx('نبذة', 'About')}</div>
           <p className="font-display mt-6 text-2xl leading-relaxed md:text-3xl">{l(d.about ?? d.bio)}</p>
           {!!d.credentials?.length && (
             <div className="mt-10">
@@ -132,7 +132,7 @@ export default function DoctorPage() {
         </Reveal>
         <Reveal className="md:col-span-5" delay={0.1}>
           <div className="rounded-[24px] bg-ink p-8 text-ivory md:p-10">
-            <div className="eyebrow text-brand">{tx('بيعالج', 'Treats')}</div>
+            <div className="eyebrow text-brand">{tx('مجالات العلاج', 'Areas of care')}</div>
             <ul className="mt-6 space-y-4">
               {focus.map((x, i) => (
                 <li key={i} className="flex items-start gap-3 border-b border-ivory/10 pb-4 last:border-0 last:pb-0">
@@ -151,7 +151,7 @@ export default function DoctorPage() {
           <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <div className="eyebrow text-brand">{tx('المواعيد', 'Schedule')}</div>
-              <h2 className="font-display mt-4 text-4xl md:text-6xl">{tx('إمتى تلاقي الدكتور', 'When to find your doctor')}</h2>
+              <h2 className="font-display mt-4 text-4xl md:text-6xl">{tx('أيام ومواعيد العيادة', 'Clinic days and hours')}</h2>
             </div>
             <p className="max-w-sm text-ivory/60">{hours ? tx(`من ${d.hours!.from} لـ ${d.hours!.to} في أيام العيادة.`, `${d.hours!.from} to ${d.hours!.to} on clinic days.`) : tx('الساعات بالظبط بتتأكد معاك في رسالة الحجز.', 'Exact times are confirmed in your booking message.')}</p>
           </Reveal>
@@ -189,7 +189,7 @@ export default function DoctorPage() {
       {!!spec.visit?.length && (
         <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-32">
           <Reveal>
-            <div className="eyebrow text-brand-deep">{tx('الكشف معاه', 'Your visit')}</div>
+            <div className="eyebrow text-brand-deep">{tx('زيارتك', 'Your visit')}</div>
             <h2 className="font-display mt-4 text-4xl md:text-6xl">{tx('الزيارة خطوة بخطوة', 'Step by step')}</h2>
           </Reveal>
           <Rail className="mt-12" item="w-[78%] sm:w-[46%]" grid="md:grid-cols-4">
@@ -213,11 +213,11 @@ export default function DoctorPage() {
       )}
 
       {others.length > 0 && (
-        <section className="bg-sand/50 py-20 md:py-28">
+        <section className="grain relative bg-ink py-20 text-ivory md:py-28">
           <div className="mx-auto max-w-[1400px] px-6 md:px-10">
             <h2 className="font-display text-3xl md:text-5xl">{tx('دكاترة تانيين في المركز', 'Other doctors at the center')}</h2>
-            <Rail className="mt-10" item="w-[74%] sm:w-[46%]">
-              {others.map((o) => <DoctorCard key={o.id} d={o} spec={l(specialties.find((s) => s.id === o.specialtyId)?.name)} />)}
+            <Rail className="mt-10" item="w-[74%] sm:w-[46%]" dark>
+              {others.map((o) => <DoctorCard key={o.id} d={o} dark spec={l(specialties.find((s) => s.id === o.specialtyId)?.name)} />)}
             </Rail>
           </div>
         </section>

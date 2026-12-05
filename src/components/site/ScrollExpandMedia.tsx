@@ -36,15 +36,15 @@ export default function ScrollExpandMedia({ src, titleStart, titleEnd, eyebrow, 
   }, { scope: ref })
 
   return (
-    <section ref={ref} className="relative h-[100svh] overflow-hidden bg-ivory">
+    <section ref={ref} className="relative h-[100svh] overflow-hidden bg-ink">
       <div data-media className="absolute inset-0 [clip-path:inset(0)]">
         <Img src={src} alt="" className="h-full w-full object-cover" />
         <div data-overlay className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10 md:opacity-0" />
       </div>
       <div className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex" dir="ltr">
-        <div className="flex w-full justify-between px-10 font-display text-[7vw] leading-none text-ink">
+        <div className="flex w-full justify-between px-10 font-display text-[7vw] leading-none text-ivory">
           <span data-t-start>{titleStart}</span>
-          <span data-t-end className="italic text-brand-deep">{titleEnd}</span>
+          <span data-t-end className="italic text-brand">{titleEnd}</span>
         </div>
       </div>
       <div data-body className="absolute inset-x-0 bottom-0 mx-auto max-w-[1400px] px-6 pb-14 text-ivory md:px-10 md:pb-20">

@@ -10,6 +10,8 @@ export const IMAGES = {
   lounge: img('1600607687939-ce8a6c25118c', 2000),
   lab: img('1631549916768-4119b2e5f926', 1600),
   consult: img('1666214280557-f1b5022eb634', 1600),
+  /** Transparent cut-out of the medical team for the home banner. */
+  team: `${import.meta.env.BASE_URL}images/team-cutout.webp`,
 }
 
 export const seedSpecialties: Specialty[] = [
@@ -191,7 +193,7 @@ export const seedSpecialties: Specialty[] = [
       { t: { ar: 'بعد الولادة', en: 'After pregnancy' }, d: { ar: 'خطة مناسبة للفترة بعد الولادة والرضاعة، بإشراف طبي.', en: 'A plan suited to life after birth and breastfeeding, under medical supervision.' } },
     ],
     why: [
-      { t: { ar: 'دكتورة متابعة معاك', en: 'A doctor who follows you' }, d: { ar: 'العيادة مع د. ياسمين، ومش مجرد نظام مكتوب.', en: 'The clinic is led by Dr. Yasmin, not just a printed diet.' } },
+      { t: { ar: 'دكتورة متابعة معاك', en: 'A doctor who follows you' }, d: { ar: 'د. ياسمين بتتابع معاك بنفسها، مش مجرد نظام مكتوب على ورقة.', en: 'Dr. Yasmin follows your progress herself. It is more than a printed diet.' } },
       { t: { ar: 'بدون وعود سحرية', en: 'No magic promises' }, d: { ar: 'هدف واقعي تقدر توصله وتحافظ عليه.', en: 'A realistic goal you can reach and keep.' } },
       { t: { ar: 'تحاليل في نفس المكان', en: 'Tests on site' }, d: { ar: 'المعمل في نفس المركز.', en: 'The lab is in the same center.' } },
     ],
