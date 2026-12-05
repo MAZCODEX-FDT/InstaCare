@@ -213,7 +213,7 @@ export default function DoctorPage() {
       )}
 
       {others.length > 0 && (
-        <section className="bg-sand/50 py-20 md:py-28">
+        <section className="bg-brand-soft py-20 md:py-28">
           <div className="mx-auto max-w-[1400px] px-6 md:px-10">
             <h2 className="font-display text-3xl md:text-5xl">{tx('دكاترة تانيين في المركز', 'Other doctors at the center')}</h2>
             <Rail className="mt-10" item="w-[74%] sm:w-[46%]">

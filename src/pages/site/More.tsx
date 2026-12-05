@@ -120,7 +120,7 @@ export function Standards({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <div className={`eyebrow ${dark ? 'text-brand' : 'text-brand-deep'}`}>{tx('معاييرنا', 'Our standards')}</div>
+            <div className={`eyebrow ${dark ? 'text-brand-light' : 'text-brand-deep'}`}>{tx('معاييرنا', 'Our standards')}</div>
             <h2 className="font-display mt-4 text-4xl md:text-6xl">{tx('حاجات مش بنتنازل عنها', 'Things we never compromise on')}</h2>
           </div>
           <p className={`md:col-span-5 ${dark ? 'text-ivory/60' : 'text-ink/55'}`}>{tx('دي القواعد اللي كل دكتور وكل موظف في المركز ماشي عليها، من أول مكالمة لحد آخر متابعة.', 'These are the rules every doctor and every team member follows, from the first call to the last follow-up.')}</p>
@@ -154,17 +154,18 @@ export function FirstVisit() {
     { t: tx('تمشي وانت فاهم', 'Leave knowing where you stand'), d: tx('بتمشي ومعاك التشخيص والخطة والخطوة الجاية.', 'You leave with your diagnosis, your plan and your next step.') },
   ]
   return (
-    <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-36">
+    <section className="grain relative bg-pine text-ivory">
+     <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-36">
       <div className="grid gap-12 lg:grid-cols-12">
         <Reveal className="min-w-0 lg:col-span-5">
-          <div className="eyebrow text-brand-deep">{tx('أول زيارة', 'Your first visit')}</div>
+          <div className="eyebrow text-brand-light">{tx('أول زيارة', 'Your first visit')}</div>
           <h2 className="font-display mt-4 text-4xl md:text-6xl">{tx('تعالى وانت مطمّن', 'Come in at ease')}</h2>
-          <p className="mt-6 max-w-md text-ink/60">{tx('أول زيارة بتحدد كل اللي بعدها، فعشان تستفيد منها لآخرها، دي شوية حاجات تفيدك.', 'Your first visit shapes everything after it. A few things help you get the most from it.')}</p>
-          <div className="mt-10 rounded-[20px] bg-sand p-8">
-            <div className="eyebrow text-brand-deep">{tx('هات معاك', 'Bring with you')}</div>
+          <p className="mt-6 max-w-md text-ivory/70">{tx('أول زيارة بتحدد كل اللي بعدها، فعشان تستفيد منها لآخرها، دي شوية حاجات تفيدك.', 'Your first visit shapes everything after it. A few things help you get the most from it.')}</p>
+          <div className="mt-10 rounded-[20px] border border-ivory/10 bg-ivory/[0.06] p-8">
+            <div className="eyebrow text-brand-light">{tx('هات معاك', 'Bring with you')}</div>
             <ul className="mt-5 space-y-3">
               {bring.map((b, i) => (
-                <li key={i} className="flex items-start gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand/15 text-brand-deep"><Check className="h-3.5 w-3.5" /></span>{b}</li>
+                <li key={i} className="flex items-start gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand/20 text-brand-light"><Check className="h-3.5 w-3.5" /></span>{b}</li>
               ))}
             </ul>
           </div>
@@ -174,17 +175,18 @@ export function FirstVisit() {
             <Img src={IMAGES.consult} alt="" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/50 to-transparent" />
           </Reveal>
-          <Rail className="mt-6" item="w-[78%]" grid="md:grid-cols-3 md:gap-4">
+          <Rail className="mt-6" item="w-[78%]" grid="md:grid-cols-3 md:gap-4" dark>
             {expect.map((e, i) => (
-              <div data-stagger key={i} className="rounded-[16px] border border-ink/10 p-6">
-                <span className="font-[Barlow_Semi_Condensed] text-sm font-semibold text-brand-deep">0{i + 1}</span>
+              <div data-stagger key={i} className="rounded-[16px] border border-ivory/15 bg-ink/20 p-6">
+                <span className="font-[Barlow_Semi_Condensed] text-sm font-semibold text-brand-light">0{i + 1}</span>
                 <h3 className="font-display mt-3 text-xl">{e.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/60">{e.d}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ivory/70">{e.d}</p>
               </div>
             ))}
           </Rail>
         </div>
       </div>
+     </div>
     </section>
   )
 }
@@ -204,17 +206,17 @@ export function HealthNotes() {
     { Icon: CalendarCheck, t: tx('افتكر كشفك الدوري', 'Keep your routine check-ups') },
   ]
   return (
-    <section className="bg-sand/60 py-20 md:py-36">
+    <section className="bg-brand-soft py-20 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal>
           <div className="eyebrow text-brand-deep">{tx('نصايح صحية', 'Health notes')}</div>
           <h2 className="font-display mt-4 max-w-3xl text-4xl md:text-6xl">{tx('عادات بسيطة بتفرق', 'Simple habits that make a difference')}</h2>
-          <p className="mt-5 max-w-xl text-ink/55">{tx('معلومات عامة للتوعية، ومش بديل عن كشف دكتورك.', 'General guidance for awareness, not a substitute for seeing your doctor.')}</p>
+          <p className="mt-5 max-w-xl text-ink/70">{tx('معلومات عامة للتوعية، ومش بديل عن كشف دكتورك.', 'General guidance for awareness, not a substitute for seeing your doctor.')}</p>
         </Reveal>
         <Rail className="mt-12 md:mt-14" item="w-[84%] sm:w-[60%]">
           {notes.map(({ Icon, tag, t, d }, i) => (
             <div data-stagger key={i}>
-              <SpotlightCard theme="light" spotlightColor="rgba(0,166,192,0.16)" className="h-full !rounded-[18px] !p-9" style={{ '--spotlight-card-surface': '#f1f0eb' } as CSSProperties}>
+              <SpotlightCard theme="light" spotlightColor="rgba(0,166,192,0.16)" className="h-full !rounded-[18px] !p-9" style={{ '--spotlight-card-surface': '#ffffff' } as CSSProperties}>
                 <div className="flex items-center justify-between">
                   <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand/15 text-brand-deep"><Icon className="h-5 w-5" /></span>
                   <span className="rounded-full border border-ink/10 px-3 py-1 text-xs text-ink/55">{tag}</span>
@@ -227,7 +229,7 @@ export function HealthNotes() {
         </Rail>
         <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           {extra.map(({ Icon, t }, i) => (
-            <div key={i} className="flex items-center gap-3 rounded-full border border-ink/10 bg-ivory px-5 py-3.5 text-sm text-ink/75">
+            <div key={i} className="flex items-center gap-3 rounded-full border border-ink/10 bg-white px-5 py-3.5 text-sm text-ink/75">
               <Icon className="h-4 w-4 shrink-0 text-brand-deep" />{t}
             </div>
           ))}
@@ -331,7 +333,7 @@ export function CenterPage() {
         </Reveal>
       </section>
 
-      <section className="bg-sand/60 py-20 md:py-36">
+      <section className="bg-brand-soft py-20 md:py-36">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <Reveal>
             <div className="eyebrow text-brand-deep">{tx('قيمنا', 'Our values')}</div>
@@ -339,7 +341,7 @@ export function CenterPage() {
           </Reveal>
           <Rail className="mt-12 md:mt-14" item="w-[78%] sm:w-[46%]" grid="md:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
-              <div data-stagger key={i} className="rounded-[18px] bg-ivory p-8">
+              <div data-stagger key={i} className="rounded-[18px] bg-white p-8">
                 <span className="font-[Barlow_Semi_Condensed] text-5xl font-semibold text-brand/40">0{i + 1}</span>
                 <h3 className="font-display mt-8 text-2xl">{v.t}</h3>
                 <p className="mt-3 leading-relaxed text-ink/60">{v.d}</p>
@@ -367,17 +369,18 @@ export function CenterPage() {
 
       <Standards tone="dark" />
 
-      <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-32">
+      <section className="bg-stone">
+       <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-32">
         <div className="grid gap-6 md:grid-cols-3">
           <Reveal className="rounded-[20px] bg-ink p-10 text-ivory md:col-span-1">
             <div className="font-[Barlow_Semi_Condensed] text-7xl font-semibold text-brand">{live.length}</div>
             <p className="mt-3 text-ivory/65">{tx('عيادات متخصصة', 'specialist clinics')}</p>
           </Reveal>
-          <Reveal className="rounded-[20px] bg-sand p-10 md:col-span-2" delay={0.1}>
+          <Reveal className="rounded-[20px] bg-ivory p-10 md:col-span-2" delay={0.1}>
             <div className="eyebrow text-brand-deep">{tx('العيادات', 'Clinics')}</div>
             <div className="mt-5 flex flex-wrap gap-3">
               {live.map((s) => (
-                <Link key={s.id} to={`/specialties/${s.slug}`} className="inline-flex items-center gap-2 rounded-full bg-ivory px-5 py-3 transition hover:bg-ink hover:text-ivory">
+                <Link key={s.id} to={`/specialties/${s.slug}`} className="inline-flex items-center gap-2 rounded-full bg-stone/60 px-5 py-3 transition hover:bg-ink hover:text-ivory">
                   {l(s.name)} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
                 </Link>
               ))}
@@ -385,6 +388,7 @@ export function CenterPage() {
             <p className="mt-6 text-ink/55">{tx(`${doctors.filter((d) => d.published).length} دكاترة في الافتتاح، وفريق استقبال ومتابعة.`, `${doctors.filter((d) => d.published).length} doctors at opening, with a reception and follow-up team.`)}</p>
           </Reveal>
         </div>
+       </div>
       </section>
       <FindUs />
     </>

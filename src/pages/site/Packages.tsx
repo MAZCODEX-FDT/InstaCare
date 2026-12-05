@@ -40,7 +40,7 @@ export function PackageCard({ p, dark = true }: { p: Package; dark?: boolean }) 
           {mixed ? <Layers className="h-3.5 w-3.5" /> : <Sparkles className="h-3.5 w-3.5" />}
           {mixed ? tx(`${p.specialtyIds.length} عيادات في زيارة`, `${p.specialtyIds.length} clinics, one visit`) : tx('عيادة واحدة', 'Single clinic')}
         </span>
-        {p.featured && <span className="text-[0.7rem] font-semibold text-brand">{tx('الأكثر طلبًا', 'Most chosen')}</span>}
+        {p.featured && <span className={`text-[0.7rem] font-semibold ${dark ? 'text-brand' : 'text-brand-deep'}`}>{tx('الأكثر طلبًا', 'Most chosen')}</span>}
       </div>
       <h3 className="font-display relative mt-6 text-3xl leading-tight">{l(p.name)}</h3>
       <p className={`relative mt-2 text-sm ${muted}`}>{l(p.tagline)}</p>
@@ -51,7 +51,7 @@ export function PackageCard({ p, dark = true }: { p: Package; dark?: boolean }) 
       </div>
       <ul className="relative mt-6 space-y-2.5 text-sm">
         {p.items.map((it, i) => (
-          <li key={i} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" /><span>{l(it)}</span></li>
+          <li key={i} className="flex items-start gap-2.5"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${dark ? 'text-brand' : 'text-brand-deep'}`} /><span>{l(it)}</span></li>
         ))}
       </ul>
       <div className="relative mt-auto pt-8">
@@ -88,7 +88,7 @@ export function PackagesSection({ specialtyId, dark = true, withLink = true }: {
       <div className="relative mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <div className="eyebrow text-brand">{tx('باكدجات', 'Packages')}</div>
+            <div className={`eyebrow ${dark ? 'text-brand' : 'text-brand-deep'}`}>{tx('باكدجات', 'Packages')}</div>
             <h2 className="font-display mt-4 max-w-3xl text-4xl md:text-6xl">
               {specialtyId ? tx(`باكدجات ${spec}`, `${spec} packages`) : tx('عيادة واحدة أو كذا عيادة، في زيارة واحدة', 'One clinic or several, in one visit')}
             </h2>
@@ -110,7 +110,7 @@ export function PackagesSection({ specialtyId, dark = true, withLink = true }: {
         <div className={`mt-10 flex flex-col gap-4 text-sm md:flex-row md:items-center md:justify-between ${dark ? 'text-ivory/45' : 'text-ink/50'}`}>
           <p>{tx('محتوى الباكدجات وأسعارها هيتأكد قبل الافتتاح.', 'Package contents and prices will be confirmed before opening.')}</p>
           {withLink && (
-            <Link to="/packages" className="inline-flex items-center gap-2 font-semibold text-brand hover:underline">
+            <Link to="/packages" className={`inline-flex items-center gap-2 font-semibold hover:underline ${dark ? 'text-brand' : 'text-brand-deep'}`}>
               {tx('كل الباكدجات', 'All packages')}<ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
             </Link>
           )}

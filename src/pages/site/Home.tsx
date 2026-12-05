@@ -136,7 +136,7 @@ function Marquee() {
     ScrollTriggerVelocity(tween, ref.current)
   }, { scope: ref })
   return (
-    <div ref={ref} className="overflow-hidden border-y border-ink/10 bg-sand py-6" dir="ltr">
+    <div ref={ref} className="overflow-hidden border-y border-ink/10 bg-stone py-6" dir="ltr">
       <div data-track className="flex w-max gap-12 whitespace-nowrap font-display text-3xl text-ink/80 md:text-5xl">
         {Array.from({ length: Math.max(2, Math.ceil(12 / Math.max(list.length, 1))) * 2 }, () => list).flat().map((s, i) => (
           <span key={i} className="flex items-center gap-12">
@@ -214,15 +214,17 @@ function Specialties() {
   const { specialties } = useStore()
   const list = specialties.filter((s) => s.published).sort((a, b) => a.order - b.order)
   return (
-    <section id="specialties" className="mx-auto max-w-[1400px] px-4 py-20 md:px-10 md:py-36">
+    <section id="specialties" className="bg-brand-soft">
+     <div className="mx-auto max-w-[1400px] px-4 py-20 md:px-10 md:py-36">
       <Reveal className="mb-14 flex flex-col justify-between gap-6 px-2 md:flex-row md:items-end">
         <div>
           <div className="eyebrow text-brand-deep">{t('spec_eyebrow')}</div>
           <h2 className="font-display mt-4 max-w-3xl text-4xl md:text-6xl">{t('spec_title')}</h2>
         </div>
-        <p className="max-w-xs text-ink/55">{t('spec_hint')}</p>
+        <p className="max-w-xs text-ink/70">{t('spec_hint')}</p>
       </Reveal>
       <ImageAccordion items={list} />
+     </div>
     </section>
   )
 }
@@ -238,14 +240,14 @@ function Stats() {
     { v: 24, s: 'h', label: t('stats_4') },
   ]
   return (
-    <section className="border-y border-ink/10 bg-sand/60">
+    <section className="bg-brand text-ink">
       <Stagger className="mx-auto grid max-w-[1400px] grid-cols-2 md:grid-cols-4">
         {stats.map((x, i) => (
-          <div data-stagger key={i} className="border-ink/10 px-6 py-14 text-center md:px-10 [&:not(:last-child)]:md:border-e [&:nth-child(odd)]:border-e md:[&:nth-child(odd)]:border-e">
+          <div data-stagger key={i} className="border-ink/15 px-6 py-14 text-center md:px-10 [&:not(:last-child)]:md:border-e [&:nth-child(odd)]:border-e md:[&:nth-child(odd)]:border-e">
             <div className="font-[Barlow_Semi_Condensed] font-semibold text-6xl text-ink md:text-7xl" dir="ltr">
               <CountUp to={x.v} duration={2} />{x.s}
             </div>
-            <div className="mt-3 text-sm text-ink/55">{x.label}</div>
+            <div className="mt-3 text-sm font-medium text-ink/85">{x.label}</div>
           </div>
         ))}
       </Stagger>
@@ -298,22 +300,24 @@ function Doctors() {
   const { doctors, specialties } = useStore()
   const list = doctors.filter((d) => d.published && specialties.some((s) => s.id === d.specialtyId && s.published))
   return (
-    <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-36">
+    <section className="bg-stone">
+     <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-36">
       <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <div className="eyebrow text-brand-deep">{t('doctors_eyebrow')}</div>
+          <div className="eyebrow text-ink-2">{t('doctors_eyebrow')}</div>
           <h2 className="font-display mt-4 text-4xl md:text-6xl">{t('doctors_title')}</h2>
         </div>
-        <Link to="/doctors" className="inline-flex items-center gap-2 border-b border-ink/30 pb-1 text-ink/70 hover:text-ink">{t('nav_doctors')} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></Link>
+        <Link to="/doctors" className="inline-flex items-center gap-2 border-b border-ink/40 pb-1 text-ink/80 hover:text-ink">{t('nav_doctors')} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></Link>
       </Reveal>
       <Rail className="mt-12 md:mt-14" item="w-[78%] sm:w-[48%]">
-        {list.map((d) => <DoctorCard key={d.id} d={d} spec={l(specialties.find((s) => s.id === d.specialtyId)?.name)} />)}
+        {list.map((d) => <DoctorCard key={d.id} d={d} onStone spec={l(specialties.find((s) => s.id === d.specialtyId)?.name)} />)}
       </Rail>
+     </div>
     </section>
   )
 }
 
-export function DoctorCard({ d, spec }: { d: import('@/data/types').Doctor; spec: string }) {
+export function DoctorCard({ d, spec, onStone = false }: { d: import('@/data/types').Doctor; spec: string; onStone?: boolean }) {
   const { l, t } = useI18n()
   return (
     <Link to={`/doctors/${d.id}`} data-stagger className="group block">
@@ -330,11 +334,11 @@ export function DoctorCard({ d, spec }: { d: import('@/data/types').Doctor; spec
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
           <h3 className="font-display text-2xl">{l(d.name)}</h3>
-          <p className="mt-1 text-sm text-brand-deep">{spec || l(d.title)}</p>
+          <p className={`mt-1 text-sm ${onStone ? 'font-semibold text-ink-2' : 'text-brand-deep'}`}>{spec || l(d.title)}</p>
         </div>
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/15 transition duration-500 group-hover:rotate-45 group-hover:bg-ink group-hover:text-brand"><ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></span>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/20 transition duration-500 group-hover:rotate-45 group-hover:bg-ink group-hover:text-brand"><ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></span>
       </div>
-      <p className="mt-3 text-ink/60">{l(d.bio)}</p>
+      <p className={`mt-3 ${onStone ? 'text-ink/80' : 'text-ink/60'}`}>{l(d.bio)}</p>
     </Link>
   )
 }
@@ -342,7 +346,7 @@ export function DoctorCard({ d, spec }: { d: import('@/data/types').Doctor; spec
 function LabSection() {
   const { lang } = useI18n()
   return (
-    <section className="bg-sand/50 py-20 md:py-36">
+    <section className="bg-ivory py-20 md:py-36">
       <ContainerScroll
         header={
           <>
@@ -383,21 +387,23 @@ function FAQ() {
       ]
   const [open, setOpen] = useState(0)
   return (
-    <section className="mx-auto grid max-w-[1400px] gap-12 px-6 py-20 md:grid-cols-12 md:px-10 md:py-36">
+    <section className="grain relative bg-ink text-ivory">
+     <div className="mx-auto grid max-w-[1400px] gap-12 px-6 py-20 md:grid-cols-12 md:px-10 md:py-36">
       <Reveal className="md:col-span-4"><h2 className="font-display text-4xl md:text-6xl">{t('faq_title')}</h2></Reveal>
       <div className="md:col-span-8">
         {qs.map(([q, a], i) => (
-          <div key={i} className="border-b border-ink/10">
+          <div key={i} className="border-b border-ivory/10">
             <button onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center justify-between gap-6 py-7 text-start">
               <span className="font-display text-xl md:text-2xl">{q}</span>
-              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15 transition duration-500 ${open === i ? 'rotate-45 bg-ink text-brand' : ''}`}><Plus className="h-4 w-4" /></span>
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ivory/20 transition duration-500 ${open === i ? 'rotate-45 border-brand bg-brand text-ink' : ''}`}><Plus className="h-4 w-4" /></span>
             </button>
             <div className={`grid transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)] ${open === i ? 'grid-rows-[1fr] pb-7 opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-              <p className="overflow-hidden max-w-2xl leading-relaxed text-ink/60">{a}</p>
+              <p className="overflow-hidden max-w-2xl leading-relaxed text-ivory/70">{a}</p>
             </div>
           </div>
         ))}
       </div>
+     </div>
     </section>
   )
 }
@@ -439,9 +445,9 @@ export default function Home() {
       </ScrollExpandMedia>
       <Specialties />
       <Treatments />
-      <PackagesSection />
+      <PackagesSection dark={false} />
       <Stats />
-      <Standards />
+      <Standards tone="dark" />
       <Journey />
       <Doctors />
       <FirstVisit />

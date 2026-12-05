@@ -108,17 +108,18 @@ export function SpecialtyPage() {
       </section>
 
       {!!s.treatments?.length && (
-        <section className="mx-auto max-w-[1400px] px-6 pb-20 md:px-10 md:pb-32">
+        <section className="bg-brand-soft">
+         <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-32">
           <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <div className="eyebrow text-brand-deep">{lang === 'ar' ? 'العلاجات بالتفصيل' : 'Treatments explained'}</div>
               <h2 className="font-display mt-4 max-w-3xl text-4xl md:text-6xl">{lang === 'ar' ? 'كل خدمة، بكلام بسيط' : 'Every service, in plain words'}</h2>
             </div>
-            <p className="max-w-sm text-ink/55">{lang === 'ar' ? 'الدكتور بيحدد المناسب ليك بعد الكشف، ومفيش حاجة بتبدأ قبل ما توافق.' : 'Your doctor recommends what suits you after the consultation, and nothing starts until you agree.'}</p>
+            <p className="max-w-sm text-ink/70">{lang === 'ar' ? 'الدكتور بيحدد المناسب ليك بعد الكشف، ومفيش حاجة بتبدأ قبل ما توافق.' : 'Your doctor recommends what suits you after the consultation, and nothing starts until you agree.'}</p>
           </Reveal>
           <Rail className="mt-12" item="w-[80%] sm:w-[46%]" grid="md:grid-cols-2 lg:grid-cols-3">
             {s.treatments.map((x, i) => (
-              <div key={i} className="group relative h-full overflow-hidden rounded-[22px] border border-ink/10 bg-ivory p-7 transition duration-500 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_30px_60px_-30px_rgba(0,120,139,.45)] md:p-8">
+              <div key={i} className="group relative h-full overflow-hidden rounded-[22px] border border-ink/10 bg-white p-7 transition duration-500 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_30px_60px_-30px_rgba(0,120,139,.45)] md:p-8">
                 <span className="pointer-events-none absolute -end-2 -top-4 font-[Barlow_Semi_Condensed] text-[7rem] font-semibold leading-none text-ink/[0.04] transition group-hover:text-brand/10">{String(i + 1).padStart(2, '0')}</span>
                 <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand/15 text-brand-deep"><Check className="h-5 w-5" /></span>
                 <h3 className="font-display mt-8 text-2xl">{l(x.t)}</h3>
@@ -126,6 +127,7 @@ export function SpecialtyPage() {
               </div>
             ))}
           </Rail>
+        </div>
         </section>
       )}
 
@@ -195,17 +197,17 @@ export function SpecialtyPage() {
         </section>
       )}
 
-      <section className="bg-sand/50 py-20 md:py-24">
+      <section className="bg-stone py-20 md:py-24">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <h2 className="font-display text-4xl md:text-5xl">{t('doctors_in')}</h2>
           {docs.length ? (
             <Rail className="mt-12" item="w-[78%] sm:w-[46%]">
               {docs.map((d) => (
                 <div key={d.id}>
-                  <DoctorCard d={d} spec={l(s.name)} />
+                  <DoctorCard d={d} onStone spec={l(s.name)} />
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {[6, 0, 1, 2, 3, 4, 5].map((x) => (
-                      <span key={x} className={`rounded-full px-2.5 py-1 text-xs ${d.days.includes(x) ? 'bg-ink text-ivory' : 'bg-ink/5 text-ink/35'}`}>
+                      <span key={x} className={`rounded-full px-2.5 py-1 text-xs ${d.days.includes(x) ? 'bg-ink text-ivory' : 'bg-ink/5 text-ink/50'}`}>
                         {(lang === 'ar' ? ['أحد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة', 'سبت'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])[x]}
                       </span>
                     ))}
@@ -214,24 +216,25 @@ export function SpecialtyPage() {
               ))}
             </Rail>
           ) : (
-            <p className="mt-6 text-ink/55">{t('doctor_soon')}</p>
+            <p className="mt-6 text-ink/75">{t('doctor_soon')}</p>
           )}
         </div>
       </section>
 
       <PackagesSection specialtyId={s.id} />
 
+      <div className="bg-brand-soft">
       {!!s.aftercare?.length && (
         <section className="mx-auto grid max-w-[1400px] gap-10 px-6 pt-20 md:grid-cols-12 md:px-10 md:pt-28">
           <Reveal className="md:col-span-4">
             <div className="eyebrow text-brand-deep">{lang === 'ar' ? 'بعد الزيارة' : 'After your visit'}</div>
             <h2 className="font-display mt-4 text-4xl md:text-5xl">{lang === 'ar' ? 'عشان النتيجة تكمل' : 'Looking after yourself'}</h2>
-            <p className="mt-4 text-ink/55">{lang === 'ar' ? 'نصايح عامة، ودكتورك هيديك تعليمات خاصة بحالتك.' : 'General advice; your doctor will give you instructions for your own case.'}</p>
+            <p className="mt-4 text-ink/70">{lang === 'ar' ? 'نصايح عامة، ودكتورك هيديك تعليمات خاصة بحالتك.' : 'General advice; your doctor will give you instructions for your own case.'}</p>
           </Reveal>
           <ol className="space-y-3 md:col-span-8">
             {s.aftercare.map((x, i) => (
               <Reveal key={i} delay={i * 0.05}>
-                <li className="flex items-center gap-5 rounded-[18px] border border-ink/10 p-5 md:p-6">
+                <li className="flex items-center gap-5 rounded-[18px] border border-ink/10 bg-white p-5 md:p-6">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink font-[Barlow_Semi_Condensed] font-semibold text-brand">{i + 1}</span>
                   <span className="text-ink/75 md:text-lg">{l(x)}</span>
                 </li>
@@ -252,7 +255,7 @@ export function SpecialtyPage() {
                   <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15 transition duration-500 ${open === i ? 'rotate-45 bg-ink text-brand' : ''}`}><Plus className="h-4 w-4" /></span>
                 </button>
                 <div className={`grid transition-all duration-700 ${open === i ? 'grid-rows-[1fr] pb-6 opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                  <p className="overflow-hidden text-ink/60">{l(f.a)}</p>
+                  <p className="overflow-hidden text-ink/75">{l(f.a)}</p>
                 </div>
               </div>
             ))}
@@ -260,7 +263,9 @@ export function SpecialtyPage() {
         </section>
       )}
 
-      <section className="mx-auto max-w-[1400px] px-6 pb-24 md:px-10">
+      </div>
+
+      <section className="mx-auto max-w-[1400px] px-6 py-24 md:px-10">
         <h2 className="font-display text-3xl">{t('other_specs')}</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((o) => (
