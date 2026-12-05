@@ -185,12 +185,12 @@ html, body { overflow-x: clip; }
 
 /* Team cut-out in the hero: fade the bottom and the edge that faces the text */
 .team-mask {
-  -webkit-mask-image: linear-gradient(to top, transparent, #000 14%), linear-gradient(to right, transparent, #000 14%);
-  mask-image: linear-gradient(to top, transparent, #000 14%), linear-gradient(to right, transparent, #000 14%);
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 8%), linear-gradient(to right, transparent, #000 4%);
+  mask-image: linear-gradient(to top, transparent, #000 8%), linear-gradient(to right, transparent, #000 4%);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
 [dir='rtl'] .team-mask {
-  -webkit-mask-image: linear-gradient(to top, transparent, #000 14%), linear-gradient(to left, transparent, #000 14%);
-  mask-image: linear-gradient(to top, transparent, #000 14%), linear-gradient(to left, transparent, #000 14%);
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 8%), linear-gradient(to left, transparent, #000 4%);
+  mask-image: linear-gradient(to top, transparent, #000 8%), linear-gradient(to left, transparent, #000 4%);
 }
