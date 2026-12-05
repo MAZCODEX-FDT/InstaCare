@@ -150,7 +150,7 @@ export function FirstVisit() {
   ]
   const expect = [
     { t: tx('استقبال هادي', 'A calm welcome'), d: tx('تعالى قبل ميعادك بعشر دقايق، وفريق الاستقبال هيجهز ملفك.', 'Arrive ten minutes early and reception will prepare your file.') },
-    { t: tx('وقت كافي مع الدكتور', 'Real time with your doctor'), d: tx('الكشف مش بيتسلق. اسأل كل اللي في بالك.', 'Consultations are never rushed. Ask everything on your mind.') },
+    { t: tx('وقت كافي مع الدكتور', 'Real time with your doctor'), d: tx('الكشف مش مستعجل، فاسأل كل اللي في بالك.', 'Consultations are never rushed, so ask everything on your mind.') },
     { t: tx('تمشي وانت فاهم', 'Leave knowing where you stand'), d: tx('بتمشي ومعاك التشخيص والخطة والخطوة الجاية.', 'You leave with your diagnosis, your plan and your next step.') },
   ]
   return (
@@ -331,20 +331,39 @@ export function CenterPage() {
           <p>{tx('فقرر يبني مركز في المقطم يحل الثلاث مشاكل مرة واحدة: دكاترة في تخصصات مختلفة تحت سقف واحد، ومواعيد بتتحترم، وخطة علاج مكتوبة بسعرها قبل أي خطوة.', 'So he set out to build a center in Mokattam that solves all three at once: doctors across specialties under one roof, appointments that are respected, and a written, priced treatment plan before any step.')}</p>
           <p>{tx('بنفتح أبوابنا ١ يناير ٢٠٢٧ بعيادات الأسنان، والجلدية والتجميل، والسمنة والتخسيس، وهنضيف تخصصات تانية لما يكون عندنا الدكتور الصح ليها.', 'We open on 1 January 2027 with dentistry, dermatology & aesthetics, and weight management, and will add more specialties only when we have the right doctor for each.')}</p>
         </Reveal>
+        <div className="md:col-span-12">
+          <div className="grid gap-6 md:grid-cols-3">
+          <Reveal className="rounded-[20px] bg-ink p-10 text-ivory md:col-span-1">
+            <div className="font-[Barlow_Semi_Condensed] text-7xl font-semibold text-brand">{live.length}</div>
+            <p className="mt-3 text-ivory/65">{tx('عيادات متخصصة', 'specialist clinics')}</p>
+          </Reveal>
+          <Reveal className="rounded-[20px] bg-sand p-10 md:col-span-2" delay={0.1}>
+            <div className="eyebrow text-brand-deep">{tx('العيادات', 'Clinics')}</div>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {live.map((s) => (
+                <Link key={s.id} to={`/specialties/${s.slug}`} className="inline-flex items-center gap-2 rounded-full bg-ivory px-5 py-3 transition hover:bg-ink hover:text-ivory">
+                  {l(s.name)} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+                </Link>
+              ))}
+            </div>
+            <p className="mt-6 text-ink/70">{tx(`${doctors.filter((d) => d.published).length} دكاترة في الافتتاح، وفريق استقبال ومتابعة.`, `${doctors.filter((d) => d.published).length} doctors at opening, with a reception and follow-up team.`)}</p>
+          </Reveal>
+        </div>
+        </div>
       </section>
 
-      <section className="bg-brand-soft py-20 md:py-36">
+      <section className="grain relative bg-pine py-20 text-ivory md:py-36">
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <Reveal>
-            <div className="eyebrow text-brand-deep">{tx('قيمنا', 'Our values')}</div>
+            <div className="eyebrow text-brand-light">{tx('قيمنا', 'Our values')}</div>
             <h2 className="font-display mt-4 text-4xl md:text-6xl">{tx('أربع كلمات بنشتغل بيها', 'Four words we work by')}</h2>
           </Reveal>
-          <Rail className="mt-12 md:mt-14" item="w-[78%] sm:w-[46%]" grid="md:grid-cols-2 lg:grid-cols-4">
+          <Rail className="mt-12 md:mt-14" item="w-[78%] sm:w-[46%]" grid="md:grid-cols-2 lg:grid-cols-4" dark>
             {values.map((v, i) => (
-              <div data-stagger key={i} className="rounded-[18px] bg-white p-8">
-                <span className="font-[Barlow_Semi_Condensed] text-5xl font-semibold text-brand/40">0{i + 1}</span>
+              <div data-stagger key={i} className="h-full rounded-[18px] border border-ivory/10 bg-ink/25 p-8">
+                <span className="font-[Barlow_Semi_Condensed] text-5xl font-semibold text-brand-light/60">0{i + 1}</span>
                 <h3 className="font-display mt-8 text-2xl">{v.t}</h3>
-                <p className="mt-3 leading-relaxed text-ink/60">{v.d}</p>
+                <p className="mt-3 leading-relaxed text-ivory/70">{v.d}</p>
               </div>
             ))}
           </Rail>
@@ -369,27 +388,6 @@ export function CenterPage() {
 
       <Standards tone="dark" />
 
-      <section className="bg-stone">
-       <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-32">
-        <div className="grid gap-6 md:grid-cols-3">
-          <Reveal className="rounded-[20px] bg-ink p-10 text-ivory md:col-span-1">
-            <div className="font-[Barlow_Semi_Condensed] text-7xl font-semibold text-brand">{live.length}</div>
-            <p className="mt-3 text-ivory/65">{tx('عيادات متخصصة', 'specialist clinics')}</p>
-          </Reveal>
-          <Reveal className="rounded-[20px] bg-ivory p-10 md:col-span-2" delay={0.1}>
-            <div className="eyebrow text-brand-deep">{tx('العيادات', 'Clinics')}</div>
-            <div className="mt-5 flex flex-wrap gap-3">
-              {live.map((s) => (
-                <Link key={s.id} to={`/specialties/${s.slug}`} className="inline-flex items-center gap-2 rounded-full bg-stone/60 px-5 py-3 transition hover:bg-ink hover:text-ivory">
-                  {l(s.name)} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
-                </Link>
-              ))}
-            </div>
-            <p className="mt-6 text-ink/55">{tx(`${doctors.filter((d) => d.published).length} دكاترة في الافتتاح، وفريق استقبال ومتابعة.`, `${doctors.filter((d) => d.published).length} doctors at opening, with a reception and follow-up team.`)}</p>
-          </Reveal>
-        </div>
-       </div>
-      </section>
       <FindUs />
     </>
   )

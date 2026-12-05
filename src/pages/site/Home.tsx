@@ -58,6 +58,12 @@ function Hero() {
         )}
       </div>
       <div className="absolute inset-0 bg-[linear-gradient(to_top,#222831_5%,transparent_60%)]" />
+      {/* Team cutout (transparent PNG/WebP). Hidden until the file exists. */}
+      <div aria-hidden className="pointer-events-none absolute bottom-0 end-0 hidden h-[88%] w-[50%] max-w-[860px] items-end justify-end lg:flex">
+        <div className="absolute bottom-0 end-[8%] h-[70%] w-[80%] rounded-full bg-brand/25 blur-[110px]" />
+        <img src={IMAGES.team} alt="" onError={(e) => { e.currentTarget.parentElement!.style.display = 'none' }}
+          className="relative h-full w-full object-contain object-bottom [mask-image:linear-gradient(to_top,transparent,#000_14%)]" />
+      </div>
       <div aria-hidden className="float-y pointer-events-none absolute end-[-18%] top-[14%] h-[62vw] w-[62vw] opacity-[0.13] md:hidden">
         <Mark variant="white" className="h-full w-full" />
       </div>
@@ -72,19 +78,20 @@ function Hero() {
           )}
         </div>
 
-        <h1 className="font-display mt-8 max-w-[15ch] text-[13vw] leading-[0.95] md:text-[7.2vw] lg:text-[6.4rem]">
+        <div className="lg:w-[52%]">
+        <h1 className="font-display mt-8 max-w-[15ch] text-[13vw] leading-[0.95] md:text-[7.2vw] lg:text-[5.4rem]">
           <BlurText key={lang} text={t('hero_title_1')} animateBy="words" delay={90} direction="bottom" trigger="load" className="!m-0" />
         </h1>
 
-        <div className="mt-8 grid items-end gap-10 md:grid-cols-12">
-          <div className="md:col-span-7">
+        <div className="mt-8 grid items-end gap-10 md:grid-cols-12 lg:grid-cols-1">
+          <div className="md:col-span-7 lg:col-span-1">
             <p data-hero-fade className="font-display text-2xl text-stone md:text-3xl">
               {t('hero_rotate_pre')}{' '}
               <TextRotate words={words} className="text-brand" />
             </p>
             <p data-hero-fade className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-ivory/65">{t('hero_sub')}</p>
           </div>
-          <div data-hero-fade className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
+          <div data-hero-fade className="flex flex-wrap gap-3 md:col-span-5 md:justify-end lg:col-span-1 lg:justify-start">
             <Magnet padding={60} magnetStrength={3}>
               <Link to="/book" className="group inline-flex items-center gap-3 rounded-full bg-brand py-4 pe-4 ps-7 font-semibold text-ink transition hover:bg-brand-soft">
                 {t('book')}
@@ -95,6 +102,15 @@ function Hero() {
               {t('explore')}
             </a>
           </div>
+        </div>
+
+        </div>
+
+        {/* Team cutout on phones and tablets */}
+        <div aria-hidden className="relative -mx-6 mt-10 flex justify-center lg:hidden">
+          <div className="absolute inset-x-10 bottom-0 h-2/3 rounded-full bg-brand/25 blur-[70px]" />
+          <img src={IMAGES.team} alt="" onError={(e) => { e.currentTarget.parentElement!.style.display = 'none' }}
+            className="relative max-h-[340px] w-full object-contain object-bottom [mask-image:linear-gradient(to_top,transparent,#000_18%)] md:max-h-[460px]" />
         </div>
 
         {/* Phones: tap your need, then a live countdown */}
@@ -136,8 +152,8 @@ function Marquee() {
     ScrollTriggerVelocity(tween, ref.current)
   }, { scope: ref })
   return (
-    <div ref={ref} className="overflow-hidden border-y border-ink/10 bg-stone py-6" dir="ltr">
-      <div data-track className="flex w-max gap-12 whitespace-nowrap font-display text-3xl text-ink/80 md:text-5xl">
+    <div ref={ref} className="overflow-hidden border-y border-ivory/10 bg-pine py-6" dir="ltr">
+      <div data-track className="flex w-max gap-12 whitespace-nowrap font-display text-3xl text-ivory/85 md:text-5xl">
         {Array.from({ length: Math.max(2, Math.ceil(12 / Math.max(list.length, 1))) * 2 }, () => list).flat().map((s, i) => (
           <span key={i} className="flex items-center gap-12">
             {l(s.name)} <Plus className="h-6 w-6 text-brand" />
@@ -167,7 +183,7 @@ function Manifesto() {
     <section className="mx-auto max-w-[1200px] px-6 py-20 md:px-10 md:py-40">
       <ScrollReveal key={lang} splitBy="words" baseOpacity={0.12} enableBlur blurStrength={6} baseRotation={0} textClassName="font-display text-[2rem] leading-[1.25] md:text-[3.4rem] text-ink">
         {lang === 'ar'
-          ? 'المريض في المقطم بيدوّر على دكتور يثق فيه، وميعاد يتحترم، وسعر يعرفه قبل ما يبدأ. بنينا إنستا كير عشان الثلاثة يبقوا في مكان واحد.'
+          ? 'المريض في المقطم بيدوّر على دكتور يثق فيه، وميعاد يتحترم، وسعر يعرفه قبل ما يبدأ. بنينا إنستا كير عشان التلاتة يبقوا في مكان واحد.'
           : 'Patients in Mokattam look for a doctor they can trust, an appointment that is respected, and a cost they know before they begin. We built Insta Care so all three live under one roof.'}
       </ScrollReveal>
     </section>
@@ -240,14 +256,14 @@ function Stats() {
     { v: 24, s: 'h', label: t('stats_4') },
   ]
   return (
-    <section className="bg-brand text-ink">
+    <section className="border-y border-ink/10 bg-brand-soft text-ink">
       <Stagger className="mx-auto grid max-w-[1400px] grid-cols-2 md:grid-cols-4">
         {stats.map((x, i) => (
-          <div data-stagger key={i} className="border-ink/15 px-6 py-14 text-center md:px-10 [&:not(:last-child)]:md:border-e [&:nth-child(odd)]:border-e md:[&:nth-child(odd)]:border-e">
+          <div data-stagger key={i} className="border-ink/10 px-6 py-14 text-center md:px-10 [&:not(:last-child)]:md:border-e [&:nth-child(odd)]:border-e md:[&:nth-child(odd)]:border-e">
             <div className="font-[Barlow_Semi_Condensed] font-semibold text-6xl text-ink md:text-7xl" dir="ltr">
               <CountUp to={x.v} duration={2} />{x.s}
             </div>
-            <div className="mt-3 text-sm font-medium text-ink/85">{x.label}</div>
+            <div className="mt-3 text-sm text-ink/75">{x.label}</div>
           </div>
         ))}
       </Stagger>
@@ -317,7 +333,7 @@ function Doctors() {
   )
 }
 
-export function DoctorCard({ d, spec, onStone = false }: { d: import('@/data/types').Doctor; spec: string; onStone?: boolean }) {
+export function DoctorCard({ d, spec, onStone = false, dark = false }: { d: import('@/data/types').Doctor; spec: string; onStone?: boolean; dark?: boolean }) {
   const { l, t } = useI18n()
   return (
     <Link to={`/doctors/${d.id}`} data-stagger className="group block">
@@ -334,11 +350,11 @@ export function DoctorCard({ d, spec, onStone = false }: { d: import('@/data/typ
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
           <h3 className="font-display text-2xl">{l(d.name)}</h3>
-          <p className={`mt-1 text-sm ${onStone ? 'font-semibold text-ink-2' : 'text-brand-deep'}`}>{spec || l(d.title)}</p>
+          <p className={`mt-1 text-sm ${dark ? 'text-brand-light' : onStone ? 'font-semibold text-ink-2' : 'text-brand-deep'}`}>{spec || l(d.title)}</p>
         </div>
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/20 transition duration-500 group-hover:rotate-45 group-hover:bg-ink group-hover:text-brand"><ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></span>
+        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border transition duration-500 group-hover:rotate-45 ${dark ? 'border-ivory/20 group-hover:bg-brand group-hover:text-ink' : 'border-ink/20 group-hover:bg-ink group-hover:text-brand'}`}><ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></span>
       </div>
-      <p className={`mt-3 ${onStone ? 'text-ink/80' : 'text-ink/60'}`}>{l(d.bio)}</p>
+      <p className={`mt-3 ${dark ? 'text-ivory/70' : onStone ? 'text-ink/80' : 'text-ink/60'}`}>{l(d.bio)}</p>
     </Link>
   )
 }
@@ -411,13 +427,13 @@ function FAQ() {
 export function CTA() {
   const { t } = useI18n()
   return (
-    <section className="px-4 pb-24 md:px-10">
-      <Reveal className="grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[20px] bg-pine px-8 py-20 text-center text-ivory md:py-28">
-        <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[700px] -translate-x-1/2 rounded-full bg-brand/30 blur-[100px]" />
+    <section className="bg-ivory px-4 py-24 md:px-10">
+      <Reveal className="grain relative mx-auto max-w-[1400px] overflow-hidden rounded-[20px] bg-brand px-8 py-20 text-center text-ink md:py-28">
+        <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[700px] -translate-x-1/2 rounded-full bg-ivory/35 blur-[100px]" />
         <h2 className="font-display relative text-5xl md:text-7xl">{t('cta_title')}</h2>
-        <p className="relative mx-auto mt-5 max-w-md text-ivory/70">{t('cta_body')}</p>
+        <p className="relative mx-auto mt-5 max-w-md text-ink/80">{t('cta_body')}</p>
         <Magnet padding={80} magnetStrength={3} wrapperClassName="relative mt-10 inline-block">
-          <Link to="/book" className="inline-flex items-center gap-3 rounded-full bg-brand px-9 py-4 font-semibold text-ink transition hover:bg-brand-soft">
+          <Link to="/book" className="inline-flex items-center gap-3 rounded-full bg-ink px-9 py-4 font-semibold text-ivory transition hover:bg-pine">
             {t('book')} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
           </Link>
         </Magnet>
@@ -432,8 +448,12 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
-      <Manifesto />
-      <Promises />
+      {/* Sections alternate strictly: dark, light, dark, light… */}
+      <Manifesto />{/* light */}
+      <Promises />{/* dark */}
+      <Specialties />{/* light */}
+      <Treatments />{/* dark */}
+      <Journey />{/* light */}
       <ScrollExpandMedia
         src={IMAGES.reception}
         titleStart={lang === 'ar' ? 'Insta' : 'Calm'}
@@ -442,19 +462,16 @@ export default function Home() {
       >
         <h2 className="font-display mt-4 max-w-3xl text-4xl md:text-6xl">{t('center_title')}</h2>
         <p className="mt-5 max-w-xl text-ivory/75">{t('center_body')}</p>
-      </ScrollExpandMedia>
-      <Specialties />
-      <Treatments />
-      <PackagesSection dark={false} />
-      <Stats />
+      </ScrollExpandMedia>{/* dark */}
+      <Doctors />{/* light */}
+      <PackagesSection />{/* dark */}
+      <Stats />{/* light */}
       <Standards tone="dark" />
-      <Journey />
-      <Doctors />
-      <FirstVisit />
-      <LabSection />
-      <HealthNotes />
-      <FAQ />
-      <FindUs />
+      <HealthNotes />{/* light */}
+      <FirstVisit />{/* dark */}
+      <LabSection />{/* light */}
+      <FAQ />{/* dark */}
+      <FindUs />{/* light */}
       <CTA />
       <div className="sr-only"><Img src={IMAGES.consult} alt="" /></div>
     </>

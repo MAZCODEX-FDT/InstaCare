@@ -125,8 +125,8 @@ export function PackagesPage() {
   const tx = (ar: string, en: string) => (lang === 'ar' ? ar : en)
   const steps = [
     { t: tx('اختار الباكدج', 'Pick a package'), d: tx('عيادة واحدة أو أكتر، حسب اللي محتاجه.', 'One clinic or more, whatever you need.') },
-    { t: tx('اختار اليوم', 'Pick a day'), d: tx('بنوريك الأيام اللي كل الدكاترة موجودين فيها.', 'We show the days every doctor in it is in.') },
-    { t: tx('مواعيد ورا بعض', 'Back-to-back times'), d: tx('بضغطة واحدة بنرتب كل عيادة بعد التانية.', 'One tap lines up each clinic after the last.') },
+    { t: tx('اختار اليوم', 'Pick a day'), d: tx('بنوريك بس الأيام اللي كل دكاترة الباكدج موجودين فيها.', 'We only show days when all its doctors are in.') },
+    { t: tx('مواعيد ورا بعض', 'Back-to-back times'), d: tx('بضغطة واحدة بنرتب كل عيادة بعد التانية.', 'One tap books each clinic back to back.') },
     { t: tx('تأكيد على واتساب', 'WhatsApp confirmation'), d: tx('بنكلمك نأكد المواعيد والسعر قبل الزيارة.', 'We confirm the times and price before your visit.') },
   ]
   return (
@@ -148,7 +148,7 @@ export function PackagesPage() {
           </div>
         </div>
       </section>
-      <PackagesSection withLink={false} />
+      <PackagesSection withLink={false} dark={false} />
       <CTA />
     </>
   )

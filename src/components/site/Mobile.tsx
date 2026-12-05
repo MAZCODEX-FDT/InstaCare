@@ -154,7 +154,7 @@ export function BottomDock() {
     <nav className={`fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:hidden`}>
       <div className="relative flex items-end rounded-[26px] border border-ivory/10 bg-ink/85 px-2 pb-1.5 pt-1 shadow-[0_20px_50px_-20px_rgba(0,0,0,.7)] backdrop-blur-xl">
         <Link to="/" className={item(pathname === '/')}><HomeIcon className="h-5 w-5" />{tx('الرئيسية', 'Home')}</Link>
-        <Link to="/specialties" className={item(pathname.startsWith('/specialties'))}><LayoutGrid className="h-5 w-5" />{tx('التخصصات', 'Clinics')}</Link>
+        <Link to="/specialties" className={item(pathname.startsWith('/specialties'))}><LayoutGrid className="h-5 w-5" />{tx('التخصصات', 'Specialties')}</Link>
         <Link to="/book" className="relative -mt-7 flex flex-1 flex-col items-center gap-1 text-[0.68rem] font-semibold text-ivory active:scale-95">
           <span className="dock-pulse grid h-14 w-14 place-items-center rounded-full bg-brand text-ink shadow-[0_10px_30px_-6px_rgba(0,166,192,.8)]"><CalendarPlus className="h-6 w-6" /></span>
           {tx('احجز', 'Book')}
