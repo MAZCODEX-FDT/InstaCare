@@ -59,7 +59,7 @@ function Hero() {
       </div>
       <div className="absolute inset-0 bg-[linear-gradient(to_top,#222831_5%,transparent_60%)]" />
       {/* Team cutout (transparent PNG/WebP). Hidden until the file exists. */}
-      <div aria-hidden className="pointer-events-none absolute bottom-0 end-0 hidden h-[88%] w-[50%] max-w-[860px] items-end justify-end lg:flex">
+      <div aria-hidden className="pointer-events-none absolute bottom-0 end-0 hidden h-[94%] w-[46%] max-w-[900px] xl:w-[55%] items-end justify-end lg:flex">
         <div className="absolute bottom-0 end-[8%] h-[70%] w-[80%] rounded-full bg-brand/25 blur-[110px]" />
         <img src={IMAGES.team} alt="" onError={(e) => { e.currentTarget.parentElement!.style.display = 'none' }}
           className="team-mask relative h-full w-full object-contain object-bottom" />
@@ -110,7 +110,7 @@ function Hero() {
         <div aria-hidden className="relative -mx-6 mt-10 flex justify-center lg:hidden">
           <div className="absolute inset-x-10 bottom-0 h-2/3 rounded-full bg-brand/25 blur-[70px]" />
           <img src={IMAGES.team} alt="" onError={(e) => { e.currentTarget.parentElement!.style.display = 'none' }}
-            className="relative max-h-[340px] w-full object-contain object-bottom [mask-image:linear-gradient(to_top,transparent,#000_18%)] md:max-h-[460px]" />
+            className="relative max-h-[420px] w-full object-contain object-bottom [mask-image:linear-gradient(to_top,transparent,#000_10%)] md:max-h-[560px]" />
         </div>
 
         {/* Phones: tap your need, then a live countdown */}
