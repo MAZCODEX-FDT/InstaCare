@@ -86,7 +86,7 @@ function Hero() {
         <div className="mt-8 grid items-end gap-10 md:grid-cols-12 lg:grid-cols-1">
           <div className="md:col-span-7 lg:col-span-1">
             <p data-hero-fade className="font-display text-2xl text-stone md:text-3xl">
-              {t('hero_rotate_pre')}{' '}
+              <span className="block">{t('hero_rotate_pre')}</span>
               <TextRotate words={words} className="text-brand" />
             </p>
             <p data-hero-fade className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-ivory/65">{t('hero_sub')}</p>
@@ -147,13 +147,13 @@ function Marquee() {
   const list = specialties.filter((s) => s.published).sort((a, b) => a.order - b.order)
   useGSAP(() => {
     if (prefersReducedMotion()) return
-    const tween = gsap.to('[data-track]', { xPercent: -50, duration: 40, ease: 'none', repeat: -1 })
+    const tween = gsap.to('[data-track]', { xPercent: -50, duration: 40, ease: 'none', repeat: -1, force3D: true })
     // speed up with scroll velocity
-    ScrollTriggerVelocity(tween, ref.current)
+    return ScrollTriggerVelocity(tween, ref.current)
   }, { scope: ref })
   return (
     <div ref={ref} className="overflow-hidden border-y border-ivory/10 bg-pine py-6" dir="ltr">
-      <div data-track className="flex w-max gap-12 whitespace-nowrap font-display text-3xl text-ivory/85 md:text-5xl">
+      <div data-track className="flex w-max will-change-transform gap-12 whitespace-nowrap font-display text-3xl text-ivory/85 md:text-5xl">
         {Array.from({ length: Math.max(2, Math.ceil(12 / Math.max(list.length, 1))) * 2 }, () => list).flat().map((s, i) => (
           <span key={i} className="flex items-center gap-12">
             {l(s.name)} <Plus className="h-6 w-6 text-brand" />
@@ -164,17 +164,22 @@ function Marquee() {
   )
 }
 
-// Small helper: nudge marquee timeScale from scroll velocity.
+// Small helper: speed the marquee up with scroll velocity, then ease back.
+// One ticker drives timeScale, so scrolling never stacks competing tweens (that caused the stutter on phones).
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 function ScrollTriggerVelocity(tween: gsap.core.Tween, trigger: Element | null) {
-  ScrollTrigger.create({
+  let boost = 0
+  const st = ScrollTrigger.create({
     trigger, start: 'top bottom', end: 'bottom top',
-    onUpdate: (self) => {
-      const v = Math.min(Math.abs(self.getVelocity()) / 300, 6)
-      gsap.to(tween, { timeScale: 1 + v, duration: 0.2, overwrite: true })
-      gsap.to(tween, { timeScale: 1, duration: 1.2, delay: 0.2 })
-    },
+    onUpdate: (self) => { boost = Math.max(boost, Math.min(Math.abs(self.getVelocity()) / 400, 4)) },
   })
+  const tick = () => {
+    boost *= 0.93
+    if (boost < 0.01) boost = 0
+    tween.timeScale(1 + boost)
+  }
+  gsap.ticker.add(tick)
+  return () => { gsap.ticker.remove(tick); st.kill() }
 }
 
 function Manifesto() {
@@ -183,8 +188,8 @@ function Manifesto() {
     <section className="mx-auto max-w-[1200px] px-6 py-20 md:px-10 md:py-40">
       <ScrollReveal key={lang} splitBy="words" baseOpacity={0.12} enableBlur blurStrength={6} baseRotation={0} textClassName="font-display text-[2rem] leading-[1.25] md:text-[3.4rem] text-ink">
         {lang === 'ar'
-          ? 'المريض في المقطم بيدوّر على دكتور يثق فيه، وميعاد يتحترم، وسعر يعرفه قبل ما يبدأ. بنينا إنستا كير عشان التلاتة يبقوا في مكان واحد.'
-          : 'Patients in Mokattam look for a doctor they can trust, an appointment that is respected, and a cost they know before they begin. We built Insta Care so all three live under one roof.'}
+          ? 'الرعاية الطبية الحقيقية تبدأ بالثقة: طبيب تطمئن إليه، وموعد يُحترم، وتكلفة واضحة قبل أن تبدأ. في إنستا كير جمعنا الثلاثة تحت سقف واحد، في قلب المقطم.'
+          : 'Real care begins with trust: a doctor you can rely on, an appointment that is kept, and a cost that is clear before you begin. At Insta Care, we bring all three together under one roof, in the heart of Mokattam.'}
       </ScrollReveal>
     </section>
   )
@@ -284,7 +289,7 @@ function Journey() {
       const rtl = document.documentElement.dir === 'rtl'
       gsap.to(track, {
         x: () => (rtl ? dist() : -dist()), ease: 'none',
-        scrollTrigger: { trigger: ref.current, start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: true, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: ref.current, start: 'top top', end: () => '+=' + dist(), scrub: true, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
       })
       gsap.fromTo('[data-jprogress]', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: () => '+=' + dist(), scrub: true } })
     })
