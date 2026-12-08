@@ -86,7 +86,7 @@ function Hero() {
         <div className="mt-8 grid items-end gap-10 md:grid-cols-12 lg:grid-cols-1">
           <div className="md:col-span-7 lg:col-span-1">
             <p data-hero-fade className="font-display text-2xl text-stone md:text-3xl">
-              {t('hero_rotate_pre')}{' '}
+              <span className="block">{t('hero_rotate_pre')}</span>
               <TextRotate words={words} className="text-brand" />
             </p>
             <p data-hero-fade className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-ivory/65">{t('hero_sub')}</p>
