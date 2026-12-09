@@ -45,7 +45,10 @@ function Hero() {
   useGSAP(() => {
     if (prefersReducedMotion()) return
     gsap.from('[data-hero-fade]', { y: 30, opacity: 0, duration: 1.4, stagger: 0.12, ease: 'expo.out', delay: 0.6 })
-    gsap.to('[data-hero-inner]', { yPercent: 18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true } })
+    // Parallax only on desktop: on phones native scrolling runs ahead of JS, so the text would trail the page.
+    gsap.matchMedia().add('(min-width: 1024px)', () => {
+      gsap.to('[data-hero-inner]', { yPercent: 18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true } })
+    })
   }, { scope: ref })
 
   return (
@@ -143,43 +146,19 @@ function Hero() {
 function Marquee() {
   const { specialties } = useStore()
   const { l } = useI18n()
-  const ref = useRef<HTMLDivElement>(null)
   const list = specialties.filter((s) => s.published).sort((a, b) => a.order - b.order)
-  useGSAP(() => {
-    if (prefersReducedMotion()) return
-    const tween = gsap.to('[data-track]', { xPercent: -50, duration: 40, ease: 'none', repeat: -1, force3D: true })
-    // speed up with scroll velocity
-    return ScrollTriggerVelocity(tween, ref.current)
-  }, { scope: ref })
+  // Pure CSS animation: it runs on the compositor, so it stays smooth while the page scrolls.
   return (
-    <div ref={ref} className="overflow-hidden border-y border-ivory/10 bg-pine py-6" dir="ltr">
-      <div data-track className="flex w-max will-change-transform gap-12 whitespace-nowrap font-display text-3xl text-ivory/85 md:text-5xl">
+    <div className="overflow-hidden border-y border-ivory/10 bg-pine py-6" dir="ltr">
+      <div className="marquee-track flex w-max whitespace-nowrap font-display text-3xl text-ivory/85 md:text-5xl">
         {Array.from({ length: Math.max(2, Math.ceil(12 / Math.max(list.length, 1))) * 2 }, () => list).flat().map((s, i) => (
-          <span key={i} className="flex items-center gap-12">
+          <span key={i} className="flex items-center gap-12 pe-12">
             {l(s.name)} <Plus className="h-6 w-6 text-brand" />
           </span>
         ))}
       </div>
     </div>
   )
-}
-
-// Small helper: speed the marquee up with scroll velocity, then ease back.
-// One ticker drives timeScale, so scrolling never stacks competing tweens (that caused the stutter on phones).
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-function ScrollTriggerVelocity(tween: gsap.core.Tween, trigger: Element | null) {
-  let boost = 0
-  const st = ScrollTrigger.create({
-    trigger, start: 'top bottom', end: 'bottom top',
-    onUpdate: (self) => { boost = Math.max(boost, Math.min(Math.abs(self.getVelocity()) / 400, 4)) },
-  })
-  const tick = () => {
-    boost *= 0.93
-    if (boost < 0.01) boost = 0
-    tween.timeScale(1 + boost)
-  }
-  gsap.ticker.add(tick)
-  return () => { gsap.ticker.remove(tick); st.kill() }
 }
 
 function Manifesto() {
