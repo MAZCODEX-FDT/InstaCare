@@ -79,6 +79,9 @@ export default function Footer() {
             <div className="mt-5 flex flex-col gap-2 text-xs leading-relaxed text-ivory/50 md:flex-row md:items-center md:justify-between md:gap-6 md:pl-48">
               <span>© {year} {l(settings.brandName)} · {t('footer_rights')}</span>
               <span>{t('footer_disclaimer')}</span>
+              <a href="https://mazcodex.com" target="_blank" rel="noopener" className="transition hover:text-brand">
+                {lang === 'ar' ? <>تصميم وتطوير <span dir="ltr">MAZCODEX</span></> : 'Design & development by MAZCODEX'}
+              </a>
               <Link to="/admin" className="text-ivory/40 hover:text-brand">{lang === 'ar' ? 'دخول الفريق' : 'Staff login'}</Link>
             </div>
           </div>
