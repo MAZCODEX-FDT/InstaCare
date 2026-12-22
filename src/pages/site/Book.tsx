@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, Clock, Layers, Sparkles, Wand2 } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
@@ -34,6 +34,14 @@ export default function BookPage() {
   const [done, setDone] = useState<Booking[] | null>(null)
   const [err, setErr] = useState('')
   const [me, setMe] = useState({ name: '', phone: '', firstVisit: true, notes: '' })
+
+  // "Book now" pressed on the confirmation screen: same URL, new navigation → start a new booking
+  const { key } = useLocation()
+  useEffect(() => {
+    if (!done) return
+    setDone(null); setSel({ specs: [], packageId: '', doctorBy: {}, date: '' }); setSlotBy({}); setStep(0); setErr('')
+    window.scrollTo(0, 0)
+  }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggleSpec = (id: string) => {
     setSel((s) => ({ ...s, packageId: '', specs: s.specs.includes(id) ? s.specs.filter((x) => x !== id) : [...s.specs, id] }))

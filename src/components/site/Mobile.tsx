@@ -2,10 +2,9 @@ import { Children, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { CalendarPlus, LayoutGrid, MessageCircle, Home as HomeIcon, Stethoscope } from 'lucide-react'
+import { CalendarPlus, LayoutGrid, MapPin, Home as HomeIcon, Stethoscope } from 'lucide-react'
 import { useLenis } from 'lenis/react'
 import { useI18n } from '@/i18n'
-import { useStore } from '@/data/store'
 import { prefersReducedMotion } from '@/lib/motion'
 
 /* ───────── Animated mesh gradient: light, CSS-only, so it also runs on phones ───────── */
@@ -144,10 +143,7 @@ export function ScrollProgress() {
 /* ───────── App-style bottom dock for phones ───────── */
 export function BottomDock() {
   const { lang } = useI18n()
-  const { settings } = useStore()
   const { pathname } = useLocation()
-  const num = settings.whatsapp.replace(/\D/g, '')
-  const wa = num ? `https://wa.me/${num.startsWith('20') ? num : '2' + num}` : ''
   const tx = (ar: string, en: string) => (lang === 'ar' ? ar : en)
   const item = (active: boolean) => `flex flex-1 flex-col items-center gap-1 py-2 text-[0.68rem] transition active:scale-90 ${active ? 'text-brand' : 'text-ivory/60'}`
   return (
@@ -160,9 +156,7 @@ export function BottomDock() {
           {tx('احجز', 'Book')}
         </Link>
         <Link to="/doctors" className={item(pathname.startsWith('/doctors'))}><Stethoscope className="h-5 w-5" />{tx('الأطباء', 'Doctors')}</Link>
-        {wa
-          ? <a href={wa} target="_blank" rel="noreferrer" className={item(false)}><MessageCircle className="h-5 w-5" />{tx('واتساب', 'WhatsApp')}</a>
-          : <Link to="/contact" className={item(pathname.startsWith('/contact'))}><MessageCircle className="h-5 w-5" />{tx('تواصل', 'Contact')}</Link>}
+        <Link to="/contact" className={item(pathname.startsWith('/contact'))}><MapPin className="h-5 w-5" />{tx('تواصل', 'Contact')}</Link>
       </div>
     </nav>
   )

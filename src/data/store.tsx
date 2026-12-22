@@ -9,7 +9,7 @@ import { demoBookings, demoEnquiries, seedDoctors, seedPackages, seedReviews, se
  */
 const KEY = 'instacare:v1'
 /** Bump when seed content changes in a way stored copies must pick up. */
-const VERSION = 5
+const VERSION = 6
 
 interface DB {
   specialties: Specialty[]
@@ -57,6 +57,10 @@ function load(): DB {
           const stock = !x.image || x.image.startsWith('https://images.unsplash.com')
           return { ...x, image: stock ? seed.image : x.image, why: seed.why }
         })
+      }
+      // v6: the clinic's number is known; fill it in only where the dashboard left it empty
+      if ((db.v ?? 1) < 6) {
+        db.settings = { ...db.settings, phone: db.settings.phone || seedSettings.phone, whatsapp: db.settings.whatsapp || seedSettings.whatsapp }
       }
       db.v = VERSION
       return db

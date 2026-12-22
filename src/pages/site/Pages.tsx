@@ -10,6 +10,7 @@ import { Rail } from '@/components/site/Mobile'
 import { Reveal, Stagger, prefersReducedMotion } from '@/lib/motion'
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
+import { telLink } from '@/lib/contact'
 import { DoctorCard, CTA } from './Home'
 import { PackagesSection } from './Packages'
 
@@ -304,7 +305,7 @@ export function ContactPage() {
   const rows = [
     { Icon: MapPin, k: t('address'), v: l(settings.address) },
     { Icon: Clock, k: t('hours'), v: l(settings.hours) },
-    { Icon: Phone, k: t('phone'), v: settings.phone || t('soon') },
+    { Icon: Phone, k: t('phone'), v: settings.phone ? <a href={telLink(settings.phone)} dir="ltr" className="hover:text-brand-deep">{settings.phone}</a> : t('soon') },
   ]
   return (
     <>
