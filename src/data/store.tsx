@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { reword } from './reworded'
 import { api, ApiError, type OpsTable } from '@/lib/api'
 import type { Booking, Doctor, Enquiry, Package, Review, Settings, Specialty } from './types'
 import { seedDoctors, seedPackages, seedReviews, seedSettings, seedSpecialties } from './seed'
@@ -12,7 +13,7 @@ import { seedDoctors, seedPackages, seedReviews, seedSettings, seedSpecialties }
  */
 const KEY = 'instacare:v1'
 /** Bump when seed content changes in a way stored copies must pick up. */
-const VERSION = 9
+const VERSION = 10
 
 interface DB {
   specialties: Specialty[]
@@ -80,6 +81,12 @@ function load(raw = localStorage.getItem(KEY)): DB {
           ...db.specialties.map((x) => (builtIn.has(x.id) ? { ...x, published: true } : x)),
           ...seedSpecialties.filter((seed) => !db.specialties.some((x) => x.id === seed.id)),
         ]
+      }
+      // v10: no panoramic or general imaging, composite fillings, Dr. Shoukry's spelling
+      if ((db.v ?? 1) < 10) {
+        db.specialties = reword(db.specialties)
+        db.doctors = reword(db.doctors)
+        db.packages = reword(db.packages)
       }
       db.v = VERSION
       return db
