@@ -1,6 +1,8 @@
 import { useEffect, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import type { BookingStatus, EnquiryOutcome, L10n } from '@/data/types'
+import { useI18n } from '@/i18n'
+import { time12 } from '@/lib/time'
 
 export const A = {
   // admin copy
@@ -101,6 +103,20 @@ export function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boo
       </button>
       {label}
     </label>
+  )
+}
+
+const HALF_HOURS = Array.from({ length: 33 }, (_, i) => `${String(8 + (i >> 1)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`).filter((x) => x < '24:00')
+
+/** Time picker on a 12-hour clock, whatever clock the computer uses. */
+export function TimeSelect({ value, onChange, optional }: { value: string; onChange: (v: string) => void; optional?: boolean }) {
+  const { lang } = useI18n()
+  const list = value && !HALF_HOURS.includes(value) ? [...HALF_HOURS, value].sort() : HALF_HOURS
+  return (
+    <select className="input" value={value} onChange={(e) => onChange(e.target.value)}>
+      {(optional || !value) && <option value="">—</option>}
+      {list.map((x) => <option key={x} value={x}>{time12(x, lang)}</option>)}
+    </select>
   )
 }
 

@@ -5,6 +5,7 @@ import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
 import { api, ApiError, type Taken } from '@/lib/api'
 import { telLink, waLink } from '@/lib/contact'
+import { time12 } from '@/lib/time'
 import type { Booking } from '@/data/types'
 
 export const SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00']
@@ -164,7 +165,7 @@ export default function BookPage() {
             <ul className="mx-auto mt-8 max-w-sm space-y-2 text-start">
               {[...done].sort((a, b) => a.slot.localeCompare(b.slot)).map((b) => (
                 <li key={b.id} className="flex items-center justify-between rounded-2xl border border-ivory/10 px-5 py-3">
-                  <span>{specName(b.specialtyId)}</span><span className="font-[Barlow_Semi_Condensed] font-semibold text-brand" dir="ltr">{b.slot}</span>
+                  <span>{specName(b.specialtyId)}</span><span className="font-[Barlow_Semi_Condensed] font-semibold text-brand">{time12(b.slot, lang)}</span>
                 </li>
               ))}
             </ul>
@@ -243,7 +244,7 @@ export default function BookPage() {
                             <div key={specId} className="rounded-2xl border border-ivory/10 p-4 md:p-5">
                               <div className="flex items-center justify-between gap-3">
                                 <span className="font-display text-xl">{specName(specId)}</span>
-                                {slotBy[specId] && <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-sm font-semibold text-ink" dir="ltr"><Clock className="h-3.5 w-3.5" />{slotBy[specId]}</span>}
+                                {slotBy[specId] && <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-sm font-semibold text-ink"><Clock className="h-3.5 w-3.5" />{time12(slotBy[specId], lang)}</span>}
                               </div>
                               {!docs.length && <p className="mt-2 text-sm text-ivory/55">{t('doctor_confirm')}</p>}
                               {docs.length > 0 && (
@@ -253,12 +254,12 @@ export default function BookPage() {
                                   ))}
                                 </div>
                               )}
-                              <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-11" dir="ltr">
+                              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
                                 {slotsFor(specId).map((s) => {
                                   const off = taken.has(s) || used.has(s) || isPast(s)
                                   return (
                                     <button key={s} disabled={off} onClick={() => setSlotBy({ ...slotBy, [specId]: s })}
-                                      className={`rounded-xl border py-2.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-25 ${used.has(s) ? '' : 'disabled:line-through'} ${slotBy[specId] === s ? 'border-brand bg-brand text-ink' : 'border-ivory/15 hover:border-ivory/40'}`}>{s}</button>
+                                      className={`whitespace-nowrap rounded-xl border py-2.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-25 ${used.has(s) ? '' : 'disabled:line-through'} ${slotBy[specId] === s ? 'border-brand bg-brand text-ink' : 'border-ivory/15 hover:border-ivory/40'}`}>{time12(s, lang)}</button>
                                   )
                                 })}
                               </div>
@@ -280,7 +281,7 @@ export default function BookPage() {
                       {ordered.map((id) => (
                         <li key={id} className="flex items-center justify-between text-sm">
                           <span>{specName(id)}{sel.doctorBy[id] ? ' · ' + l(doctors.find((d) => d.id === sel.doctorBy[id])?.name) : ''}</span>
-                          <span className="font-[Barlow_Semi_Condensed] font-semibold text-brand" dir="ltr">{slotBy[id]}</span>
+                          <span className="font-[Barlow_Semi_Condensed] font-semibold text-brand">{time12(slotBy[id], lang)}</span>
                         </li>
                       ))}
                     </ul>

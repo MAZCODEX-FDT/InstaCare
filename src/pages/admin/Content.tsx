@@ -6,7 +6,7 @@ import type { Doctor, L10n, Package, Settings, Specialty } from '@/data/types'
 import { api } from '@/lib/api'
 import Img from '@/components/site/Img'
 import { loginError, passwordProblem } from './auth'
-import { A, Btn, Card, Field, Modal, PageHead, Toggle } from './ui'
+import { A, Btn, Card, Field, Modal, PageHead, TimeSelect, Toggle } from './ui'
 
 function Bi({ label, v, onChange, area }: { label: string; v: L10n; onChange: (v: L10n) => void; area?: boolean }) {
   const I = area ? 'textarea' : 'input'
@@ -67,8 +67,8 @@ export function Doctors() {
                 onChange={(e) => setEdit({ ...edit, credentials: e.target.value.split('\n').filter(Boolean).map((line) => { const [ar, en = ''] = line.split('|').map((x) => x.trim()); return { ar, en } }) })} />
             </Field>
             <div className="grid gap-3 sm:grid-cols-3">
-              <Field label={lang === 'ar' ? 'من الساعة' : 'From'}><input type="time" className="input" dir="ltr" value={edit.hours?.from ?? ''} onChange={(e) => setEdit({ ...edit, hours: { from: e.target.value, to: edit.hours?.to ?? '' } })} /></Field>
-              <Field label={lang === 'ar' ? 'لحد الساعة' : 'To'}><input type="time" className="input" dir="ltr" value={edit.hours?.to ?? ''} onChange={(e) => setEdit({ ...edit, hours: { from: edit.hours?.from ?? '', to: e.target.value } })} /></Field>
+              <Field label={lang === 'ar' ? 'من الساعة' : 'From'}><TimeSelect optional value={edit.hours?.from ?? ''} onChange={(from) => setEdit({ ...edit, hours: { from, to: edit.hours?.to ?? '' } })} /></Field>
+              <Field label={lang === 'ar' ? 'لحد الساعة' : 'To'}><TimeSelect optional value={edit.hours?.to ?? ''} onChange={(to) => setEdit({ ...edit, hours: { from: edit.hours?.from ?? '', to } })} /></Field>
               <Field label={lang === 'ar' ? 'اللغات' : 'Languages'}><input className="input" value={edit.languages ? l(edit.languages) : ''} placeholder={lang === 'ar' ? 'عربي، إنجليزي' : 'Arabic, English'} onChange={(e) => setEdit({ ...edit, languages: { ...(edit.languages ?? { ar: '', en: '' }), [lang]: e.target.value } })} /></Field>
             </div>
             <Field label={lang === 'ar' ? 'أيام العمل' : 'Working days'}>
