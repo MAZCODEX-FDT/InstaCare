@@ -1,6 +1,6 @@
 # Insta Care Clinic · Mokattam — website + dashboard
 
-Bilingual (Arabic RTL / English) website and staff dashboard for **مركز Insta care الطبي · المقطم** (Dr. Ahmed Shokry), opening 1 January 2027.
+Bilingual (Arabic RTL / English) website and staff dashboard for **مركز Insta care الطبي · المقطم** (Dr. Ahmed Shoukry), opening 1 January 2027.
 
 Built with React 19 + Vite + TypeScript + Tailwind v4, **GSAP** (ScrollTrigger, `useGSAP`), **Lenis** smooth scroll (driven by the GSAP ticker), **React Bits** components and patterns from **21st.dev**.
 

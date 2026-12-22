@@ -111,7 +111,7 @@ export function Standards({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
     { Icon: ShieldCheck, t: tx('تعقيم بعد كل مريض', 'Sterilised for every patient'), d: tx('الأدوات بتتعقم بعد كل استخدام، واللي بيستخدم مرة واحدة بيتفتح قدامك.', 'Instruments are sterilised after every use, and single-use items are opened in front of you.') },
     { Icon: FileText, t: tx('خطة مكتوبة', 'A written plan'), d: tx('بعد الكشف بتاخد خطتك مكتوبة بخطواتها وتكلفتها، وتقرر براحتك.', 'After your consultation you take home a written plan with every step and its cost.') },
     { Icon: Clock, t: tx('ميعادك بيتحترم', 'Your time, respected'), d: tx('بنحجز وقت كافي لكل مريض عشان ميعادك يمشي في وقته على قد ما نقدر.', 'We book enough time for each patient so your appointment runs on time wherever possible.') },
-    { Icon: UserRound, t: tx('دكتورات ستات', 'Women doctors'), d: tx('عيادات الجلدية والتجميل والتخسيس مع دكتورات ستات.', 'Dermatology, aesthetics and weight management are led by women doctors.') },
+    { Icon: UserRound, t: tx('دكاترة ستات', 'Women doctors'), d: tx('عيادات الجلدية والتجميل والتخسيس مع دكاترة ستات.', 'Dermatology, aesthetics and weight management are led by women doctors.') },
     { Icon: Lock, t: tx('خصوصيتك محفوظة', 'Your privacy, kept'), d: tx('ملفك الطبي مش بيطلع لحد غيرك وغير دكتورك.', 'Your medical file is seen only by you and your doctor.') },
     { Icon: BellRing, t: tx('تذكير ومتابعة', 'Reminders & follow-up'), d: tx('رسالة تذكير قبل ميعادك بيوم، ومكالمة متابعة بعد زيارتك.', 'A reminder the day before, and a follow-up message after your visit.') },
   ]
@@ -306,7 +306,7 @@ export function CenterPage() {
   const spaces = [
     { img: IMAGES.reception, t: tx('الاستقبال', 'Reception'), d: tx('مساحة هادية ومريحة للانتظار القصير.', 'A calm, comfortable space for short waits.') },
     { img: IMAGES.lounge, t: tx('صالة الانتظار', 'Lounge'), d: tx('خصوصية وهدوء بعيد عن زحمة العيادات.', 'Privacy and quiet, away from the usual clinic bustle.') },
-    { img: IMAGES.lab, t: tx('التحاليل والأشعة', 'Tests & imaging'), d: tx('الدكتور بيطلب، والنتيجة بتوصله.', 'Your doctor orders, and results come straight back.') },
+    { img: IMAGES.lab, t: tx('التحاليل وأشعة الأسنان', 'Tests & dental X-ray'), d: tx('الدكتور بيطلب، والنتيجة بتوصله.', 'Your doctor orders, and results come straight back.') },
   ]
   return (
     <>
@@ -328,7 +328,7 @@ export function CenterPage() {
           <h2 className="font-display mt-4 text-4xl md:text-5xl">{tx('ليه إنستا كير؟', 'Why Insta Care?')}</h2>
         </Reveal>
         <Reveal className="space-y-6 text-lg leading-relaxed text-ink/70 md:col-span-7" delay={0.1}>
-          <p>{tx('د. أحمد شكري، دكتور أسنان ومؤسس المركز، شاف نفس القصة بتتكرر: مريض بيدخل الكشف ومش عارف هيدفع كام، وبيلف على أكتر من مكان عشان تحليل أو أشعة، وبيستنى ساعات رغم إن عنده ميعاد.', 'Dr. Ahmed Shokry, dentist and founder, kept seeing the same story: patients walking into a consultation not knowing what they would pay, crossing the city for a test or an X-ray, and waiting for hours despite having an appointment.')}</p>
+          <p>{tx('د. أحمد شكري، دكتور أسنان ومؤسس المركز، شاف نفس القصة بتتكرر: مريض بيدخل الكشف ومش عارف هيدفع كام، وبيلف على أكتر من مكان عشان تحليل أو أشعة، وبيستنى ساعات رغم إن عنده ميعاد.', 'Dr. Ahmed Shoukry, dentist and founder, kept seeing the same story: patients walking into a consultation not knowing what they would pay, crossing the city for a test or an X-ray, and waiting for hours despite having an appointment.')}</p>
           <p>{tx('فقرر يبني مركز في المقطم يحل الثلاث مشاكل مرة واحدة: دكاترة في تخصصات مختلفة تحت سقف واحد، ومواعيد بتتحترم، وخطة علاج مكتوبة بسعرها قبل أي خطوة.', 'So he set out to build a center in Mokattam that solves all three at once: doctors across specialties under one roof, appointments that are respected, and a written, priced treatment plan before any step.')}</p>
           <p>{tx('بنفتح أبوابنا ١ يناير ٢٠٢٧ بعشر تخصصات تحت سقف واحد، من الأسنان والجلدية والسمنة لحد الأطفال والباطنة والقلب.', 'We open on 1 January 2027 with ten specialties under one roof, from dentistry, dermatology and weight management to paediatrics, internal medicine and cardiology.')}</p>
         </Reveal>

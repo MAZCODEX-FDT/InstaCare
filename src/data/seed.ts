@@ -25,7 +25,7 @@ export const seedSpecialties: Specialty[] = [
     },
     services: [
       { ar: 'كشف وتنظيف وتلميع', en: 'Check-up, cleaning & polishing' },
-      { ar: 'حشو تجميلي وعلاج عصب', en: 'Aesthetic fillings & root canal treatment' },
+      { ar: 'حشو كومبوزيت وعلاج عصب', en: 'Composite fillings & root canal treatment' },
       { ar: 'تركيبات وتيجان', en: 'Crowns & prosthetics' },
       { ar: 'زراعة الأسنان', en: 'Dental implants' },
       { ar: 'تقويم الأسنان', en: 'Orthodontics' },
@@ -60,7 +60,7 @@ export const seedSpecialties: Specialty[] = [
     ],
     treatments: [
       { t: { ar: 'كشف وتنظيف وتلميع', en: 'Check-up, cleaning & polishing' }, d: { ar: 'فحص كامل للأسنان واللثة، وإزالة الجير والتصبغات السطحية، ونصايح للعناية في البيت.', en: 'A full check of teeth and gums, removal of tartar and surface stains, and advice for care at home.' } },
-      { t: { ar: 'الحشو التجميلي', en: 'Aesthetic fillings' }, d: { ar: 'حشو بلون السنة الطبيعي بيرجّع شكلها ووظيفتها بعد التسوس أو الكسر البسيط.', en: 'Tooth-coloured fillings that restore shape and function after decay or a small chip.' } },
+      { t: { ar: 'حشو الكومبوزيت', en: 'Composite fillings' }, d: { ar: 'حشو بلون السنة الطبيعي بيرجّع شكلها ووظيفتها بعد التسوس أو الكسر البسيط.', en: 'Tooth-coloured fillings that restore shape and function after decay or a small chip.' } },
       { t: { ar: 'علاج العصب', en: 'Root canal treatment' }, d: { ar: 'لما التسوس يوصل للعصب، بننضف القنوات ونقفلها عشان نحافظ على السنة بدل خلعها.', en: 'When decay reaches the nerve, the canals are cleaned and sealed to save the tooth instead of removing it.' } },
       { t: { ar: 'التيجان والتركيبات', en: 'Crowns & prosthetics' }, d: { ar: 'تيجان وجسور وتركيبات بتحمي السنة الضعيفة أو تعوّض الأسنان الناقصة.', en: 'Crowns, bridges and prosthetics that protect weak teeth or replace missing ones.' } },
       { t: { ar: 'زراعة الأسنان', en: 'Dental implants' }, d: { ar: 'تعويض السنة المفقودة بدعامة ثابتة في الفك. الخطة وعدد الزيارات بيتحددوا بعد الأشعة.', en: 'A fixed post in the jaw replaces a missing tooth. The plan and number of visits are set after an X-ray.' } },
@@ -70,8 +70,8 @@ export const seedSpecialties: Specialty[] = [
     ],
     why: [
       { t: { ar: 'خطة مكتوبة بالسعر', en: 'A written, priced plan' }, d: { ar: 'بتعرف كل خطوة وتكلفتها قبل ما تبدأ.', en: 'You see every step and its cost before you start.' } },
-      { t: { ar: 'أشعة في نفس المكان', en: 'X-ray on site' }, d: { ar: 'مش هتلف على مكان تاني عشان أشعة.', en: 'No trip elsewhere for an X-ray.' } },
-      { t: { ar: 'صاحب المركز دكتور أسنان', en: 'Led by our founding dentist' }, d: { ar: 'العيادة مع د. أحمد شكري مؤسس المركز.', en: 'The clinic is led by Dr. Ahmed Shokry, the center’s founder.' } },
+      { t: { ar: 'أشعة ديجيتال في العيادة', en: 'Digital X-ray in the clinic' }, d: { ar: 'جهاز أشعة أسنان ديجيتال متنقل (بورتابل)، فمش هتلف على مكان تاني.', en: 'A portable digital dental X-ray, so there is no trip elsewhere.' } },
+      { t: { ar: 'صاحب المركز دكتور أسنان', en: 'Led by our founding dentist' }, d: { ar: 'العيادة مع د. أحمد شكري مؤسس المركز.', en: 'The clinic is led by Dr. Ahmed Shoukry, the center’s founder.' } },
     ],
     aftercare: [
       { ar: 'بعد الحشو، استنى لحد ما البنج يروح قبل الأكل', en: 'After a filling, wait for the numbness to wear off before eating' },
@@ -224,7 +224,7 @@ export const seedSpecialties: Specialty[] = [
     id: 'internal', slug: 'internal-medicine', order: 5, featured: false, published: true, pendingConfirmation: true,
     name: { ar: 'الباطنة', en: 'Internal Medicine' },
     tagline: { ar: 'صورة كاملة لصحتك في زيارة واحدة', en: 'A complete picture of your health in one visit' },
-    intro: { ar: 'تشخيص ومتابعة الضغط والسكر والجهاز الهضمي، مع معمل وأشعة جوه نفس المركز.', en: 'Diagnosis and follow-up for blood pressure, diabetes and digestive health, with lab and imaging under the same roof.' },
+    intro: { ar: 'تشخيص ومتابعة الضغط والسكر والجهاز الهضمي، مع معمل جوه نفس المركز.', en: 'Diagnosis and follow-up for blood pressure, diabetes and digestive health, with a lab under the same roof.' },
     services: [{ ar: 'الضغط والسكر', en: 'Blood pressure & diabetes' }, { ar: 'الجهاز الهضمي', en: 'Digestive health' }, { ar: 'فحص شامل', en: 'Executive check-up' }],
     forWhom: [
       { ar: 'لو عندك ضغط أو سكر ومحتاج متابعة', en: 'You have high blood pressure or diabetes and need follow-up' },
@@ -252,7 +252,7 @@ export const seedSpecialties: Specialty[] = [
     id: 'ortho', slug: 'orthopedics', order: 7, featured: false, published: true, pendingConfirmation: true,
     name: { ar: 'العظام', en: 'Orthopaedics' },
     tagline: { ar: 'حركة أسهل، وخطة واضحة', en: 'Easier movement, with a clear plan' },
-    intro: { ar: 'آلام المفاصل والظهر وإصابات الملاعب، بتشخيص دقيق وأشعة جوه المركز.', en: 'Joint and back pain and sports injuries, with precise diagnosis and in-house imaging.' },
+    intro: { ar: 'آلام المفاصل والظهر وإصابات الملاعب، بتشخيص دقيق وخطة علاج واضحة.', en: 'Joint and back pain and sports injuries, with precise diagnosis and a clear treatment plan.' },
     services: [{ ar: 'آلام المفاصل والظهر', en: 'Joint & back pain' }, { ar: 'إصابات الملاعب', en: 'Sports injuries' }, { ar: 'هشاشة العظام', en: 'Bone density care' }],
     forWhom: [
       { ar: 'لو عندك ألم في الركبة أو الكتف أو الظهر', en: 'You have knee, shoulder or back pain' },
@@ -309,13 +309,13 @@ export const seedSpecialties: Specialty[] = [
 export const seedDoctors: Doctor[] = [
   {
     id: 'ahmed-shokry', specialtyId: 'dental', photo: '', onCamera: true, published: true, pendingConfirmation: false, days: [0, 1, 2, 3, 4, 6],
-    name: { ar: 'د. أحمد شكري', en: 'Dr. Ahmed Shokry' },
+    name: { ar: 'د. أحمد شكري', en: 'Dr. Ahmed Shoukry' },
     title: { ar: 'طبيب أسنان · مؤسس المركز', en: 'Dentist · Founder' },
     bio: { ar: 'أسس المركز على فكرة بسيطة: المريض يعرف خطته وسعره قبل ما يبدأ.', en: 'Founded the center on a simple idea: every patient should know their plan and cost before they begin.' },
-    about: { ar: 'د. أحمد شكري دكتور أسنان ومؤسس مركز Insta care الطبي في المقطم. فكرة المركز بدأت من عيادته: إن كل مريض يعرف خطته وتكلفتها مكتوبة قبل ما يبدأ، وإن ميعاده يتحترم. في العيادة بياخد وقته في الكشف والشرح، وبيوريك الأشعة، وبيرتب معاك الأولويات على حسب وقتك وميزانيتك.', en: 'Dr. Ahmed Shokry is a dentist and the founder of Insta care Medical Center in Mokattam. The idea for the center began in his own clinic: every patient should know their plan and its cost in writing before they start, and their appointment should be respected. He takes his time to examine and explain, shows you your X-ray, and agrees priorities with you to fit your time and budget.' },
+    about: { ar: 'د. أحمد شكري دكتور أسنان ومؤسس مركز Insta care الطبي في المقطم. فكرة المركز بدأت من عيادته: إن كل مريض يعرف خطته وتكلفتها مكتوبة قبل ما يبدأ، وإن ميعاده يتحترم. في العيادة بياخد وقته في الكشف والشرح، وبيوريك الأشعة، وبيرتب معاك الأولويات على حسب وقتك وميزانيتك.', en: 'Dr. Ahmed Shoukry is a dentist and the founder of Insta care Medical Center in Mokattam. The idea for the center began in his own clinic: every patient should know their plan and its cost in writing before they start, and their appointment should be respected. He takes his time to examine and explain, shows you your X-ray, and agrees priorities with you to fit your time and budget.' },
     focus: [
       { ar: 'كشف وخطة علاج شاملة', en: 'Full examination and treatment planning' },
-      { ar: 'الحشو التجميلي وعلاج العصب', en: 'Aesthetic fillings and root canal treatment' },
+      { ar: 'حشو الكومبوزيت وعلاج العصب', en: 'Composite fillings and root canal treatment' },
       { ar: 'التيجان والتركيبات', en: 'Crowns and prosthetics' },
       { ar: 'زراعة الأسنان', en: 'Dental implants' },
       { ar: 'تبييض الأسنان', en: 'Teeth whitening' },
@@ -356,7 +356,7 @@ export const seedPackages: Package[] = [
     id: 'smile-check', order: 1, specialtyIds: ['dental'], featured: true, published: true, pendingConfirmation: true, price: null, showPrice: false,
     name: { ar: 'فحص الابتسامة', en: 'Smile check' },
     tagline: { ar: 'كشف وتنظيف وأشعة وخطة مكتوبة في زيارة واحدة', en: 'Check-up, cleaning, X-ray and a written plan in one visit' },
-    items: [{ ar: 'كشف أسنان كامل', en: 'Full dental examination' }, { ar: 'أشعة بانوراما', en: 'Panoramic X-ray' }, { ar: 'تنظيف وتلميع', en: 'Cleaning and polishing' }, { ar: 'خطة علاج مكتوبة بالتكلفة', en: 'Written, priced treatment plan' }],
+    items: [{ ar: 'كشف أسنان كامل', en: 'Full dental examination' }, { ar: 'أشعة أسنان ديجيتال', en: 'Digital dental X-ray' }, { ar: 'تنظيف وتلميع', en: 'Cleaning and polishing' }, { ar: 'خطة علاج مكتوبة بالتكلفة', en: 'Written, priced treatment plan' }],
   },
   {
     id: 'skin-start', order: 2, specialtyIds: ['derma'], featured: false, published: true, pendingConfirmation: true, price: null, showPrice: false,
