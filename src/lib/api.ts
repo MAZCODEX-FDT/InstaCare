@@ -34,6 +34,8 @@ export interface BookingRequest {
   name: string
   phone: string
   notes: string
+  conditions: string[]
+  pregnant: boolean
   firstVisit: boolean
   date: string
   packageId?: string

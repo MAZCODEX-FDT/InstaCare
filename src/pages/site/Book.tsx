@@ -6,6 +6,7 @@ import { useStore } from '@/data/store'
 import { api, ApiError, type Taken } from '@/lib/api'
 import { telLink, waLink } from '@/lib/contact'
 import { time12 } from '@/lib/time'
+import { CONDITIONS, toggleCondition } from '@/data/health'
 import type { Booking } from '@/data/types'
 
 export const SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00']
@@ -38,7 +39,7 @@ export default function BookPage() {
   const [step, setStep] = useState(() => (sel.specs.length && (params.get('d') || params.get('date')) ? 1 : 0))
   const [done, setDone] = useState<Booking[] | null>(null)
   const [err, setErr] = useState('')
-  const [me, setMe] = useState({ name: '', phone: '', firstVisit: true, notes: '' })
+  const [me, setMe] = useState({ name: '', phone: '', firstVisit: true, notes: '', conditions: [] as string[], pregnant: false })
   const [website, setWebsite] = useState('') // hidden field: only bots fill it in
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -62,6 +63,8 @@ export default function BookPage() {
   useEffect(() => {
     if (!done) return
     setDone(null); setSel({ specs: [], packageId: '', doctorBy: {}, date: '' }); setSlotBy({}); setStep(0); setErr(''); setFailed(false)
+    // Same person or a relative: keep the contact details, never carry health answers over
+    setMe((m) => ({ ...m, notes: '', conditions: [], pregnant: false }))
     window.scrollTo(0, 0)
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -125,7 +128,7 @@ export default function BookPage() {
     setSending(true)
     try {
       const made = await api.book({
-        ref, name: me.name.trim(), phone, notes: me.notes, firstVisit: me.firstVisit, date: sel.date, packageId: sel.packageId || undefined, website,
+        ref, name: me.name.trim(), phone, notes: me.notes, conditions: me.conditions, pregnant: me.pregnant, firstVisit: me.firstVisit, date: sel.date, packageId: sel.packageId || undefined, website,
         visits: sel.specs.map((specId) => ({ specialtyId: specId, doctorId: sel.doctorBy[specId] || undefined, slot: slotBy[specId] })),
       })
       setDone(made)
@@ -290,10 +293,27 @@ export default function BookPage() {
                     <input value={me.name} onChange={(e) => setMe({ ...me, name: e.target.value })} className="mt-2 w-full rounded-2xl border border-ivory/15 bg-ivory/5 px-5 py-4 outline-none focus:border-brand" /></label>
                   <label className="block"><span className="text-sm text-ivory/60">{t('b_phone')}</span>
                     <input value={me.phone} onChange={(e) => setMe({ ...me, phone: e.target.value })} inputMode="tel" dir="ltr" placeholder="01xxxxxxxxx" className="mt-2 w-full rounded-2xl border border-ivory/15 bg-ivory/5 px-5 py-4 text-start outline-none focus:border-brand rtl:text-right" /></label>
+                  <fieldset className="sm:col-span-2">
+                    <legend className="text-sm text-ivory/60">{t('b_conditions')}</legend>
+                    <p id="conditions-hint" className="mt-1 text-xs text-ivory/50">{t('b_conditions_hint')}</p>
+                    <div className="mt-3 flex flex-wrap gap-2" role="group" aria-describedby="conditions-hint">
+                      {CONDITIONS.map((c) => {
+                        const on = me.conditions.includes(c.id)
+                        return (
+                          <button key={c.id} type="button" aria-pressed={on} onClick={() => setMe({ ...me, conditions: toggleCondition(me.conditions, c.id) })} className={`inline-flex items-center gap-1.5 ${chip(on)}`}>
+                            {on && <Check className="h-4 w-4" />}{l(c.name)}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </fieldset>
                   <label className="block sm:col-span-2"><span className="text-sm text-ivory/60">{t('b_notes')}</span>
-                    <textarea value={me.notes} onChange={(e) => setMe({ ...me, notes: e.target.value })} rows={3} className="mt-2 w-full rounded-2xl border border-ivory/15 bg-ivory/5 px-5 py-4 outline-none focus:border-brand" /></label>
+                    <textarea maxLength={1000} placeholder={t('b_notes_ph')} value={me.notes} onChange={(e) => setMe({ ...me, notes: e.target.value })} rows={3} className="mt-2 w-full rounded-2xl border border-ivory/15 bg-ivory/5 px-5 py-4 outline-none focus:border-brand" /></label>
                   <label className="flex items-center gap-3 text-ivory/80">
                     <input type="checkbox" checked={me.firstVisit} onChange={(e) => setMe({ ...me, firstVisit: e.target.checked })} className="h-5 w-5 accent-[#00a6c0]" /> {t('b_first')}
+                  </label>
+                  <label className="flex items-center gap-3 text-ivory/80">
+                    <input type="checkbox" checked={me.pregnant} onChange={(e) => setMe({ ...me, pregnant: e.target.checked })} className="h-5 w-5 accent-[#00a6c0]" /> {t('b_pregnant')}
                   </label>
                   <label className="absolute -start-[9999px]" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
                   {err && <p role="alert" className="text-sm text-red-300 sm:col-span-2">{err}</p>}

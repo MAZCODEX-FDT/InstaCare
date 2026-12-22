@@ -35,6 +35,8 @@ export const A = {
   reminder: { ar: 'تذكير', en: 'Reminder' },
   first: { ar: 'أول مرة؟', en: 'First time?' },
   notes: { ar: 'ملاحظات', en: 'Notes' },
+  conditions: { ar: 'أمراض مزمنة', en: 'Chronic conditions' },
+  pregnant: { ar: 'حامل', en: 'Pregnant' },
   response: { ar: 'وقت الرد (دقايق)', en: 'Response (min)' },
   outcome: { ar: 'النتيجة', en: 'Outcome' },
   booked: { ar: 'حجز؟', en: 'Booked?' },

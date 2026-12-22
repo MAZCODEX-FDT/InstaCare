@@ -23,6 +23,8 @@ const OPENING = '2027-01-01';
 const SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
 const STATUSES = ['new', 'confirmed', 'attended', 'no_show', 'cancelled'];
 const OUTCOMES = ['booked', 'awaiting', 'no_reply', 'not_interested', 'price', 'time', 'other'];
+/** Chronic conditions a patient can tick; keep in step with src/data/health.ts. 'none' stands alone. */
+const CONDITIONS = ['none', 'diabetes', 'hypertension', 'heart', 'asthma', 'thyroid', 'kidney', 'liver', 'blood', 'epilepsy', 'other'];
 const MIN_PASSWORD = 10;
 
 /** API field => database column */
@@ -30,6 +32,7 @@ const BOOKING = [
     'id' => 'id', 'createdAt' => 'created_at', 'name' => 'name', 'phone' => 'phone', 'specialtyId' => 'specialty_id',
     'doctorId' => 'doctor_id', 'date' => 'date', 'slot' => 'slot', 'firstVisit' => 'first_visit', 'notes' => 'notes',
     'source' => 'source', 'status' => 'status', 'reminderSent' => 'reminder_sent', 'groupId' => 'group_id', 'packageId' => 'package_id',
+    'conditions' => 'conditions', 'pregnant' => 'pregnant',
 ];
 const ENQUIRY = [
     'id' => 'id', 'createdAt' => 'created_at', 'name' => 'name', 'phone' => 'phone', 'specialtyId' => 'specialty_id',
@@ -37,7 +40,7 @@ const ENQUIRY = [
     'booked' => 'booked', 'appointment' => 'appointment', 'attended' => 'attended', 'followUp24h' => 'follow_up_24h',
     'reminderDayBefore' => 'reminder_day_before', 'reviewRequested' => 'review_requested', 'referralAsked' => 'referral_asked', 'notes' => 'notes',
 ];
-const BOOLS = ['firstVisit', 'reminderSent', 'firstTime', 'booked', 'attended', 'followUp24h', 'reminderDayBefore', 'reviewRequested', 'referralAsked'];
+const BOOLS = ['firstVisit', 'reminderSent', 'firstTime', 'booked', 'attended', 'followUp24h', 'reminderDayBefore', 'reviewRequested', 'referralAsked', 'pregnant'];
 
 final class Fail extends Exception
 {
@@ -88,6 +91,15 @@ function db(): PDO
             CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
             PRAGMA user_version = 1;
         ');
+    }
+    if ((int) $db->query('PRAGMA user_version')->fetchColumn() < 2) {
+        locked(function () use ($db) {
+            // Another request may have upgraded while this one waited for the lock.
+            if ((int) $db->query('PRAGMA user_version')->fetchColumn() >= 2) return;
+            $db->exec('ALTER TABLE bookings ADD COLUMN conditions TEXT');
+            $db->exec('ALTER TABLE bookings ADD COLUMN pregnant INTEGER NOT NULL DEFAULT 0');
+            $db->exec('PRAGMA user_version = 2');
+        });
     }
     return $db;
 }
@@ -206,12 +218,24 @@ function day($v): string
 
 function clinicNow(): DateTimeImmutable { return new DateTimeImmutable('now', new DateTimeZone('Africa/Cairo')); }
 
+/** A list of known condition ids, stored as "diabetes,heart"; null when nothing was ticked. */
+function conditions($v): ?string
+{
+    if ($v === null || $v === []) return null;
+    if (!is_array($v) || count($v) > count(CONDITIONS)) throw new Fail(422, 'invalid');
+    foreach ($v as $c) if (!in_array($c, CONDITIONS, true)) throw new Fail(422, 'invalid');
+    $v = array_values(array_unique($v));
+    if (count($v) > 1 && in_array('none', $v, true)) throw new Fail(422, 'invalid');
+    return implode(',', $v);
+}
+
 function toApi(array $row, array $map): array
 {
     $o = [];
     foreach ($map as $field => $col) {
         $v = $row[$col];
         if ($v === null) { if ($field === 'attended' || $field === 'responseMinutes') $o[$field] = null; continue; }
+        if ($field === 'conditions') { $o[$field] = explode(',', $v); continue; }
         $o[$field] = in_array($field, BOOLS, true) ? (bool) $v : ($field === 'responseMinutes' ? (int) $v : $v);
     }
     return $o;
@@ -232,6 +256,7 @@ function cleanRecord(array $in, array $map): array
         elseif ($f === 'responseMinutes') $x = $v === null ? null : max(0, min(100000, (int) $v));
         elseif (in_array($f, ['doctorId', 'groupId', 'packageId'], true)) $x = slug($v);
         elseif ($f === 'specialtyId') $x = slug($v, true);
+        elseif ($f === 'conditions') $x = conditions($v);
         elseif ($f === 'notes') $x = text($v, 1000);
         elseif ($f === 'appointment') $x = text($v, 40);
         else $x = text($v, 120, true); // name, phone, source, createdAt
@@ -258,6 +283,7 @@ function book(array $in): array
     if (!preg_match('/^01[0125]\d{8}$/D', $phone)) throw new Fail(422, 'phone');
     $ref = slug($in['ref'] ?? null, true);
     $notes = text($in['notes'] ?? null, 1000);
+    $conditions = conditions($in['conditions'] ?? null);
     $package = slug($in['packageId'] ?? null);
     $date = day($in['date'] ?? null);
 
@@ -277,7 +303,7 @@ function book(array $in): array
         $clean[$sp] = ['specialtyId' => $sp, 'doctorId' => slug($v['doctorId'] ?? null), 'slot' => $slot];
     }
 
-    return locked(function () use ($in, $name, $phone, $ref, $notes, $package, $date, $clean) {
+    return locked(function () use ($in, $name, $phone, $ref, $notes, $conditions, $package, $date, $clean) {
         // The same request sent again (lost connection, double tap) returns the first result.
         $same = run('SELECT * FROM bookings WHERE ref = ? AND phone = ?', [$ref, $phone])->fetchAll();
         if ($same) return array_map(fn ($r) => toApi($r, BOOKING), $same);
@@ -298,6 +324,7 @@ function book(array $in): array
                 'specialty_id' => $v['specialtyId'], 'doctor_id' => $v['doctorId'], 'date' => $date, 'slot' => $v['slot'],
                 'first_visit' => empty($in['firstVisit']) ? 0 : 1, 'notes' => $notes, 'source' => 'الموقع', 'status' => 'new',
                 'reminder_sent' => 0, 'group_id' => $group, 'package_id' => $package,
+                'conditions' => $conditions, 'pregnant' => empty($in['pregnant']) ? 0 : 1,
             ];
             insert('bookings', $row);
             $made[] = toApi($row, BOOKING);
