@@ -12,7 +12,7 @@ import { seedDoctors, seedPackages, seedReviews, seedSettings, seedSpecialties }
  */
 const KEY = 'instacare:v1'
 /** Bump when seed content changes in a way stored copies must pick up. */
-const VERSION = 8
+const VERSION = 9
 
 interface DB {
   specialties: Specialty[]
@@ -32,9 +32,9 @@ const fresh = (): DB => ({
   settings: seedSettings,
 })
 
-function load(): DB {
+/** Reads stored content and brings copies written by older versions of the site up to date. */
+function load(raw = localStorage.getItem(KEY)): DB {
   try {
-    const raw = localStorage.getItem(KEY)
     if (raw) {
       const db: DB = { ...fresh(), ...JSON.parse(raw) }
       // v2: only specialties with a doctor are switched on, and specialty pages carry more content.
@@ -73,6 +73,14 @@ function load(): DB {
       // v8: bookings and enquiries moved to the server; drop the examples kept in this browser
       delete (db as Partial<Ops>).bookings
       delete (db as Partial<Ops>).enquiries
+      // v9: all ten specialties are open for booking
+      if ((db.v ?? 1) < 9) {
+        const builtIn = new Set(seedSpecialties.map((x) => x.id))
+        db.specialties = [
+          ...db.specialties.map((x) => (builtIn.has(x.id) ? { ...x, published: true } : x)),
+          ...seedSpecialties.filter((seed) => !db.specialties.some((x) => x.id === seed.id)),
+        ]
+      }
       db.v = VERSION
       return db
     }
@@ -107,7 +115,7 @@ interface Store extends DB, Ops {
 const Ctx = createContext<Store | null>(null)
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [db, setDb] = useState<DB>(load)
+  const [db, setDb] = useState<DB>(() => load())
   const [ops, setOps] = useState<Ops>(NO_OPS)
   const [opsError, setOpsError] = useState<OpsError>(null)
   const opsRef = useRef(ops)
@@ -121,7 +129,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   // keep tabs in sync (site tab + dashboard tab)
   useEffect(() => {
-    const on = (e: StorageEvent) => { if (e.key === KEY && e.newValue) setDb(JSON.parse(e.newValue)) }
+    const on = (e: StorageEvent) => { if (e.key === KEY && e.newValue) setDb(load(e.newValue)) }
     window.addEventListener('storage', on)
     return () => window.removeEventListener('storage', on)
   }, [])

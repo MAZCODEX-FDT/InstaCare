@@ -50,16 +50,19 @@ export function SpecialtiesIndex() {
       <section className="mx-auto max-w-[1400px] px-6 py-24 md:px-10">
         <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((s) => (
-            <Link data-stagger key={s.id} to={`/specialties/${s.slug}`} className="group block">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[16px]">
-                <Img src={s.image} alt={l(s.name)} className="h-full w-full object-cover transition duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent opacity-60 transition group-hover:opacity-90" />
-                <span className="absolute end-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-ivory/90 text-ink transition duration-500 group-hover:rotate-45 group-hover:bg-brand"><ArrowUpRight className="h-5 w-5 rtl:-scale-x-100" /></span>
-                <span className="absolute bottom-5 start-6 font-[Barlow_Semi_Condensed] font-semibold text-5xl text-ivory/80">{String(s.order).padStart(2, '0')}</span>
-              </div>
-              <h2 className="font-display mt-5 text-3xl">{l(s.name)}</h2>
-              <p className="mt-2 text-ink/60">{l(s.tagline)}</p>
-            </Link>
+            <div data-stagger key={s.id}>
+              <Link to={`/specialties/${s.slug}`} className="group block">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[16px]">
+                  <Img src={s.image} alt={l(s.name)} className="h-full w-full object-cover transition duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent opacity-60 transition group-hover:opacity-90" />
+                  <span className="absolute end-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-ivory/90 text-ink transition duration-500 group-hover:rotate-45 group-hover:bg-brand"><ArrowUpRight className="h-5 w-5 rtl:-scale-x-100" /></span>
+                  <span className="absolute bottom-5 start-6 font-[Barlow_Semi_Condensed] font-semibold text-5xl text-ivory/80">{String(s.order).padStart(2, '0')}</span>
+                </div>
+                <h2 className="font-display mt-5 text-3xl">{l(s.name)}</h2>
+                <p className="mt-2 text-ink/60">{l(s.tagline)}</p>
+              </Link>
+              <Link to={`/book?s=${s.id}`} aria-label={`${t('book')}: ${l(s.name)}`} className="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-ivory transition hover:bg-pine">{t('book')} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></Link>
+            </div>
           ))}
         </Stagger>
       </section>
@@ -184,7 +187,10 @@ export function SpecialtyPage() {
               ))}
             </Rail>
           ) : (
-            <p className="mt-6 text-ink/75">{t('doctor_soon')}</p>
+            <div className="mt-6 flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+              <p className="max-w-xl text-lg text-ink/75">{t('doctor_soon')}</p>
+              <Link to={`/book?s=${s.id}`} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-ivory transition hover:bg-pine">{t('book')} <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" /></Link>
+            </div>
           )}
         </div>
       </section>
