@@ -330,7 +330,7 @@ export function CenterPage() {
         <Reveal className="space-y-6 text-lg leading-relaxed text-ink/70 md:col-span-7" delay={0.1}>
           <p>{tx('د. أحمد شكري، دكتور أسنان ومؤسس المركز، شاف نفس القصة بتتكرر: مريض بيدخل الكشف ومش عارف هيدفع كام، وبيلف على أكتر من مكان عشان تحليل أو أشعة، وبيستنى ساعات رغم إن عنده ميعاد.', 'Dr. Ahmed Shokry, dentist and founder, kept seeing the same story: patients walking into a consultation not knowing what they would pay, crossing the city for a test or an X-ray, and waiting for hours despite having an appointment.')}</p>
           <p>{tx('فقرر يبني مركز في المقطم يحل الثلاث مشاكل مرة واحدة: دكاترة في تخصصات مختلفة تحت سقف واحد، ومواعيد بتتحترم، وخطة علاج مكتوبة بسعرها قبل أي خطوة.', 'So he set out to build a center in Mokattam that solves all three at once: doctors across specialties under one roof, appointments that are respected, and a written, priced treatment plan before any step.')}</p>
-          <p>{tx('بنفتح أبوابنا ١ يناير ٢٠٢٧ بعيادات الأسنان، والجلدية والتجميل، والسمنة والتخسيس، وهنضيف تخصصات تانية لما يكون عندنا الدكتور الصح ليها.', 'We open on 1 January 2027 with dentistry, dermatology & aesthetics, and weight management, and will add more specialties only when we have the right doctor for each.')}</p>
+          <p>{tx('بنفتح أبوابنا ١ يناير ٢٠٢٧ بعشر تخصصات تحت سقف واحد، من الأسنان والجلدية والسمنة لحد الأطفال والباطنة والقلب.', 'We open on 1 January 2027 with ten specialties under one roof, from dentistry, dermatology and weight management to paediatrics, internal medicine and cardiology.')}</p>
         </Reveal>
         <div className="md:col-span-12">
           <div className="grid gap-6 md:grid-cols-3">
