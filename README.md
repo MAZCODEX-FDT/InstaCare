@@ -52,6 +52,7 @@ Bookings and enquiries are saved on the server by `public/api/index.php` (PHP 7.
 
 - **Where:** `instacare-private/clinic.sqlite`, next to the site's document root and outside it, so it cannot be downloaded. Daily copies for the last 14 days are in `instacare-private/backups/` (made when the dashboard is used). Override the folder with `INSTACARE_DATA`.
 - **Public actions:** send a booking, and see which times are taken on a day (no names or numbers). The server checks every booking again, so one time cannot be booked twice.
+- **Health answers:** the form also asks (optional) about chronic conditions, pregnancy and extra notes. Staff see them in Dashboard → Bookings. They are left out of the CSV export and the WhatsApp reminder. The list is in `src/data/health.ts` and `CONDITIONS` in `public/api/index.php`; keep the two in step.
 - **Staff actions:** everything else needs the dashboard password. It is stored only as a hash, sign-in lasts 12 hours, and wrong attempts are limited.
 - **First password, or a forgotten one:** put `setup.json` in `instacare-private/` with `{"hash": "<sha256 of a random code>", "expires": <unix time>}` and open `/admin#setup=<code>`. The link works once.
 - **Locally:** run `npm run api` and `npm run dev` side by side.

@@ -4,7 +4,9 @@ import { CalendarCheck, Users, Timer, TrendingUp, UserX, MessageCircle, Plus, Do
 import { useStore } from '@/data/store'
 import { useI18n } from '@/i18n'
 import type { Booking, BookingStatus, Enquiry, EnquiryOutcome } from '@/data/types'
-import { A, Btn, Card, Check, Field, Modal, OUTCOME, PageHead, SOURCES, STATUS, download, toCSV } from './ui'
+import { A, Btn, Card, Check, Field, Modal, OUTCOME, PageHead, SOURCES, STATUS, TimeSelect, download, toCSV } from './ui'
+import { time12 } from '@/lib/time'
+import { CONDITIONS, NO_CONDITION, toggleCondition } from '@/data/health'
 
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0)
 const wa = (phone: string, text = '') => `https://wa.me/2${phone.replace(/\D/g, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`
@@ -123,7 +125,7 @@ export function Overview() {
               <li key={b.id} className="flex items-center justify-between gap-3 py-3">
                 <div>
                   <div className="font-medium">{b.name}</div>
-                  <div className="text-xs text-ink/50">{name(b.specialtyId)} · <span dir="ltr">{b.date} {b.slot}</span></div>
+                  <div className="text-xs text-ink/50">{name(b.specialtyId)} · <span dir="ltr">{b.date} <bdi>{time12(b.slot, lang)}</bdi></span></div>
                 </div>
                 <span className={`rounded-full px-2.5 py-1 text-xs ${STATUS[b.status].c}`}>{l(STATUS[b.status].l)}</span>
               </li>
@@ -133,6 +135,24 @@ export function Overview() {
         </Card>
       </div>
     </>
+  )
+}
+
+/** What the patient said about their health, under their name in the bookings table. */
+function Health({ b }: { b: Booking }) {
+  const { l } = useI18n()
+  const list = b.conditions || []
+  if (!list.length && !b.pregnant && !b.notes) return null
+  return (
+    <div className="mt-1.5 max-w-[260px] space-y-1">
+      <div className="flex flex-wrap gap-1">
+        {b.pregnant && <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[11px] font-semibold text-rose-700">{l(A.pregnant)}</span>}
+        {list.map((id) => id === NO_CONDITION
+          ? <span key={id} className="rounded bg-ink/5 px-1.5 py-0.5 text-[11px] text-ink/60">{l(A.conditions)}: {l(CONDITIONS[0].name)}</span>
+          : <span key={id} className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800">{l(CONDITIONS.find((c) => c.id === id)?.name) || id}</span>)}
+      </div>
+      {b.notes && <p className="whitespace-pre-line break-words text-xs text-ink/60">{b.notes}</p>}
+    </div>
   )
 }
 
@@ -147,9 +167,19 @@ function BookingForm({ initial, onSave, onClose }: { initial?: Booking; onSave: 
       <Field label={l(A.specialty)}><select className="input" value={b.specialtyId} onChange={(e) => setB({ ...b, specialtyId: e.target.value, doctorId: undefined })}>{specialties.map((s) => <option key={s.id} value={s.id}>{l(s.name)}</option>)}</select></Field>
       <Field label={l(A.doctor)}><select className="input" value={b.doctorId || ''} onChange={(e) => setB({ ...b, doctorId: e.target.value || undefined })}><option value="">—</option>{doctors.filter((d) => d.specialtyId === b.specialtyId).map((d) => <option key={d.id} value={d.id}>{l(d.name)}</option>)}</select></Field>
       <Field label={l(A.date)}><input type="date" className="input" value={b.date} onChange={(e) => setB({ ...b, date: e.target.value })} /></Field>
-      <Field label={l(A.time)}><input type="time" className="input" value={b.slot} onChange={(e) => setB({ ...b, slot: e.target.value })} /></Field>
+      <Field label={l(A.time)}><TimeSelect value={b.slot} onChange={(slot) => setB({ ...b, slot })} /></Field>
       <Field label={l(A.source)}><select className="input" value={b.source} onChange={(e) => setB({ ...b, source: e.target.value })}>{['WhatsApp', ...SOURCES].map((s) => <option key={s}>{s}</option>)}</select></Field>
       <Field label={l(A.status)}><select className="input" value={b.status} onChange={(e) => setB({ ...b, status: e.target.value as BookingStatus })}>{Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{l(v.l)}</option>)}</select></Field>
+      <div className="sm:col-span-2">
+        <span className="text-xs font-semibold text-ink/55">{l(A.conditions)}</span>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {CONDITIONS.map((c) => {
+            const on = !!b.conditions?.includes(c.id)
+            return <button key={c.id} type="button" aria-pressed={on} onClick={() => { const next = toggleCondition(b.conditions || [], c.id); setB({ ...b, conditions: next.length ? next : undefined }) }} className={`rounded-full px-3 py-1.5 text-xs font-semibold ${on ? 'bg-ink text-ivory' : 'bg-ink/5 text-ink/60'}`}>{l(c.name)}</button>
+          })}
+        </div>
+        <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={!!b.pregnant} onChange={(e) => setB({ ...b, pregnant: e.target.checked })} className="h-4 w-4 accent-[#00a6c0]" /> {l(A.pregnant)}</label>
+      </div>
       <Field label={l(A.notes)} className="sm:col-span-2"><textarea className="input" rows={2} value={b.notes || ''} onChange={(e) => setB({ ...b, notes: e.target.value })} /></Field>
       <div className="flex gap-2 sm:col-span-2"><Btn type="submit">{l(A.save)}</Btn><Btn variant="ghost" onClick={onClose}>{l(A.cancel)}</Btn></div>
     </form>
@@ -171,20 +201,20 @@ export function Bookings() {
   const reminder = (b: Booking) => {
     const g = group(b)
     if (g.length > 1) {
-      const list = g.map((x) => `${sname(x.specialtyId)} ${x.slot}`).join(lang === 'ar' ? '، ' : ', ')
+      const list = g.map((x) => `${sname(x.specialtyId)} ${time12(x.slot, lang)}`).join(lang === 'ar' ? '، ' : ', ')
       return lang === 'ar'
         ? `أهلًا ${b.name}، بنفكّر حضرتك بمواعيدك في مركز Insta care الطبي · المقطم يوم ${b.date}: ${list}. لو محتاج تغيّر أي ميعاد ابعتلنا هنا.`
         : `Hello ${b.name}, a reminder of your appointments at Insta care Medical Center on ${b.date}: ${list}.`
     }
     return lang === 'ar'
-      ? `أهلًا ${b.name}، بنفكّر حضرتك بميعادك في مركز Insta care الطبي · المقطم (${sname(b.specialtyId)}) يوم ${b.date} الساعة ${b.slot}. لو محتاج تغيّر الميعاد ابعتلنا هنا.`
-      : `Hello ${b.name}, a reminder of your ${sname(b.specialtyId)} appointment at Insta care Medical Center on ${b.date} at ${b.slot}.`
+      ? `أهلًا ${b.name}، بنفكّر حضرتك بميعادك في مركز Insta care الطبي · المقطم (${sname(b.specialtyId)}) يوم ${b.date} الساعة ${time12(b.slot, 'ar')}. لو محتاج تغيّر الميعاد ابعتلنا هنا.`
+      : `Hello ${b.name}, a reminder of your ${sname(b.specialtyId)} appointment at Insta care Medical Center on ${b.date} at ${time12(b.slot, 'en')}.`
   }
 
   return (
     <>
       <PageHead title={l(A.bookings)} sub={`${rows.length} / ${bookings.length}`} actions={<>
-        <Btn variant="ghost" onClick={() => download('bookings.csv', toCSV(rows.map((b) => ({ date: b.date, time: b.slot, name: b.name, phone: b.phone, specialty: sname(b.specialtyId), visit: b.groupId || '', package: b.packageId || '', status: b.status, source: b.source, reminder: b.reminderSent }))))}><Download className="h-4 w-4" />{l(A.export)}</Btn>
+        <Btn variant="ghost" onClick={() => download('bookings.csv', toCSV(rows.map((b) => ({ date: b.date, time: time12(b.slot, 'en'), name: b.name, phone: b.phone, specialty: sname(b.specialtyId), visit: b.groupId || '', package: b.packageId || '', status: b.status, source: b.source, reminder: b.reminderSent }))))}><Download className="h-4 w-4" />{l(A.export)}</Btn>
         <Btn variant="brand" onClick={() => setEdit(null)}><Plus className="h-4 w-4" />{l(A.add)}</Btn>
       </>} />
       <Card className="!p-0">
@@ -205,12 +235,12 @@ export function Bookings() {
             <tbody className="divide-y divide-ink/5">
               {rows.map((b) => (
                 <tr key={b.id} className="hover:bg-sand/40 [&>td]:px-4 [&>td]:py-3">
-                  <td dir="ltr" className="whitespace-nowrap text-start rtl:text-right"><b>{b.date}</b> <span className="text-ink/50">{b.slot}</span></td>
-                  <td><div className="font-medium">{b.name} {b.firstVisit && <span className="ms-1 rounded bg-brand/15 px-1.5 py-0.5 text-[10px] text-brand-deep">{lang === 'ar' ? 'جديد' : 'NEW'}</span>}</div><div className="text-xs text-ink/50" dir="ltr">{b.phone}</div></td>
+                  <td dir="ltr" className="whitespace-nowrap text-start rtl:text-right"><b>{b.date}</b> <bdi className="text-ink/50">{time12(b.slot, lang)}</bdi></td>
+                  <td><div className="font-medium">{b.name} {b.firstVisit && <span className="ms-1 rounded bg-brand/15 px-1.5 py-0.5 text-[10px] text-brand-deep">{lang === 'ar' ? 'جديد' : 'NEW'}</span>}</div><div className="text-xs text-ink/50 rtl:text-right" dir="ltr">{b.phone}</div><Health b={b} /></td>
                   <td>{sname(b.specialtyId)}<div className="text-xs text-ink/45">{l(doctors.find((d) => d.id === b.doctorId)?.name)}</div>
                     {(b.groupId || b.packageId) && (
                       <div className="mt-1 flex flex-wrap gap-1">
-                        {b.groupId && <span title={group(b).map((x) => `${x.slot} ${sname(x.specialtyId)}`).join(' · ')} className="rounded bg-brand/15 px-1.5 py-0.5 text-[10px] text-brand-deep">{lang === 'ar' ? `زيارة ${group(b).length} عيادات` : `${group(b).length}-clinic visit`}</span>}
+                        {b.groupId && <span title={group(b).map((x) => `${time12(x.slot, lang)} ${sname(x.specialtyId)}`).join(' · ')} className="rounded bg-brand/15 px-1.5 py-0.5 text-[10px] text-brand-deep">{lang === 'ar' ? `زيارة ${group(b).length} عيادات` : `${group(b).length}-clinic visit`}</span>}
                         {b.packageId && <span className="rounded bg-ink/5 px-1.5 py-0.5 text-[10px] text-ink/60">{l(packages.find((p) => p.id === b.packageId)?.name) || b.packageId}</span>}
                       </div>
                     )}
@@ -363,7 +393,7 @@ export function Schedule() {
               <div className="space-y-2">
                 {list.map((b) => (
                   <div key={b.id} className={`rounded-xl border-s-4 p-2.5 text-xs ${color(b.specialtyId)}`}>
-                    <div className="font-semibold" dir="ltr">{b.slot}</div>
+                    <div className="font-semibold">{time12(b.slot, lang)}</div>
                     <div className="truncate">{b.name}</div>
                     <div className="truncate text-ink/50">{l(specialties.find((s) => s.id === b.specialtyId)?.name)}</div>
                   </div>

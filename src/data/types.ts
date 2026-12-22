@@ -67,6 +67,9 @@ export interface Booking {
   /** Same value on every booking made together (several clinics, one day). */
   groupId?: string
   packageId?: string
+  /** Ids from data/health.ts, as ticked by the patient; missing when not answered. */
+  conditions?: string[]
+  pregnant?: boolean
 }
 
 /** A bundle of services from one clinic or several. */

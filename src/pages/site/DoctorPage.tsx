@@ -8,6 +8,7 @@ import Img from '@/components/site/Img'
 import { Mark } from '@/components/site/Logo'
 import { MeshBg, Rail } from '@/components/site/Mobile'
 import { Reveal, prefersReducedMotion } from '@/lib/motion'
+import { time12 } from '@/lib/time'
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
 import type { Doctor } from '@/data/types'
@@ -53,7 +54,7 @@ export default function DoctorPage() {
   const focus = d.focus?.length ? d.focus : spec.services
   const dates = nextDates(d, settings.openingDate)
   const fmt = (x: Date) => x.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
-  const hours = d.hours?.from && d.hours?.to ? `${d.hours.from} – ${d.hours.to}` : ''
+  const hours = d.hours?.from && d.hours?.to ? `${time12(d.hours.from, lang)} – ${time12(d.hours.to, lang)}` : ''
   const others = doctors.filter((x) => x.published && x.id !== d.id && specialties.some((s) => s.id === x.specialtyId && s.published))
   const book = `/book?s=${spec.id}&d=${d.id}`
 
@@ -153,7 +154,7 @@ export default function DoctorPage() {
               <div className="eyebrow text-brand">{tx('المواعيد', 'Schedule')}</div>
               <h2 className="font-display mt-4 text-4xl md:text-6xl">{tx('أيام ومواعيد العيادة', 'Clinic days and hours')}</h2>
             </div>
-            <p className="max-w-sm text-ivory/60">{hours ? tx(`من ${d.hours!.from} لـ ${d.hours!.to} في أيام العيادة.`, `${d.hours!.from} to ${d.hours!.to} on clinic days.`) : tx('الساعات بالظبط بتتأكد معاك في رسالة الحجز.', 'Exact times are confirmed in your booking message.')}</p>
+            <p className="max-w-sm text-ivory/60">{hours ? tx(`من ${time12(d.hours!.from, 'ar')} لـ ${time12(d.hours!.to, 'ar')} في أيام العيادة.`, `${time12(d.hours!.from, 'en')} to ${time12(d.hours!.to, 'en')} on clinic days.`) : tx('الساعات بالظبط بتتأكد معاك في رسالة الحجز.', 'Exact times are confirmed in your booking message.')}</p>
           </Reveal>
 
           <div className="mt-12 grid grid-cols-7 gap-1.5 md:gap-3">
