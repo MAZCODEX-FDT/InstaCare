@@ -3,9 +3,6 @@ import type { Booking, Doctor, Enquiry, Package, Review, Settings, Specialty } f
 /** Local, on-brand images shipped in public/images. */
 const local = (name: string) => `${import.meta.env.BASE_URL}images/${name}.webp`
 
-export const img = (id: string, w = 1600) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
-
 /** Generated on-brand imagery until the 17–18 Dec filming days deliver real photos of the center. */
 export const IMAGES = {
   heroCorridor: local('corridor'),
@@ -210,60 +207,102 @@ export const seedSpecialties: Specialty[] = [
     doctorIds: ['yasmin'], consultFee: 500, showPrice: false,
   },
   {
-    id: 'pediatrics', slug: 'pediatrics', order: 4, featured: false, published: false, pendingConfirmation: true,
+    id: 'pediatrics', slug: 'pediatrics', order: 4, featured: false, published: true, pendingConfirmation: true,
     name: { ar: 'طب الأطفال', en: 'Paediatrics' },
     tagline: { ar: 'رعاية هادية لأغلى ما عندك', en: 'Calm care for the ones who matter most' },
     intro: { ar: 'متابعة نمو، تطعيمات، وكشف أطفال في مكان هادي ومريح للطفل وللأهل.', en: 'Growth checks, vaccinations and consultations in a space that is calm for children and parents alike.' },
     services: [{ ar: 'كشف ومتابعة نمو', en: 'Check-ups & growth monitoring' }, { ar: 'التطعيمات', en: 'Vaccinations' }, { ar: 'حساسية الأطفال', en: 'Paediatric allergies' }],
-    faqs: [], image: img('1584515933487-779824d29309'), doctorIds: [], consultFee: null, showPrice: false,
+    forWhom: [
+      { ar: 'لو طفلك محتاج متابعة نمو دورية', en: 'Your child is due a regular growth check' },
+      { ar: 'لو ميعاد تطعيم قرّب', en: 'A vaccination is coming up' },
+      { ar: 'لو عنده سخونية أو كحة أو تعب مستمر', en: 'Your child has a fever, a cough or feels unwell for days' },
+      { ar: 'لو بتشك في حساسية من أكل أو غيره', en: 'You suspect an allergy to food or something else' },
+    ],
+    faqs: [], image: local('pediatrics'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'internal', slug: 'internal-medicine', order: 5, featured: false, published: false, pendingConfirmation: true,
+    id: 'internal', slug: 'internal-medicine', order: 5, featured: false, published: true, pendingConfirmation: true,
     name: { ar: 'الباطنة', en: 'Internal Medicine' },
     tagline: { ar: 'صورة كاملة لصحتك في زيارة واحدة', en: 'A complete picture of your health in one visit' },
     intro: { ar: 'تشخيص ومتابعة الضغط والسكر والجهاز الهضمي، مع معمل وأشعة جوه نفس المركز.', en: 'Diagnosis and follow-up for blood pressure, diabetes and digestive health, with lab and imaging under the same roof.' },
     services: [{ ar: 'الضغط والسكر', en: 'Blood pressure & diabetes' }, { ar: 'الجهاز الهضمي', en: 'Digestive health' }, { ar: 'فحص شامل', en: 'Executive check-up' }],
-    faqs: [], image: img('1538108149393-fbbd81895907'), doctorIds: [], consultFee: null, showPrice: false,
+    forWhom: [
+      { ar: 'لو عندك ضغط أو سكر ومحتاج متابعة', en: 'You have high blood pressure or diabetes and need follow-up' },
+      { ar: 'لو بتعاني من مشاكل في المعدة أو القولون', en: 'You have stomach or bowel trouble' },
+      { ar: 'لو حاسس بإرهاق مستمر ومش عارف سببه', en: 'You feel constantly tired and do not know why' },
+      { ar: 'لو عايز تطمن على صحتك بفحص شامل', en: 'You want a full check-up for peace of mind' },
+    ],
+    faqs: [], image: local('internal'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'gyn', slug: 'gynecology', order: 6, featured: false, published: false, pendingConfirmation: true,
+    id: 'gyn', slug: 'gynecology', order: 6, featured: false, published: true, pendingConfirmation: true,
     name: { ar: 'النسا والتوليد', en: 'Obstetrics & Gynaecology' },
     tagline: { ar: 'خصوصية ورعاية في كل مرحلة', en: 'Privacy and care at every stage' },
     intro: { ar: 'متابعة حمل، صحة المرأة، وكشف دوري في جو من الخصوصية والاحترام.', en: 'Pregnancy follow-up, women’s health and routine screening with privacy and respect.' },
     services: [{ ar: 'متابعة الحمل', en: 'Pregnancy follow-up' }, { ar: 'صحة المرأة', en: "Women's health" }, { ar: 'سونار', en: 'Ultrasound' }],
-    faqs: [], image: img('1612531386530-97286d97c2d2'), doctorIds: [], consultFee: null, showPrice: false,
+    forWhom: [
+      { ar: 'لو حامل ومحتاجة متابعة منتظمة', en: 'You are pregnant and need regular follow-up' },
+      { ar: 'لو بتخططي لحمل', en: 'You are planning a pregnancy' },
+      { ar: 'لو الدورة مش منتظمة أو مؤلمة', en: 'Your periods are irregular or painful' },
+      { ar: 'لو محتاجة كشف دوري للاطمئنان', en: 'You are due a routine check' },
+    ],
+    faqs: [], image: local('gyn'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'ortho', slug: 'orthopedics', order: 7, featured: false, published: false, pendingConfirmation: true,
+    id: 'ortho', slug: 'orthopedics', order: 7, featured: false, published: true, pendingConfirmation: true,
     name: { ar: 'العظام', en: 'Orthopaedics' },
     tagline: { ar: 'حركة أسهل، وخطة واضحة', en: 'Easier movement, with a clear plan' },
     intro: { ar: 'آلام المفاصل والظهر وإصابات الملاعب، بتشخيص دقيق وأشعة جوه المركز.', en: 'Joint and back pain and sports injuries, with precise diagnosis and in-house imaging.' },
     services: [{ ar: 'آلام المفاصل والظهر', en: 'Joint & back pain' }, { ar: 'إصابات الملاعب', en: 'Sports injuries' }, { ar: 'هشاشة العظام', en: 'Bone density care' }],
-    faqs: [], image: img('1530497610245-94d3c16cda28'), doctorIds: [], consultFee: null, showPrice: false,
+    forWhom: [
+      { ar: 'لو عندك ألم في الركبة أو الكتف أو الظهر', en: 'You have knee, shoulder or back pain' },
+      { ar: 'لو اتصبت وانت بتلعب رياضة', en: 'You were injured playing sport' },
+      { ar: 'لو الحركة بقت أصعب من الأول', en: 'Moving has become harder than it used to be' },
+      { ar: 'لو عايز تطمن على صحة عظامك', en: 'You want to check on your bone health' },
+    ],
+    faqs: [], image: local('ortho'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'ent', slug: 'ent', order: 8, featured: false, published: false, pendingConfirmation: true,
+    id: 'ent', slug: 'ent', order: 8, featured: false, published: true, pendingConfirmation: true,
     name: { ar: 'الأنف والأذن والحنجرة', en: 'Ear, Nose & Throat' },
     tagline: { ar: 'تنفس أسهل ونوم أهدى', en: 'Easier breathing, calmer sleep' },
     intro: { ar: 'الجيوب الأنفية، اللوز، والسمع، للكبار والأطفال.', en: 'Sinus, tonsil and hearing care for adults and children.' },
     services: [{ ar: 'الجيوب الأنفية', en: 'Sinus care' }, { ar: 'اللوز واللحمية', en: 'Tonsils & adenoids' }, { ar: 'فحص السمع', en: 'Hearing assessment' }],
-    faqs: [], image: img('1606811971618-4486d14f3f99'), doctorIds: [], consultFee: null, showPrice: false,
+    forWhom: [
+      { ar: 'لو عندك جيوب أنفية أو انسداد متكرر', en: 'You have sinus trouble or frequent congestion' },
+      { ar: 'لو اللوز بتلتهب كتير', en: 'You get tonsillitis often' },
+      { ar: 'لو سمعك قل أو عندك طنين', en: 'Your hearing has dropped or your ears ring' },
+      { ar: 'لو طفلك بيشخر أو بيتنفس من بقه', en: 'Your child snores or breathes through the mouth' },
+    ],
+    faqs: [], image: local('ent'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'physio', slug: 'physiotherapy', order: 9, featured: false, published: false, pendingConfirmation: true,
+    id: 'physio', slug: 'physiotherapy', order: 9, featured: false, published: true, pendingConfirmation: true,
     name: { ar: 'العلاج الطبيعي', en: 'Physiotherapy' },
     tagline: { ar: 'جلسات بخطة، ومتابعة لكل تقدم', en: 'Planned sessions, with every step of progress tracked' },
     intro: { ar: 'تأهيل بعد الإصابات والعمليات، وعلاج آلام الرقبة والظهر بجلسات منتظمة.', en: 'Rehabilitation after injury or surgery, and structured care for neck and back pain.' },
     services: [{ ar: 'تأهيل بعد الإصابة', en: 'Post-injury rehab' }, { ar: 'آلام الرقبة والظهر', en: 'Neck & back pain' }, { ar: 'تأهيل رياضي', en: 'Sports rehab' }],
-    faqs: [], image: img('1544161515-4ab6ce6db874'), doctorIds: [], consultFee: null, showPrice: false,
+    forWhom: [
+      { ar: 'لو خارج من عملية أو كسر ومحتاج تأهيل', en: 'You are recovering from surgery or a fracture' },
+      { ar: 'لو عندك ألم في الرقبة أو الظهر', en: 'You have neck or back pain' },
+      { ar: 'لو عايز ترجع للرياضة بعد إصابة', en: 'You want to return to sport after an injury' },
+      { ar: 'لو قعدتك قدام المكتب تعباك', en: 'Long hours at a desk are causing you pain' },
+    ],
+    faqs: [], image: local('physio'), doctorIds: [], consultFee: null, showPrice: false,
   },
   {
-    id: 'cardio', slug: 'cardiology', order: 10, featured: false, published: false, pendingConfirmation: true,
+    id: 'cardio', slug: 'cardiology', order: 10, featured: false, published: true, pendingConfirmation: true,
     name: { ar: 'القلب والأوعية', en: 'Cardiology' },
     tagline: { ar: 'اطمئنان على القلب بخطوات واضحة', en: 'Peace of mind for your heart, step by step' },
-    intro: { ar: 'رسم قلب، إيكو، ومتابعة الضغط مع استشاري قلب.', en: 'ECG, echo and blood-pressure follow-up with a consultant cardiologist.' },
+    intro: { ar: 'رسم قلب، إيكو، ومتابعة الضغط.', en: 'ECG, echo and blood-pressure follow-up.' },
     services: [{ ar: 'رسم قلب', en: 'ECG' }, { ar: 'إيكو على القلب', en: 'Echocardiography' }, { ar: 'متابعة الضغط', en: 'Hypertension follow-up' }],
-    faqs: [], image: img('1530026405186-ed1f139313f8'), doctorIds: [], consultFee: null, showPrice: false,
+    forWhom: [
+      { ar: 'لو ضغطك عالي ومحتاج متابعة', en: 'You have high blood pressure and need follow-up' },
+      { ar: 'لو بتحس بخفقان أو نهجان مع المجهود', en: 'You notice palpitations or breathlessness on effort' },
+      { ar: 'لو في العيلة تاريخ مع أمراض القلب', en: 'Heart disease runs in your family' },
+      { ar: 'لو دكتورك طلب رسم قلب أو إيكو', en: 'Your doctor asked for an ECG or echo' },
+    ],
+    faqs: [], image: local('cardio'), doctorIds: [], consultFee: null, showPrice: false,
   },
 ]
 
