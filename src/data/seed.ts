@@ -1,4 +1,4 @@
-import type { Booking, Doctor, Enquiry, Package, Review, Settings, Specialty } from './types'
+import type { Doctor, Package, Review, Settings, Specialty } from './types'
 
 /** Local, on-brand images shipped in public/images. */
 const local = (name: string) => `${import.meta.env.BASE_URL}images/${name}.webp`
@@ -404,46 +404,3 @@ export const seedSettings: Settings = {
 }
 
 export const seedReviews: Review[] = []
-
-const names = ['منى عبد الرحمن', 'كريم السيد', 'نهى فؤاد', 'عمر حسني', 'ريم مصطفى', 'هشام عادل', 'سلمى رأفت', 'ياسر جمال', 'دينا ممدوح', 'مازن طارق', 'لبنى سامي', 'شريف ناجي']
-const sources = ['إعلان أسنان', 'إعلان جلدية', 'إعلان تخسيس', 'Google', 'تحويل داخلي', 'ترشيح', 'بوست / Reel', 'الموقع']
-const rnd = (n: number, seed: number) => Math.abs(Math.floor(Math.sin(seed * 9301 + 49297) * 233280)) % n
-
-/** Demo data so the dashboard is not empty. "Reset demo data" in Settings clears it. */
-export function demoBookings(): Booking[] {
-  const out: Booking[] = []
-  const base = new Date('2027-01-01T09:00:00')
-  const spec = ['dental', 'dental', 'derma', 'derma', 'weight', 'weight', 'internal', 'pediatrics', 'gyn', 'ortho']
-  const statuses: Booking['status'][] = ['confirmed', 'attended', 'attended', 'new', 'no_show', 'attended', 'cancelled', 'confirmed']
-  for (let i = 0; i < 36; i++) {
-    const d = new Date(base.getTime() + rnd(28, i) * 864e5)
-    out.push({
-      id: 'b' + i, createdAt: new Date(d.getTime() - 2 * 864e5).toISOString(),
-      name: names[rnd(names.length, i + 3)], phone: '01' + (100000000 + rnd(899999999, i)).toString().slice(0, 9),
-      specialtyId: spec[rnd(spec.length, i + 7)], date: d.toISOString().slice(0, 10),
-      slot: ['11:00', '12:30', '14:00', '17:00', '18:30', '20:00'][rnd(6, i + 1)],
-      firstVisit: rnd(3, i) > 0, source: sources[rnd(sources.length, i + 11)],
-      status: statuses[rnd(statuses.length, i + 5)], reminderSent: rnd(2, i) === 1,
-    })
-  }
-  return out
-}
-
-export function demoEnquiries(): Enquiry[] {
-  const out: Enquiry[] = []
-  const base = new Date('2027-01-01T10:00:00')
-  const spec = ['dental', 'derma', 'derma', 'weight', 'weight', 'dental', 'internal']
-  const outcomes: Enquiry['outcome'][] = ['booked', 'booked', 'awaiting', 'price', 'no_reply', 'booked', 'time', 'not_interested']
-  for (let i = 0; i < 48; i++) {
-    const oc = outcomes[rnd(outcomes.length, i + 2)]
-    out.push({
-      id: 'e' + i, createdAt: new Date(base.getTime() + rnd(28, i + 4) * 864e5 + rnd(10, i) * 36e5).toISOString(),
-      name: names[rnd(names.length, i + 9)], phone: '01' + (100000000 + rnd(899999999, i + 2)).toString().slice(0, 9),
-      specialtyId: spec[rnd(spec.length, i + 6)], source: sources[rnd(sources.length, i + 13)], firstTime: rnd(4, i) > 0,
-      responseMinutes: [2, 4, 6, 9, 12, 18, 25][rnd(7, i + 8)], outcome: oc, booked: oc === 'booked',
-      attended: oc === 'booked' ? rnd(4, i) > 0 : null, followUp24h: rnd(2, i + 1) === 1, reminderDayBefore: oc === 'booked',
-      reviewRequested: rnd(3, i) === 0, referralAsked: rnd(3, i + 1) === 0,
-    })
-  }
-  return out
-}

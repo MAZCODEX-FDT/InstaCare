@@ -1,21 +1,22 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { api, ApiError, type OpsTable } from '@/lib/api'
 import type { Booking, Doctor, Enquiry, Package, Review, Settings, Specialty } from './types'
-import { demoBookings, demoEnquiries, seedDoctors, seedPackages, seedReviews, seedSettings, seedSpecialties } from './seed'
+import { seedDoctors, seedPackages, seedReviews, seedSettings, seedSpecialties } from './seed'
 
 /**
- * Local data layer. Everything is kept in localStorage so the site and the
- * dashboard work end-to-end with no server. To go live, replace the `persist`
- * and `load` helpers with calls to Supabase/Firebase (same shapes).
+ * Two kinds of data:
+ * - Site content (specialties, doctors, packages, settings) comes from seed.ts, and
+ *   dashboard edits to it are kept in this browser's localStorage only.
+ * - Bookings and enquiries are patient data. They live in the server database
+ *   (public/api) and are held in memory here, only while a staff member is signed in.
  */
 const KEY = 'instacare:v1'
 /** Bump when seed content changes in a way stored copies must pick up. */
-const VERSION = 7
+const VERSION = 8
 
 interface DB {
   specialties: Specialty[]
   doctors: Doctor[]
-  bookings: Booking[]
-  enquiries: Enquiry[]
   reviews: Review[]
   packages: Package[]
   settings: Settings
@@ -26,8 +27,6 @@ const fresh = (): DB => ({
   v: VERSION,
   specialties: seedSpecialties,
   doctors: seedDoctors,
-  bookings: demoBookings(),
-  enquiries: demoEnquiries(),
   reviews: seedReviews,
   packages: seedPackages,
   settings: seedSettings,
@@ -71,6 +70,9 @@ function load(): DB {
           return { ...x, published: true, image: stock ? seed.image : x.image, intro: seed.intro, forWhom: seed.forWhom }
         })
       }
+      // v8: bookings and enquiries moved to the server; drop the examples kept in this browser
+      delete (db as Partial<Ops>).bookings
+      delete (db as Partial<Ops>).enquiries
       db.v = VERSION
       return db
     }
@@ -78,14 +80,27 @@ function load(): DB {
   return fresh()
 }
 
-type Coll = 'specialties' | 'doctors' | 'bookings' | 'enquiries' | 'reviews' | 'packages'
-type Item<C extends Coll> = DB[C][number]
+interface Ops { bookings: Booking[]; enquiries: Enquiry[] }
+const NO_OPS: Ops = { bookings: [], enquiries: [] }
 
-interface Store extends DB {
+type All = DB & Ops
+type Coll = 'specialties' | 'doctors' | 'bookings' | 'enquiries' | 'reviews' | 'packages'
+type Item<C extends Coll> = All[C][number]
+const isOps = (c: Coll): c is OpsTable => c === 'bookings' || c === 'enquiries'
+
+/** Why the last dashboard request failed ("login", "offline", "missing"…), or null. */
+type OpsError = string | null
+
+interface Store extends DB, Ops {
   upsert: <C extends Coll>(c: C, item: Item<C>) => void
   remove: (c: Coll, id: string) => void
   setSettings: (s: Settings) => void
-  resetDemo: (empty?: boolean) => void
+  /** Puts the site content back to the built-in version. Never touches bookings or enquiries. */
+  resetContent: () => void
+  /** Loads bookings and enquiries from the server (staff only). */
+  refreshOps: () => Promise<void>
+  clearOps: () => void
+  opsError: OpsError
   uid: () => string
 }
 
@@ -93,6 +108,12 @@ const Ctx = createContext<Store | null>(null)
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [db, setDb] = useState<DB>(load)
+  const [ops, setOps] = useState<Ops>(NO_OPS)
+  const [opsError, setOpsError] = useState<OpsError>(null)
+  const opsRef = useRef(ops)
+  opsRef.current = ops
+  const writes = useRef(0) // saves in progress; a refresh that overlaps one would show stale rows
+  const changed = useRef(0)
 
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { /* ignore */ }
@@ -105,27 +126,62 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('storage', on)
   }, [])
 
-  const upsert = useCallback(<C extends Coll>(c: C, item: Item<C>) => {
-    setDb((d) => {
-      const list = d[c] as Item<C>[]
-      const i = list.findIndex((x) => x.id === item.id)
-      const next = i === -1 ? [item, ...list] : list.map((x) => (x.id === item.id ? item : x))
-      return { ...d, [c]: next }
-    })
+  const refreshOps = useCallback(async () => {
+    const at = changed.current
+    try {
+      const { bookings, enquiries } = await api.list()
+      if (writes.current || at !== changed.current) return
+      setOps({ bookings, enquiries })
+      setOpsError(null)
+    } catch (e) {
+      const code = e instanceof ApiError ? e.code : 'offline'
+      if (code === 'login') setOps(NO_OPS)
+      setOpsError(code)
+    }
   }, [])
 
+  const clearOps = useCallback(() => { changed.current++; setOps(NO_OPS); setOpsError(null) }, [])
+
+  /** Shows the change at once, then saves it; if saving fails the server's version comes back. */
+  const write = useCallback(async (apply: (o: Ops) => Ops, send: () => Promise<unknown>) => {
+    changed.current++
+    writes.current++
+    setOps(apply)
+    let failed: OpsError = null
+    try { await send() } catch (e) { failed = e instanceof ApiError ? e.code : 'offline' }
+    writes.current--
+    if (!failed) return setOpsError(null)
+    await refreshOps()
+    setOpsError(failed)
+  }, [refreshOps])
+
+  const upsert = useCallback(<C extends Coll>(c: C, item: Item<C>) => {
+    const put = <T extends { id: string }>(list: T[]) => (list.some((x) => x.id === item.id) ? list.map((x) => (x.id === item.id ? (item as unknown as T) : x)) : [item as unknown as T, ...list])
+    if (!isOps(c)) return setDb((d) => ({ ...d, [c]: put((d as All)[c] as { id: string }[]) }))
+    // Send only what changed, so two people editing the same row do not undo each other
+    const old = (opsRef.current[c] as { id: string }[]).find((x) => x.id === item.id) as Record<string, unknown> | undefined
+    const now = item as unknown as Record<string, unknown>
+    const diff = old ? Object.fromEntries([...new Set([...Object.keys(old), ...Object.keys(now)])].filter((k) => k === 'id' || old[k] !== now[k]).map((k) => [k, now[k] ?? null])) : now
+    void write((o) => ({ ...o, [c]: put(o[c] as { id: string }[]) }), () => api.save(c, diff, !old))
+  }, [write])
+
   const remove = useCallback((c: Coll, id: string) => {
-    setDb((d) => ({ ...d, [c]: (d[c] as { id: string }[]).filter((x) => x.id !== id) }))
-  }, [])
+    if (!isOps(c)) return setDb((d) => ({ ...d, [c]: (d[c] as { id: string }[]).filter((x) => x.id !== id) }))
+    void write((o) => ({ ...o, [c]: (o[c] as { id: string }[]).filter((x) => x.id !== id) }), () => api.remove(c, id))
+  }, [write])
 
   const value = useMemo<Store>(() => ({
     ...db,
+    ...ops,
+    opsError,
+    refreshOps,
+    clearOps,
     upsert,
     remove,
     setSettings: (settings) => setDb((d) => ({ ...d, settings })),
-    resetDemo: (empty) => setDb(() => (empty ? { ...fresh(), bookings: [], enquiries: [] } : fresh())),
+    resetContent: () => setDb(fresh()),
     uid: () => Math.random().toString(36).slice(2, 10),
-  }), [db, upsert, remove])
+  }), [db, ops, opsError, refreshOps, clearOps, upsert, remove])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

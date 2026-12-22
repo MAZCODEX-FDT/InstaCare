@@ -83,14 +83,14 @@ export function PageHead({ title, sub, actions }: { title: string; sub?: string;
   )
 }
 
-export function Btn({ children, onClick, variant = 'dark', type = 'button', className = '' }: { children: ReactNode; onClick?: () => void; variant?: 'dark' | 'ghost' | 'brand' | 'danger'; type?: 'button' | 'submit'; className?: string }) {
+export function Btn({ children, onClick, variant = 'dark', type = 'button', className = '', disabled }: { children: ReactNode; onClick?: () => void; variant?: 'dark' | 'ghost' | 'brand' | 'danger'; type?: 'button' | 'submit'; className?: string; disabled?: boolean }) {
   const v = {
     dark: 'bg-ink text-ivory hover:bg-pine',
     brand: 'bg-brand text-ink hover:bg-brand-soft',
     ghost: 'border border-ink/15 bg-white hover:border-ink/40',
     danger: 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100',
   }[variant]
-  return <button type={type} onClick={onClick} className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${v} ${className}`}>{children}</button>
+  return <button type={type} onClick={onClick} disabled={disabled} className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition disabled:opacity-60 ${v} ${className}`}>{children}</button>
 }
 
 export function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label?: string }) {

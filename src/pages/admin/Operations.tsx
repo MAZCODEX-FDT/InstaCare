@@ -56,7 +56,7 @@ export function Overview() {
     return Object.entries(m).sort().map(([d, v]) => ({ d: d.slice(5), v }))
   }, [bookings])
 
-  const upcoming = [...bookings].filter((b) => ['new', 'confirmed'].includes(b.status)).sort((a, b) => (a.date + a.slot).localeCompare(b.date + b.slot)).slice(0, 6)
+  const upcoming = [...bookings].filter((b) => ['new', 'confirmed'].includes(b.status) && b.date >= new Date().toISOString().slice(0, 10)).sort((a, b) => (a.date + a.slot).localeCompare(b.date + b.slot)).slice(0, 6)
 
   return (
     <>
@@ -336,9 +336,11 @@ export function Enquiries() {
 }
 
 export function Schedule() {
-  const { bookings, specialties } = useStore()
+  const { bookings, specialties, settings } = useStore()
   const { l, lang } = useI18n()
-  const first = bookings.map((b) => b.date).sort()[0] || new Date().toISOString().slice(0, 10)
+  // Opens on this week, or on the opening week while the center is not open yet
+  const today = new Date().toISOString().slice(0, 10)
+  const first = settings.openingDate > today ? settings.openingDate : today
   const [start, setStart] = useState(() => { const d = new Date(first + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 1) % 7)); return d }) // week starts Saturday
   const days = Array.from({ length: 7 }, (_, i) => new Date(start.getTime() + i * 864e5))
   const shift = (n: number) => setStart(new Date(start.getTime() + n * 7 * 864e5))

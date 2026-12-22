@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Check, Clock, Layers, Sparkles, Wand2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Clock, Layers, Loader2, Sparkles, Wand2 } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
+import { api, ApiError, type Taken } from '@/lib/api'
+import { telLink, waLink } from '@/lib/contact'
 import type { Booking } from '@/data/types'
 
 export const SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00']
@@ -12,10 +14,12 @@ const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart
  * Booking flow. One visit can hold several clinics on the same day:
  * each clinic gets its own time (never the same hour twice), and the
  * bookings share a groupId so the dashboard shows them as one visit.
+ * Requests are saved in the clinic's database (public/api); "received" is
+ * shown only after the server has confirmed it.
  */
 export default function BookPage() {
   const { t, l, lang } = useI18n()
-  const { specialties, doctors, packages, upsert, uid, bookings } = useStore()
+  const { specialties, doctors, packages, settings } = useStore()
   const [params] = useSearchParams()
   const tx = (ar: string, en: string) => (lang === 'ar' ? ar : en)
 
@@ -34,12 +38,29 @@ export default function BookPage() {
   const [done, setDone] = useState<Booking[] | null>(null)
   const [err, setErr] = useState('')
   const [me, setMe] = useState({ name: '', phone: '', firstVisit: true, notes: '' })
+  const [website, setWebsite] = useState('') // hidden field: only bots fill it in
+  const [sending, setSending] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [taken, setTaken] = useState<Taken[]>([])
+  const wanted = useRef('')
+
+  /** Times already booked on the chosen day (no names or numbers). The server checks again on submit. */
+  const loadTaken = useCallback(async (date: string) => {
+    wanted.current = date
+    const list = date ? await api.taken(date).catch(() => []) : []
+    if (wanted.current === date) setTaken(list)
+  }, [])
+  useEffect(() => { setTaken([]); void loadTaken(sel.date) }, [sel.date, loadTaken])
+
+  // One code per distinct request: sending the same one again after a lost connection cannot book twice
+  const request = JSON.stringify([sel, slotBy, me.phone])
+  const ref = useMemo(() => crypto.getRandomValues(new Uint32Array(4)).join('-').slice(0, 40), [request]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // "Book now" pressed on the confirmation screen: same URL, new navigation → start a new booking
   const { key } = useLocation()
   useEffect(() => {
     if (!done) return
-    setDone(null); setSel({ specs: [], packageId: '', doctorBy: {}, date: '' }); setSlotBy({}); setStep(0); setErr('')
+    setDone(null); setSel({ specs: [], packageId: '', doctorBy: {}, date: '' }); setSlotBy({}); setStep(0); setErr(''); setFailed(false)
     window.scrollTo(0, 0)
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -72,8 +93,9 @@ export default function BookPage() {
     const h = doctors.find((d) => d.id === sel.doctorBy[specId])?.hours
     return h?.from && h?.to ? SLOTS.filter((x) => x >= h.from && x < h.to) : SLOTS
   }
-  const takenFor = (specId: string) => new Set(bookings.filter((b) => b.date === sel.date && b.specialtyId === specId && b.status !== 'cancelled'
+  const takenFor = (specId: string) => new Set(taken.filter((b) => b.specialtyId === specId
     && (!sel.doctorBy[specId] || !b.doctorId || b.doctorId === sel.doctorBy[specId])).map((b) => b.slot))
+  const isPast = (slot: string) => { const n = new Date(); return sel.date === iso(n) && slot <= `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}` }
   const usedElsewhere = (specId: string) => new Set(Object.entries(slotBy).filter(([k]) => k !== specId).map(([, v]) => v))
 
   /** Earliest run of consecutive free hours, one clinic after another. */
@@ -81,7 +103,7 @@ export default function BookPage() {
     const n = sel.specs.length
     for (let i = 0; i + n <= SLOTS.length; i++) {
       const run = SLOTS.slice(i, i + n)
-      if (run.every((slot, k) => slotsFor(sel.specs[k]).includes(slot) && !takenFor(sel.specs[k]).has(slot))) {
+      if (run.every((slot, k) => slotsFor(sel.specs[k]).includes(slot) && !takenFor(sel.specs[k]).has(slot) && !isPast(slot))) {
         setSlotBy(Object.fromEntries(sel.specs.map((id, k) => [id, run[k]])))
         return
       }
@@ -93,18 +115,32 @@ export default function BookPage() {
   const specName = (id: string) => l(specialties.find((s) => s.id === id)?.name)
   const ordered = [...sel.specs].sort((a, b) => (slotBy[a] || '').localeCompare(slotBy[b] || ''))
 
-  const submit = () => {
+  const submit = async () => {
+    if (sending) return
+    setErr(''); setFailed(false)
+    const phone = me.phone.replace(/\s/g, '')
     if (!me.name.trim()) return setErr(t('b_err_name'))
-    if (!/^01[0125]\d{8}$/.test(me.phone.replace(/\s/g, ''))) return setErr(t('b_err_phone'))
-    const groupId = sel.specs.length > 1 ? 'g' + uid() : undefined
-    const made: Booking[] = sel.specs.map((specId) => ({
-      id: uid(), createdAt: new Date().toISOString(), name: me.name.trim(), phone: me.phone.replace(/\s/g, ''),
-      specialtyId: specId, doctorId: sel.doctorBy[specId] || undefined, date: sel.date, slot: slotBy[specId],
-      firstVisit: me.firstVisit, notes: me.notes, source: 'الموقع', status: 'new', reminderSent: false,
-      groupId, packageId: sel.packageId || undefined,
-    }))
-    made.forEach((b) => upsert('bookings', b))
-    setDone(made)
+    if (!/^01[0125]\d{8}$/.test(phone)) return setErr(t('b_err_phone'))
+    setSending(true)
+    try {
+      const made = await api.book({
+        ref, name: me.name.trim(), phone, notes: me.notes, firstVisit: me.firstVisit, date: sel.date, packageId: sel.packageId || undefined, website,
+        visits: sel.specs.map((specId) => ({ specialtyId: specId, doctorId: sel.doctorBy[specId] || undefined, slot: slotBy[specId] })),
+      })
+      setDone(made)
+      window.scrollTo(0, 0)
+    } catch (e) {
+      const code = e instanceof ApiError ? e.code : 'offline'
+      if (code === 'taken') {
+        await loadTaken(sel.date)
+        setSlotBy({}); setStep(1)
+        setErr(tx('الميعاد ده لسه محجوز حالًا، اختار ساعة تانية من فضلك.', 'That time has just been taken. Please choose another.'))
+      } else if (code === 'name') setErr(t('b_err_name'))
+      else if (code === 'phone') setErr(t('b_err_phone'))
+      else setFailed(true)
+    } finally {
+      setSending(false)
+    }
   }
 
   const canNext = [sel.specs.length > 0, !!sel.date && sel.specs.every((id) => !!slotBy[id]), true][step]
@@ -218,7 +254,7 @@ export default function BookPage() {
                               )}
                               <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-11" dir="ltr">
                                 {slotsFor(specId).map((s) => {
-                                  const off = taken.has(s) || used.has(s)
+                                  const off = taken.has(s) || used.has(s) || isPast(s)
                                   return (
                                     <button key={s} disabled={off} onClick={() => setSlotBy({ ...slotBy, [specId]: s })}
                                       className={`rounded-xl border py-2.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-25 ${used.has(s) ? '' : 'disabled:line-through'} ${slotBy[specId] === s ? 'border-brand bg-brand text-ink' : 'border-ivory/15 hover:border-ivory/40'}`}>{s}</button>
@@ -257,7 +293,17 @@ export default function BookPage() {
                   <label className="flex items-center gap-3 text-ivory/80">
                     <input type="checkbox" checked={me.firstVisit} onChange={(e) => setMe({ ...me, firstVisit: e.target.checked })} className="h-5 w-5 accent-[#00a6c0]" /> {t('b_first')}
                   </label>
-                  {err && <p className="text-sm text-red-300 sm:col-span-2">{err}</p>}
+                  <label className="absolute -start-[9999px]" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
+                  {err && <p role="alert" className="text-sm text-red-300 sm:col-span-2">{err}</p>}
+                  {failed && (
+                    <div role="alert" className="rounded-2xl border border-red-300/30 bg-red-300/10 p-4 text-sm sm:col-span-2">
+                      <p>{tx('الحجز ما اتسجلش. جرّب تاني، أو احجز معانا مباشرة:', 'Your booking was not saved. Please try again, or book with us directly:')}</p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {settings.whatsapp && <a href={waLink(settings.whatsapp)} target="_blank" rel="noreferrer" className={chip(false)}>WhatsApp</a>}
+                        {settings.phone && <a href={telLink(settings.phone)} className={chip(false)}><bdi dir="ltr">{settings.phone}</bdi></a>}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -269,7 +315,9 @@ export default function BookPage() {
                   {t('next')}{step === 0 && sel.specs.length > 1 ? ` (${sel.specs.length})` : ''} <Next className="h-4 w-4" />
                 </button>
               ) : (
-                <button onClick={submit} className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-ink">{t('confirm')}</button>
+                <button onClick={submit} disabled={sending} className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-ink transition disabled:opacity-60">
+                  {sending && <Loader2 className="h-4 w-4 animate-spin" />}{sending ? tx('بنسجّل الحجز…', 'Saving…') : t('confirm')}
+                </button>
               )}
             </div>
           </div>
