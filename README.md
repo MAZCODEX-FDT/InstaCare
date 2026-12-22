@@ -10,7 +10,7 @@ npm run dev        # http://localhost:5173
 npm run build      # static output in dist/
 ```
 
-Dashboard: `/admin` (passcode from `VITE_ADMIN_PASSCODE`, default `instacare2027` for the demo).
+Dashboard: `/admin` (see "Bookings database" for the password).
 
 ## What's inside
 
@@ -26,7 +26,7 @@ Dashboard: `/admin` (passcode from `VITE_ADMIN_PASSCODE`, default `instacare2027
 - Enquiries: same columns as `03 - شيت تتبع الاستفسارات.xlsx` (source, first time, response minutes, outcome, attended, 24h follow-up, day-before reminder, review asked, referral asked), per-specialty summary, CSV export.
 - Schedule: week view (Saturday start).
 - Doctors and Specialties: bilingual editing, on/off switch per specialty (off = hidden from the whole site and the booking form; only Dentistry, Dermatology & Aesthetics and Weight Management are on at launch), working days, "awaiting center confirmation" flags.
-- Site settings: name, address, phone, WhatsApp, hours, map, socials, opening date, announcement bar; clear/restore demo data.
+- Site settings: name, address, phone, WhatsApp, hours, map, socials, opening date, announcement bar; dashboard password.
 
 ## Component sources
 | Where | Source |
@@ -47,8 +47,18 @@ Arabic text is only animated by word or by block, never per letter, so letters s
 - Address (5th or 6th district), approved WhatsApp number, phone, working hours, domain.
 - Stock photos are from Unsplash until real photos arrive (Dashboard → Specialties / Doctors → image URL).
 
-## Going live
-Data is stored in the browser (`src/data/store.tsx`, localStorage) so the demo works end-to-end with no server. Before real patient data:
-1. Move the store to a backend (Supabase or Firebase) with the same shapes from `src/data/types.ts`.
-2. Replace the passcode gate in `AdminLayout.tsx` with real staff sign-in.
-3. GitHub Pages: every push to `main` builds the site and publishes it to the `gh-pages` branch (Settings → Pages → Deploy from a branch → `gh-pages` / root). Vercel `vercel.json` and Netlify `_redirects` are also included.
+## Bookings database
+Bookings and enquiries are saved on the server by `public/api/index.php` (PHP 7.4+, SQLite). Nothing about patients is kept in the browser or in this repo.
+
+- **Where:** `instacare-private/clinic.sqlite`, next to the site's document root and outside it, so it cannot be downloaded. Daily copies for the last 14 days are in `instacare-private/backups/` (made when the dashboard is used). Override the folder with `INSTACARE_DATA`.
+- **Public actions:** send a booking, and see which times are taken on a day (no names or numbers). The server checks every booking again, so one time cannot be booked twice.
+- **Staff actions:** everything else needs the dashboard password. It is stored only as a hash, sign-in lasts 12 hours, and wrong attempts are limited.
+- **First password, or a forgotten one:** put `setup.json` in `instacare-private/` with `{"hash": "<sha256 of a random code>", "expires": <unix time>}` and open `/admin#setup=<code>`. The link works once.
+- **Locally:** run `npm run api` and `npm run dev` side by side.
+- The GitHub Pages copy has no PHP. There, the booking form offers WhatsApp and a call instead, and the dashboard cannot be opened.
+
+Site content edited in the dashboard (doctors, specialties, packages, settings) is still kept only in the browser it was edited in.
+
+## Hosting
+- **Live site:** Bluehost, built with `VITE_BASE=/ npm run build`.
+- **GitHub Pages:** every push to `main` builds the site and publishes it to the `gh-pages` branch (Settings → Pages → Deploy from a branch → `gh-pages` / root). Vercel `vercel.json` and Netlify `_redirects` are also included.

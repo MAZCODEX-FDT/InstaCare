@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "api": "INSTACARE_DATA=.data php -S localhost:8099 -t public",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"

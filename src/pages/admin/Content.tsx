@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Plus, AlertTriangle, Eye, EyeOff, Trash2, RotateCcw, Layers, Star } from 'lucide-react'
 import { useStore } from '@/data/store'
 import { useI18n } from '@/i18n'
 import type { Doctor, L10n, Package, Settings, Specialty } from '@/data/types'
+import { api } from '@/lib/api'
 import Img from '@/components/site/Img'
+import { loginError, passwordProblem } from './auth'
 import { A, Btn, Card, Field, Modal, PageHead, Toggle } from './ui'
 
 function Bi({ label, v, onChange, area }: { label: string; v: L10n; onChange: (v: L10n) => void; area?: boolean }) {
@@ -248,15 +250,50 @@ export function Packages() {
   )
 }
 
+function PasswordCard() {
+  const { lang } = useI18n()
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
+  const [f, setF] = useState({ current: '', next: '', again: '' })
+  const [busy, setBusy] = useState(false)
+  const tx = (ar: string, en: string) => (lang === 'ar' ? ar : en)
+  const submit = async (e: FormEvent) => {
+    e.preventDefault()
+    const problem = passwordProblem(f.next, f.again, lang)
+    if (problem) return setMsg({ ok: false, text: problem })
+    setBusy(true)
+    try {
+      await api.changePassword(f.current, f.next)
+      setF({ current: '', next: '', again: '' })
+      setMsg({ ok: true, text: tx('اتغيرت. الأجهزة التانية هتحتاج تدخل بالكلمة الجديدة.', 'Changed. Other devices must sign in with the new password.') })
+    } catch (err) {
+      setMsg({ ok: false, text: loginError(err, lang) })
+    } finally { setBusy(false) }
+  }
+  const input = (k: 'current' | 'next' | 'again', label: string, auto: string) => (
+    <Field label={label}><input required type="password" autoComplete={auto} className="input" dir="ltr" value={f[k]} onChange={(e) => { setF({ ...f, [k]: e.target.value }); setMsg(null) }} /></Field>
+  )
+  return (
+    <Card className="mt-8">
+      <h3 className="font-semibold">{tx('كلمة سر لوحة التحكم', 'Dashboard password')}</h3>
+      <form onSubmit={submit} className="mt-4 grid gap-4 sm:grid-cols-3">
+        {input('current', tx('الحالية', 'Current'), 'current-password')}
+        {input('next', tx('الجديدة', 'New'), 'new-password')}
+        {input('again', tx('الجديدة مرة تانية', 'New again'), 'new-password')}
+        <div className="flex flex-wrap items-center gap-3 sm:col-span-3"><Btn type="submit" disabled={busy}>{tx('غيّر كلمة السر', 'Change password')}</Btn>{msg && <span role="status" className={`text-sm ${msg.ok ? 'text-emerald-700' : 'text-rose-700'}`}>{msg.text}</span>}</div>
+      </form>
+    </Card>
+  )
+}
+
 export function SiteSettings() {
-  const { settings, setSettings, resetDemo } = useStore()
+  const { settings, setSettings, resetContent } = useStore()
   const { l, lang } = useI18n()
   const [s, setS] = useState<Settings>(settings)
   const [saved, setSaved] = useState(false)
   const up = (p: Partial<Settings>) => { setS({ ...s, ...p }); setSaved(false) }
   return (
     <>
-      <PageHead title={l(A.settings)} sub={lang === 'ar' ? 'البيانات الناقصة من المركز (العنوان، الرقم، المواعيد) تتكتب هنا وتظهر على الموقع فورًا.' : 'Details still pending from the center (address, number, hours) go here and update the site instantly.'} />
+      <PageHead title={l(A.settings)} sub={lang === 'ar' ? 'البيانات الناقصة من المركز (العنوان، الرقم، المواعيد) تتكتب هنا. التعديل بيظهر على الجهاز ده بس لحد ما نضيفه للموقع.' : 'Details still pending from the center (address, number, hours) go here. Changes show on this device only until they are added to the site.'} />
       <form onSubmit={(e) => { e.preventDefault(); setSettings(s); setSaved(true) }} className="space-y-4">
         <Card className="space-y-4">
           <Bi label={lang === 'ar' ? 'اسم المركز' : 'Center name'} v={s.brandName} onChange={(brandName) => up({ brandName })} />
@@ -277,13 +314,11 @@ export function SiteSettings() {
         </Card>
         <div className="flex items-center gap-3"><Btn type="submit">{l(A.save)}</Btn>{saved && <span className="text-sm text-emerald-700">✓</span>}</div>
       </form>
-      <Card className="mt-8 border-amber-200 bg-amber-50/50">
-        <h3 className="font-semibold">{lang === 'ar' ? 'بيانات تجريبية' : 'Demo data'}</h3>
-        <p className="mt-1 text-sm text-ink/60">{lang === 'ar' ? 'الحجوزات والاستفسارات الحالية أمثلة للعرض. قبل الافتتاح امسحها.' : 'Current bookings and enquiries are examples for the demo. Clear them before opening.'}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Btn variant="danger" onClick={() => confirm('Clear all bookings & enquiries?') && resetDemo(true)}><Trash2 className="h-4 w-4" />{lang === 'ar' ? 'امسح الحجوزات والاستفسارات' : 'Clear bookings & enquiries'}</Btn>
-          <Btn variant="ghost" onClick={() => confirm('Restore everything to the original demo?') && resetDemo(false)}><RotateCcw className="h-4 w-4" />{lang === 'ar' ? 'رجّع الديمو' : 'Restore demo'}</Btn>
-        </div>
+      <PasswordCard />
+      <Card className="mt-4 border-amber-200 bg-amber-50/50">
+        <h3 className="font-semibold">{lang === 'ar' ? 'محتوى الموقع' : 'Site content'}</h3>
+        <p className="mt-1 text-sm text-ink/60">{lang === 'ar' ? 'تعديلات الأطباء والتخصصات والباكدجات والإعدادات بتظهر على الجهاز ده بس. الحجوزات والاستفسارات محفوظة في قاعدة بيانات العيادة.' : 'Changes to doctors, specialties, packages and settings show on this device only. Bookings and enquiries are saved in the clinic database.'}</p>
+        <Btn variant="ghost" className="mt-4" onClick={() => confirm(lang === 'ar' ? 'ترجع محتوى الموقع الأصلي على الجهاز ده؟ الحجوزات مش هتتأثر.' : 'Restore the original site content on this device? Bookings are not affected.') && resetContent()}><RotateCcw className="h-4 w-4" />{lang === 'ar' ? 'رجّع المحتوى الأصلي' : 'Restore original content'}</Btn>
       </Card>
     </>
   )
