@@ -7,7 +7,7 @@ import { StoreProvider } from './data/store'
 import { SmoothScroll } from './lib/motion'
 import Navbar from './components/site/Navbar'
 import Footer from './components/site/Footer'
-import WhatsAppFab from './components/site/WhatsAppFab'
+import FloatingActions from './components/site/FloatingActions'
 import Preloader from './components/site/Preloader'
 import { BottomDock, ScrollProgress } from './components/site/Mobile'
 import Home from './pages/site/Home'
@@ -37,7 +37,7 @@ function SiteLayout() {
         <Outlet />
       </main>
       <Footer />
-      <WhatsAppFab />
+      <FloatingActions />
       <BottomDock />
     </SmoothScroll>
   )

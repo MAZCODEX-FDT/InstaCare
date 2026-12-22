@@ -12,6 +12,7 @@ const Facebook = ({ className }: { className?: string }) => (
 )
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
+import { telLink } from '@/lib/contact'
 import { Fascia } from './Logo'
 import { prefersReducedMotion } from '@/lib/motion'
 
@@ -66,7 +67,7 @@ export default function Footer() {
               <div className="eyebrow text-brand">{t('nav_contact')}</div>
               <p className="flex gap-3 text-ivory/70"><MapPin className="mt-1 h-4 w-4 shrink-0 text-brand" />{l(settings.address)}</p>
               <p className="flex gap-3 text-ivory/70"><Clock className="mt-1 h-4 w-4 shrink-0 text-brand" />{l(settings.hours)}</p>
-              <p className="flex gap-3 text-ivory/70"><Phone className="mt-1 h-4 w-4 shrink-0 text-brand" /><span dir="ltr">{settings.phone || t('soon')}</span></p>
+              <p className="flex gap-3 text-ivory/70"><Phone className="mt-1 h-4 w-4 shrink-0 text-brand" />{settings.phone ? <a href={telLink(settings.phone)} dir="ltr" className="hover:text-brand">{settings.phone}</a> : t('soon')}</p>
               <Link to="/book" className="inline-flex rounded-full bg-brand px-6 py-3 font-semibold text-ink transition hover:bg-brand-soft">{t('book')}</Link>
             </div>
           </div>

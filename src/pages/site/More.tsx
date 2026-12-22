@@ -13,6 +13,7 @@ import Img from '@/components/site/Img'
 import { Reveal, Stagger, prefersReducedMotion } from '@/lib/motion'
 import { useI18n } from '@/i18n'
 import { useStore } from '@/data/store'
+import { waLink } from '@/lib/contact'
 import { IMAGES } from '@/data/seed'
 import type { Specialty } from '@/data/types'
 
@@ -244,7 +245,7 @@ export function FindUs() {
   const tx = useTx()
   const { l } = useI18n()
   const { settings } = useStore()
-  const wa = settings.whatsapp ? `https://wa.me/${settings.whatsapp.replace(/\D/g, '').replace(/^0/, '20')}` : ''
+  const wa = waLink(settings.whatsapp)
   const ways = [
     { Icon: CalendarCheck, t: tx('من الموقع', 'Online'), d: tx('٣ خطوات، وحجزك بيوصلنا على طول.', 'Three steps, straight to our team.'), to: '/book' },
     { Icon: MessageCircle, t: tx('واتساب', 'WhatsApp'), d: wa ? tx('ابعتلنا وهنرد عليك بسرعة.', 'Message us and we reply quickly.') : tx('الرقم هيتعلن قريب.', 'Number announced soon.'), href: wa },

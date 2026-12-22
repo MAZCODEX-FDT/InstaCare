@@ -353,8 +353,8 @@ export const seedPackages: Package[] = [
 
 export const seedSettings: Settings = {
   brandName: { ar: 'مركز Insta care الطبي · المقطم', en: 'Insta care Medical Center · Mokattam' },
-  phone: '',
-  whatsapp: '',
+  phone: '0151 510 1797',
+  whatsapp: '0151 510 1797',
   address: { ar: 'الهضبة الوسطى، المقطم، القاهرة', en: 'El Hadaba El Wosta, Mokattam, Cairo' },
   mapUrl: 'https://maps.google.com/?q=Mokattam+El+Hadaba+El+Wosta',
   hours: { ar: 'المواعيد هتتعلن قريب', en: 'Opening hours announced soon' },
