@@ -245,6 +245,7 @@ export default function BookPage() {
                                 <span className="font-display text-xl">{specName(specId)}</span>
                                 {slotBy[specId] && <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-sm font-semibold text-ink" dir="ltr"><Clock className="h-3.5 w-3.5" />{slotBy[specId]}</span>}
                               </div>
+                              {!docs.length && <p className="mt-2 text-sm text-ivory/55">{t('doctor_confirm')}</p>}
                               {docs.length > 0 && (
                                 <div className="mt-3 flex flex-wrap gap-2">
                                   {[{ id: '', name: { ar: t('b_any_doctor'), en: t('b_any_doctor') } }, ...docs].map((d) => (
