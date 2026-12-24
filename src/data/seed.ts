@@ -396,7 +396,7 @@ export const seedSettings: Settings = {
   whatsapp: '0151 510 1797',
   address: { ar: 'المقطم، الهضبة الوسطى، الحي الخامس، شارع 33، بجوار كلية الصيدلة، أعلى كافيه Orbit', en: 'Mokattam, El Hadaba El Wosta, 5th District, Street 33, next to the Faculty of Pharmacy, above Orbit Cafe' },
   mapUrl: 'https://maps.google.com/?q=Mokattam+El+Hadaba+El+Wosta',
-  hours: { ar: 'المواعيد هتتعلن قريب', en: 'Opening hours announced soon' },
+  hours: { ar: 'يوميًا من ١٠ صباحًا إلى ١١ مساءً، والجمعة من ٢ ظهرًا إلى ١١ مساءً', en: 'Daily 10 AM – 11 PM, Friday 2 PM – 11 PM' },
   openingDate: '2027-01-01',
   announcement: { ar: 'الافتتاح ١ يناير ٢٠٢٧ · احجز ميعادك من دلوقتي', en: 'Opening 1 January 2027 · Reserve your appointment now' },
   showAnnouncement: true,
