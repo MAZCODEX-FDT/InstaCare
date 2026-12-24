@@ -20,7 +20,8 @@ header('X-Robots-Tag: noindex');
 const COOKIE = 'instacare_staff';
 const SESSION_HOURS = 12;
 const OPENING = '2027-01-01';
-const SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+const SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00'];
+const FRIDAY_FROM = '14:00'; // the clinic opens at 2 PM on Fridays
 const STATUSES = ['new', 'confirmed', 'attended', 'no_show', 'cancelled'];
 const OUTCOMES = ['booked', 'awaiting', 'no_reply', 'not_interested', 'price', 'time', 'other'];
 /** Chronic conditions a patient can tick; keep in step with src/data/health.ts. 'none' stands alone. */
@@ -299,6 +300,7 @@ function book(array $in): array
         $sp = slug($v['specialtyId'] ?? null, true);
         $slot = $v['slot'] ?? null;
         if (!in_array($slot, SLOTS, true) || isset($clean[$sp]) || in_array($slot, array_column($clean, 'slot'), true)) throw new Fail(422, 'invalid');
+        if ($slot < FRIDAY_FROM && (new DateTimeImmutable($date))->format('N') === '5') throw new Fail(422, 'invalid');
         if ($date === $now->format('Y-m-d') && $slot <= $now->format('H:i')) throw new Fail(409, 'taken');
         $clean[$sp] = ['specialtyId' => $sp, 'doctorId' => slug($v['doctorId'] ?? null), 'slot' => $slot];
     }

@@ -9,7 +9,10 @@ import { time12 } from '@/lib/time'
 import { CONDITIONS, toggleCondition } from '@/data/health'
 import type { Booking } from '@/data/types'
 
-export const SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00']
+export const SLOTS = ['10:00', '11:00', '12:00', '13:00', '14:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00']
+/** The clinic opens at 2 PM on Fridays. Keep both lines in step with public/api/index.php. */
+const FRIDAY_FROM = '14:00'
+const isFriday = (date: string) => new Date(date + 'T12:00:00').getDay() === 5
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
 /**
@@ -86,8 +89,8 @@ export default function BookPage() {
     start.setHours(0, 0, 0, 0)
     for (let i = 0; out.length < 14 && i < 90; i++) {
       const d = new Date(start.getTime() + i * 864e5)
-      // every chosen doctor must be in that day; otherwise every day but Friday (until hours are confirmed)
-      const ok = chosenDocs.length ? chosenDocs.every((doc) => doc!.days.includes(d.getDay())) : d.getDay() !== 5
+      // every chosen doctor must be in that day; otherwise every day, as the clinic opens daily
+      const ok = chosenDocs.every((doc) => doc!.days.includes(d.getDay()))
       if (ok) out.push(d)
     }
     return out
@@ -95,7 +98,16 @@ export default function BookPage() {
 
   const slotsFor = (specId: string) => {
     const h = doctors.find((d) => d.id === sel.doctorBy[specId])?.hours
-    return h?.from && h?.to ? SLOTS.filter((x) => x >= h.from && x < h.to) : SLOTS
+    const open = sel.date && isFriday(sel.date) ? SLOTS.filter((x) => x >= FRIDAY_FROM) : SLOTS
+    return h?.from && h?.to ? open.filter((x) => x >= h.from && x < h.to) : open
+  }
+  /** A doctor who is not in on the chosen day clears the day, so the patient picks one of theirs. */
+  const pickDoctor = (specId: string, id: string) => {
+    const doc = doctors.find((d) => d.id === id)
+    const away = !!doc && !!sel.date && !doc.days.includes(new Date(sel.date + 'T12:00:00').getDay())
+    setSel({ ...sel, doctorBy: { ...sel.doctorBy, [specId]: id }, date: away ? '' : sel.date })
+    setSlotBy(away ? {} : { ...slotBy, [specId]: '' })
+    setErr(away ? tx(`${l(doc.name)}: مفيش مواعيد في اليوم ده، اختار يوم من الأيام المتاحة.`, `${l(doc.name)} is not in on that day. Please pick one of the days shown.`) : '')
   }
   const takenFor = (specId: string) => new Set(taken.filter((b) => b.specialtyId === specId
     && (!sel.doctorBy[specId] || !b.doctorId || b.doctorId === sel.doctorBy[specId])).map((b) => b.slot))
@@ -231,6 +243,7 @@ export default function BookPage() {
                     })}
                   </div>
 
+                  {!sel.date && err && <p role="alert" className="mt-4 text-sm text-red-300">{err}</p>}
                   {sel.date && (
                     <>
                       {sel.specs.length > 1 && (
@@ -253,7 +266,7 @@ export default function BookPage() {
                               {docs.length > 0 && (
                                 <div className="mt-3 flex flex-wrap gap-2">
                                   {[{ id: '', name: { ar: t('b_any_doctor'), en: t('b_any_doctor') } }, ...docs].map((d) => (
-                                    <button key={d.id} onClick={() => { setSel({ ...sel, doctorBy: { ...sel.doctorBy, [specId]: d.id } }); setSlotBy({ ...slotBy, [specId]: '' }) }} className={chip((sel.doctorBy[specId] || '') === d.id)}>{l(d.name)}</button>
+                                    <button key={d.id} onClick={() => pickDoctor(specId, d.id)} className={chip((sel.doctorBy[specId] || '') === d.id)}>{l(d.name)}</button>
                                   ))}
                                 </div>
                               )}
