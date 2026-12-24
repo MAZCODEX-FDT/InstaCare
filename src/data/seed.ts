@@ -394,7 +394,7 @@ export const seedSettings: Settings = {
   brandName: { ar: 'مركز Insta care الطبي · المقطم', en: 'Insta care Medical Center · Mokattam' },
   phone: '0151 510 1797',
   whatsapp: '0151 510 1797',
-  address: { ar: 'الهضبة الوسطى، المقطم، القاهرة', en: 'El Hadaba El Wosta, Mokattam, Cairo' },
+  address: { ar: 'المقطم، الهضبة الوسطى، الحي الخامس، شارع 33، بجوار كلية الصيدلة، أعلى كافيه Orbit', en: 'Mokattam, El Hadaba El Wosta, 5th District, Street 33, next to the Faculty of Pharmacy, above Orbit Cafe' },
   mapUrl: 'https://maps.google.com/?q=Mokattam+El+Hadaba+El+Wosta',
   hours: { ar: 'المواعيد هتتعلن قريب', en: 'Opening hours announced soon' },
   openingDate: '2027-01-01',
