@@ -13,7 +13,7 @@ import { seedDoctors, seedPackages, seedReviews, seedSettings, seedSpecialties }
  */
 const KEY = 'instacare:v1'
 /** Bump when seed content changes in a way stored copies must pick up. */
-const VERSION = 12
+const VERSION = 13
 
 interface DB {
   specialties: Specialty[]
@@ -90,6 +90,11 @@ function load(raw = localStorage.getItem(KEY)): DB {
       }
       // v11: the clinic's full address; v12: its working hours
       if ((db.v ?? 1) < 12) db.settings = reword(db.settings)
+      // v13: the clinic's own doctors all work Fridays
+      if ((db.v ?? 1) < 13) {
+        const builtIn = new Set(seedDoctors.map((x) => x.id))
+        db.doctors = db.doctors.map((d) => (builtIn.has(d.id) && !d.days.includes(5) ? { ...d, days: [...d.days, 5].sort() } : d))
+      }
       db.v = VERSION
       return db
     }
