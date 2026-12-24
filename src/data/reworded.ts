@@ -1,5 +1,5 @@
 /**
- * Built-in wording corrected on 22 Dec 2026 at the clinic's request, old text first.
+ * Built-in wording corrected since 22 Dec 2026 at the clinic's request, old text first.
  * Browsers that stored the old text get the new one; text edited in the dashboard is left alone.
  */
 export const REWORDED: Record<string, string> = {
@@ -22,6 +22,9 @@ export const REWORDED: Record<string, string> = {
   'Aesthetic fillings and root canal treatment': 'Composite fillings and root canal treatment',
   'أشعة بانوراما': 'أشعة أسنان ديجيتال',
   'Panoramic X-ray': 'Digital dental X-ray',
+  // 24 Dec 2026: full address confirmed by the clinic
+  'الهضبة الوسطى، المقطم، القاهرة': 'المقطم، الهضبة الوسطى، الحي الخامس، شارع 33، بجوار كلية الصيدلة، أعلى كافيه Orbit',
+  'El Hadaba El Wosta, Mokattam, Cairo': 'Mokattam, El Hadaba El Wosta, 5th District, Street 33, next to the Faculty of Pharmacy, above Orbit Cafe',
 }
 
 /** Swaps every text in stored content that is exactly an old built-in text. */

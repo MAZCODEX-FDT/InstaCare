@@ -13,7 +13,7 @@ import { seedDoctors, seedPackages, seedReviews, seedSettings, seedSpecialties }
  */
 const KEY = 'instacare:v1'
 /** Bump when seed content changes in a way stored copies must pick up. */
-const VERSION = 10
+const VERSION = 11
 
 interface DB {
   specialties: Specialty[]
@@ -88,6 +88,8 @@ function load(raw = localStorage.getItem(KEY)): DB {
         db.doctors = reword(db.doctors)
         db.packages = reword(db.packages)
       }
+      // v11: the clinic's full address
+      if ((db.v ?? 1) < 11) db.settings = reword(db.settings)
       db.v = VERSION
       return db
     }
