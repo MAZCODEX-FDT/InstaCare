@@ -44,7 +44,7 @@ Arabic text is only animated by word or by block, never per letter, so letters s
 
 ## Still needed from the center (placeholders now)
 - Exact names of specialties 4–10 (flagged "awaiting confirmation" in the dashboard), full doctor names, photos from the 17–18 Dec filming days.
-- Approved WhatsApp number, phone, working hours, domain.
+- Approved WhatsApp number, phone, domain.
 - Stock photos are from Unsplash until real photos arrive (Dashboard → Specialties / Doctors → image URL).
 
 ## Bookings database

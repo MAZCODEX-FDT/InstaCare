@@ -25,6 +25,9 @@ export const REWORDED: Record<string, string> = {
   // 24 Dec 2026: full address confirmed by the clinic
   'الهضبة الوسطى، المقطم، القاهرة': 'المقطم، الهضبة الوسطى، الحي الخامس، شارع 33، بجوار كلية الصيدلة، أعلى كافيه Orbit',
   'El Hadaba El Wosta, Mokattam, Cairo': 'Mokattam, El Hadaba El Wosta, 5th District, Street 33, next to the Faculty of Pharmacy, above Orbit Cafe',
+  // 24 Dec 2026: working hours confirmed by the clinic
+  'المواعيد هتتعلن قريب': 'يوميًا من ١٠ صباحًا إلى ١١ مساءً، والجمعة من ٢ ظهرًا إلى ١١ مساءً',
+  'Opening hours announced soon': 'Daily 10 AM – 11 PM, Friday 2 PM – 11 PM',
 }
 
 /** Swaps every text in stored content that is exactly an old built-in text. */
