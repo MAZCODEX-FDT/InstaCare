@@ -308,7 +308,7 @@ export const seedSpecialties: Specialty[] = [
 
 export const seedDoctors: Doctor[] = [
   {
-    id: 'ahmed-shokry', specialtyId: 'dental', photo: '', onCamera: true, published: true, pendingConfirmation: false, days: [0, 1, 2, 3, 4, 6],
+    id: 'ahmed-shokry', specialtyId: 'dental', photo: '', onCamera: true, published: true, pendingConfirmation: false, days: [0, 1, 2, 3, 4, 5, 6],
     name: { ar: 'د. أحمد شكري', en: 'Dr. Ahmed Shoukry' },
     title: { ar: 'طبيب أسنان · مؤسس المركز', en: 'Dentist · Founder' },
     bio: { ar: 'أسس المركز على فكرة بسيطة: المريض يعرف خطته وسعره قبل ما يبدأ.', en: 'Founded the center on a simple idea: every patient should know their plan and cost before they begin.' },
@@ -322,7 +322,7 @@ export const seedDoctors: Doctor[] = [
     ],
   },
   {
-    id: 'amira', specialtyId: 'derma', photo: '', onCamera: true, published: true, pendingConfirmation: true, days: [0, 2, 4],
+    id: 'amira', specialtyId: 'derma', photo: '', onCamera: true, published: true, pendingConfirmation: true, days: [0, 2, 4, 5],
     name: { ar: 'د. أميرة', en: 'Dr. Amira' },
     title: { ar: 'جلدية وتجميل', en: 'Dermatology & Aesthetics' },
     bio: { ar: 'بتشرح لكل مريضة الخيارات بصراحة قبل أي إجراء.', en: 'Talks every patient through their options honestly before any procedure.' },
@@ -336,7 +336,7 @@ export const seedDoctors: Doctor[] = [
     ],
   },
   {
-    id: 'yasmin', specialtyId: 'weight', photo: '', onCamera: true, published: true, pendingConfirmation: true, days: [1, 3, 6],
+    id: 'yasmin', specialtyId: 'weight', photo: '', onCamera: true, published: true, pendingConfirmation: true, days: [1, 3, 5, 6],
     name: { ar: 'د. ياسمين', en: 'Dr. Yasmin' },
     title: { ar: 'السمنة والتخسيس', en: 'Weight Management' },
     bio: { ar: 'برامج بمتابعة طبية منتظمة، مبنية على حياة كل مريض.', en: 'Medically supervised programmes built around each patient’s life.' },
